@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Frame sizes, cameras, lights, timings and poses. Angles in degrees; hands and feet in body units.
+     hr/hl = right/left hand from chest, fr/fl = feet (x,depth,height,pitch), wr = weapon angle. -->
+<sprites supersample="4" samples="6" steps="0.17 0.44 0.76 1.03" outline="1" lineDepth="0.045">
+  <view id="battle" w="192" h="144" scale="50" groundY="132" originX="84" pitch="4" light="-0.35 -0.75 0.95" ambient="0.34" sun="2.5" lantern="5.5"/>
+  <view id="map" w="48" h="56" scale="27" groundY="47" originX="24" pitch="32" light="-0.55 -0.70 1.0" ambient="0.38" sun="2.5" lantern="1.0" chibi="1" sideYaw="24" sideHead="42"/>
+
+  <view id="tower" w="112" h="176" scale="30" groundY="150" originX="56" pitch="36" light="-0.70 -0.60 0.95" ambient="0.34" sun="2.5" lantern="0"/>
+  <view id="prop" w="112" h="104" scale="30" groundY="82" originX="56" pitch="36" light="-0.70 -0.60 0.95" ambient="0.34" sun="2.5" lantern="0"/>
+  <view id="small" w="40" h="72" scale="30" groundY="62" originX="20" pitch="36" light="-0.70 -0.60 0.95" ambient="0.36" sun="2.5" lantern="0"/>
+  <anim id="tower" figure="tower" view="tower"><f ms="0"/></anim>
+  <anim id="hut" figure="hut" view="prop"><f ms="0"/></anim>
+  <anim id="jetty" figure="jetty" view="prop"><f ms="0"/></anim>
+  <anim id="ruin" figure="ruin" view="prop"><f ms="0"/></anim>
+  <anim id="post" figure="post" view="small"><f ms="0"/></anim>
+
+  <anim id="wren_battle_idle" figure="wren" view="battle" loop="1">
+    <f ms="260" z="-.05" lean="7" hr=".10,-.27,-.27" wr="-16" hl=".40,-.02,.24" fr="-.20,-.02,0" fl=".22,.02,0" sway=".10" wind=".28" phase="0" ls="0"/>
+    <f ms="200" z="-.062" lean="8" hr=".10,-.27,-.265" wr="-15" hl=".40,-.02,.23" fr="-.20,-.02,0" fl=".22,.02,0" sway=".16" wind=".34" phase="1.4" ls="-3"/>
+    <f ms="260" z="-.07" lean="9" hr=".105,-.27,-.26" wr="-14" hl=".40,-.02,.215" fr="-.20,-.02,0" fl=".22,.02,0" sway=".20" wind=".36" phase="2.8" ls="0"/>
+    <f ms="200" z="-.062" lean="8" hr=".10,-.27,-.265" wr="-15" hl=".40,-.02,.23" fr="-.20,-.02,0" fl=".22,.02,0" sway=".15" wind=".32" phase="4.4" ls="3"/>
+  </anim>
+  <anim id="wren_battle_attack" figure="wren" view="battle">
+    <f ms="110" z="-.08" lean="4" twist="6" hr=".12,-.27,-.16" wr="20" hl=".40,-.02,.26" fr="-.20,-.02,0" fl=".22,.02,0" sway=".05" wind=".25" phase="0.5"/>
+    <f ms="110" z="-.09" lean="3" twist="8" hr=".06,-.22,-.08" wr="6" wy=".10" hl=".42,-.02,.28" fr="-.20,-.02,0" fl=".22,.02,0" sway=".05" wind=".25" phase="1.5" lit=".35" ls="4"/>
+    <f ms="120" z="-.10" lean="0" twist="-4" hr=".02,-.27,.02" wr="70" hl=".42,.0,.22" fr="-.22,-.02,0" fl=".22,.02,0" sway="0" wind=".3" phase="2.5" lit=".8" ls="-5"/>
+    <f ms="170" z="-.22" lean="16" twist="-24" hr="-.26,-.26,.04" wr="158" hl=".36,.10,.02" fr="-.26,-.02,0" fl=".26,.02,0" sway="-.10" wind=".2" phase="3.2" lit="1" ls="-8" fierce="1"/>
+    <f ms="60" dx="26" x=".04" z="-.14" lean="34" twist="-22" hr="-.30,-.26,.10" wr="172" hl="-.02,.18,-.12" fr="-.52,-.02,.10,40" fl=".42,.02,.04" sway=".85" wind=".95" phase="4" lit="1" ls="42" fierce="1" hp="-14"/>
+    <f ms="60" dx="62" x=".04" z="-.16" lean="38" twist="-22" hr="-.28,-.26,.20" wr="150" hl="-.08,.18,-.10" fr=".34,-.02,.06" fl="-.50,.02,.12,45" sway="1" wind="1" phase="5" lit="1" ls="48" fierce="1" hp="-16"/>
+    <f ms="45" dx="94" x=".04" z="-.20" lean="24" twist="0" hr=".10,-.28,.38" wr="96" hl="-.20,.18,-.06" fr="-.34,-.02,.02,20" fl=".42,.02,0" sway=".7" wind=".9" phase="6" lit="1" ls="40" fierce="1" hp="-6" smear="185,88,.62,1.0"/>
+    <f ms="55" dx="104" x=".06" z="-.27" lean="30" twist="26" hr=".40,-.24,.02" wr="4" hl="-.30,.16,.0" fr="-.44,-.02,.02,24" fl=".46,.02,0" sway=".5" wind=".8" phase="7" lit="1" ls="28" fierce="1" hp="-8" hit="1" smear="140,-8,.52,1.12"/>
+    <f ms="60" dx="106" x=".06" z="-.31" lean="34" twist="40" hr=".30,-.22,-.24" wr="-44" hl="-.34,.14,.06" fr="-.46,-.02,.02,26" fl=".46,.02,0" sway=".15" wind=".6" phase="8" lit=".9" ls="6" fierce="1" hp="-10" smear="70,-52,.60,1.06"/>
+    <f ms="260" dx="106" x=".06" z="-.32" lean="33" twist="44" hr=".20,-.22,-.30" wr="-62" hl="-.34,.14,.08" fr="-.46,-.02,.02,26" fl=".46,.02,0" sway="-.10" wind=".3" phase="9" lit=".5" ls="-12" fierce="1" hp="-10"/>
+    <f ms="110" dx="104" z="-.16" lean="16" twist="16" hr=".22,-.26,-.22" wr="-20" hl=".04,.16,.08" fr="-.28,-.02,0" fl=".30,.02,0" sway="0" wind=".25" phase="10" lit=".2" ls="6"/>
+    <f ms="80" dx="66" z=".10" lean="-6" twist="0" hr=".16,-.27,-.12" wr="14" hl=".38,.04,.24" fr="-.16,-.02,.26,20" fl=".20,.02,.22,-10" sway="-.55" wind=".1" phase="11" ls="-24"/>
+    <f ms="80" dx="28" z=".12" lean="-4" twist="0" hr=".14,-.27,-.14" wr="6" hl=".40,.02,.26" fr="-.16,-.02,.28,20" fl=".20,.02,.24,-10" sway="-.45" wind=".15" phase="12" ls="-16"/>
+    <f ms="130" dx="0" z="-.17" lean="14" twist="0" hr=".12,-.27,-.30" wr="-20" hl=".40,.0,.16" fr="-.22,-.02,0" fl=".24,.02,0" sway=".25" wind=".5" phase="13" ls="10"/>
+  </anim>
+  <anim id="snuffer_battle_idle" figure="snuffer" view="battle" flip="1" loop="1">
+    <f ms="320" phase="0" sway=".04" wr="80"/>
+    <f ms="260" z="-.012" lean="11" phase="1.2" sway=".09" wr="80.5"/>
+    <f ms="320" z="-.024" lean="12" phase="2.4" sway=".12" wr="81" hp="14"/>
+    <f ms="260" z="-.012" lean="11" phase="3.8" sway=".08" wr="80.5"/>
+  </anim>
+  <anim id="snuffer_battle_hurt" figure="snuffer" view="battle" flip="1">
+    <f ms="90" dx="6" z="-.05" lean="-14" hp="-22" phase="1" sway="-.35" wr="104" hr=".30,-.16,.04" hurt="1"/>
+    <f ms="150" dx="12" z="-.09" lean="-20" hp="-26" phase="2" sway="-.55" wr="112" hr=".28,-.16,.06" hurt="1"/>
+    <f ms="150" dx="10" z="-.08" lean="-6" hp="6" phase="3" sway=".10" wr="94" hr=".32,-.16,-.04"/>
+    <f ms="140" dx="4" z="-.03" lean="8" hp="12" phase="4" sway=".22" wr="82"/>
+  </anim>
+  <!-- turns: one row per facing, right / down / left / up -->
+  <anim id="wren_map_idle" figure="wren" view="map" loop="1" turns="0 -90 180 90">
+    <f ms="380" yaw="0" hyaw="0" lean="2" hr=".06,-.25,-.28" wr="-52" wy="-1.1" hl=".30,.20,.11" hp="-12" fr="0,-.02,0" fl=".04,.02,0" flare=".07" wind=".05"/>
+    <f ms="260" yaw="0" hyaw="0" lean="3" z="-.03" hr=".06,-.25,-.27" wr="-52" wy="-1.1" hl=".30,.20,.12" hp="-12" fr="0,-.02,0" fl=".04,.02,0" flare=".08" wind=".12" phase="1.2" ls="-4"/>
+    <f ms="380" yaw="0" hyaw="0" lean="3" z="-.045" hr=".06,-.25,-.26" wr="-52" wy="-1.1" hl=".30,.20,.13" hp="-12" fr="0,-.02,0" fl=".04,.02,0" flare=".09" wind=".16" phase="2.4"/>
+    <f ms="260" yaw="0" hyaw="0" lean="3" z="-.03" hr=".06,-.25,-.27" wr="-52" wy="-1.1" hl=".30,.20,.12" hp="-12" fr="0,-.02,0" fl=".04,.02,0" flare=".08" wind=".10" phase="3.6" ls="4"/>
+  </anim>
+  <anim id="wren_map_walk" figure="wren" view="map" loop="1" turns="0 -90 180 90">
+    <f ms="110" yaw="0" hyaw="0" lean="10" z="-.05" hr=".20,-.17,-.24" wr="-40" wy="-1.0" hl="0.24,.20,.08" hp="-10" fr="-.28,0,.05,35" fl=".30,0,0,-12" sway=".30" flare=".08" wind=".45" ls="10"/>
+    <f ms="110" yaw="0" hyaw="0" lean="8" z=".03" hr=".10,-.17,-.26" wr="-50" wy="-1.0" hl="0.30,.20,.08" hp="-10" fr="-.02,0,.16,20" fl=".04,0,0" sway=".25" flare=".08" wind=".5" phase="1.5" ls="0"/>
+    <f ms="110" yaw="0" hyaw="0" lean="10" z="-.05" hr="-.04,-.17,-.24" wr="-70" wy="-1.0" hl="0.38,.20,.08" hp="-10" fr=".30,0,0,-12" fl="-.28,0,.05,35" sway=".30" flare=".08" wind=".45" phase="3" ls="-10"/>
+    <f ms="110" yaw="0" hyaw="0" lean="8" z=".03" hr=".10,-.17,-.26" wr="-50" wy="-1.0" hl="0.30,.20,.08" hp="-10" fr=".04,0,0" fl="-.02,0,.16,20" sway=".25" flare=".08" wind=".5" phase="4.5" ls="0"/>
+  </anim>
+  <!-- like="x" copies another animation's frames; <pose> then overrides joints on every frame. -->
+  <anim id="wren_battle_hurt" figure="wren" view="battle">
+    <f ms="80" dx="-6" z="-.08" lean="-14" twist="-6" hp="-16" hr=".10,-.28,-.16" wr="24" hl=".34,.06,.20" fr="-.24,-.02,0" fl=".22,.02,.02" sway="-.35" wind=".05" phase="1" ls="-26" blink="1"/>
+    <f ms="150" dx="-12" z="-.14" lean="-18" twist="-10" hp="-18" hr=".06,-.28,-.14" wr="32" hl=".30,.08,.22" fr="-.30,-.02,0" fl=".20,.02,.05,-10" sway="-.5" wind=".05" phase="2" ls="-34" blink="1"/>
+    <f ms="140" dx="-7" z="-.14" lean="4" hp="4" hr=".10,-.27,-.26" wr="-8" hl=".38,.0,.18" fr="-.26,-.02,0" fl=".22,.02,0" sway=".1" wind=".2" phase="3" ls="14"/>
+  </anim>
+
+  <anim id="bramwell_battle_idle" figure="bramwell" view="battle" loop="1" like="wren_battle_idle"><pose hr="-.02,-.30,-.16" wr="14" wy="-.05" hl=".40,.04,-.02" dy="-58" fr="-.24,-.02,0" fl=".24,.02,0" lean="8"/></anim>
+  <anim id="bramwell_battle_attack" figure="bramwell" view="battle">
+    <pose wy="-.05" dy="-58"/>
+    <f ms="120" z="-.10" lean="4" twist="-8" hr="-.14,-.30,-.10" wr="12" hl=".42,.04,.04" fr="-.26,-.02,0" fl=".24,.02,0" phase="1"/>
+    <f ms="190" z="-.17" lean="2" twist="-26" hr="-.34,-.28,-.02" wr="8" hl=".44,.02,.08" fr="-.32,-.02,0" fl=".20,.02,0" phase="2"/>
+    <f ms="70" dx="30" z="-.10" lean="16" twist="-20" hr="-.28,-.28,-.02" wr="6" hl=".42,.06,.06" fr="-.40,-.02,.06,30" fl=".44,.02,.10" phase="3" sway=".5"/>
+    <f ms="60" dx="66" z="-.18" lean="22" twist="14" hr=".30,-.26,.02" wr="3" hl=".22,.14,-.02" fr="-.50,-.02,.02,26" fl=".44,.02,0" phase="4" sway=".6" hit="1" thrust="-.20,1.62,.98,.30"/>
+    <f ms="70" dx="70" z="-.21" lean="25" twist="24" hr=".44,-.24,.02" wr="2" hl=".12,.16,-.04" fr="-.52,-.02,.02,28" fl=".46,.02,0" phase="5" sway=".3" thrust=".40,1.72,.96,.16"/>
+    <f ms="230" dx="70" z="-.21" lean="24" twist="22" hr=".42,-.24,.0" wr="2" hl=".14,.16,-.04" fr="-.52,-.02,.02,28" fl=".46,.02,0" phase="6"/>
+    <f ms="130" dx="50" z="-.14" lean="12" twist="4" hr=".06,-.28,-.12" wr="12" hl=".36,.06,.0" fr="-.30,-.02,0" fl=".28,.02,0" phase="7" sway="-.2"/>
+    <f ms="120" dx="20" z="-.02" lean="4" hr="-.02,-.30,-.14" wr="16" hl=".40,.04,.02" fr="-.22,-.02,.08" fl=".20,.02,.02" phase="8" sway="-.3"/>
+    <f ms="120" z="-.11" lean="10" hr="-.02,-.30,-.17" wr="13" hl=".40,.04,-.03" fr="-.24,-.02,0" fl=".24,.02,0" phase="9" sway=".2"/>
+  </anim>
+  <anim id="bramwell_battle_hurt" figure="bramwell" view="battle" like="wren_battle_hurt"><pose hr="-.06,-.30,-.12" wr="26" wy="-.05" hl=".30,.04,.10" dy="-52" fr="-.28,-.02,0" fl=".22,.02,0"/></anim>
+
+  <anim id="isk_battle_idle" figure="isk" view="battle" loop="1" like="wren_battle_idle"><pose hr=".14,-.18,-.16" wr="-24" wy="-.02" hl=".32,.02,-.12" nock="1" fr="-.18,-.02,0" fl=".20,.02,0"/></anim>
+  <anim id="isk_battle_attack" figure="isk" view="battle">
+    <pose wy="0" nock="1" fr="-.24,-.02,0" fl=".24,.02,0"/>
+    <f ms="120" z="-.06" lean="4" twist="-6" hr=".20,-.18,-.06" wr="-8" hl=".40,.0,.02" phase="1"/>
+    <f ms="120" z="-.07" lean="2" twist="-16" hr=".28,-.12,.10" wr="4" hl=".48,-.02,.12" drawn="1" phase="2"/>
+    <f ms="120" z="-.09" lean="0" twist="-28" hr=".06,-.16,.14" wr="5" hl=".50,-.02,.14" drawn="1" phase="3"/>
+    <f ms="280" z="-.10" lean="-2" twist="-36" hr="-.10,-.18,.16" wr="6" hl=".51,-.02,.15" drawn="1" fierce="1" phase="4"/>
+    <f ms="60" z="-.09" lean="-2" twist="-38" hr="-.20,-.20,.18" wr="6" hl=".53,-.02,.14" nock="0" hit="1" fierce="1" phase="5" sway="-.3" wind=".1"/>
+    <f ms="300" z="-.09" lean="0" twist="-34" hr="-.18,-.22,.14" wr="4" hl=".52,-.02,.12" nock="0" fierce="1" phase="6" sway=".1"/>
+    <f ms="140" z="-.07" lean="4" twist="-10" hr=".04,-.22,-.10" wr="-14" hl=".40,.0,-.02" nock="0" phase="7"/>
+    <f ms="120" z="-.06" lean="6" hr=".14,-.18,-.16" wr="-22" hl=".33,.02,-.10" phase="8"/>
+  </anim>
+  <anim id="isk_battle_hurt" figure="isk" view="battle" like="wren_battle_hurt"><pose hr=".06,-.24,-.12" wr="-6" wy="0" hl=".30,.04,.0"/></anim>
+
+  <anim id="oda_battle_idle" figure="oda" view="battle" loop="1" like="wren_battle_idle"><pose hr=".18,-.24,-.10" wr="80" wy="-.05" hl=".16,.10,-.20" fr="-.12,-.02,0" fl=".12,.02,0" lean="5"/></anim>
+  <anim id="oda_battle_hurt" figure="oda" view="battle" like="wren_battle_hurt"><pose hr=".12,-.24,-.02" wr="98" wy="-.05" hl=".20,.10,.04"/></anim>
+
+  <anim id="corvin_battle_idle" figure="corvin" view="battle" loop="1" like="wren_battle_idle"><pose hr=".10,-.24,-.24" wr="48" wy="-.10" spread=".32" fr="-.24,-.02,0" fl=".24,.02,0" lean="9"/></anim>
+  <anim id="corvin_battle_attack" figure="corvin" view="battle">
+    <pose wy="-.06" spread=".26"/>
+    <f ms="120" z="-.10" lean="4" twist="-10" hr=".04,-.24,-.12" wr="80" fr="-.26,-.02,0" fl=".24,.02,0" phase="1"/>
+    <f ms="180" z="-.20" lean="0" twist="-24" hr="-.10,-.22,.16" wr="128" fr="-.30,-.02,0" fl=".22,.02,0" phase="2" fierce="1"/>
+    <f ms="80" dx="34" z=".10" lean="8" twist="-20" hr="-.02,-.20,.36" wr="140" fr="-.34,-.02,.22,30" fl=".22,.02,.26,-10" phase="3" sway=".5" wind=".6" fierce="1"/>
+    <f ms="70" dx="72" z=".20" lean="4" twist="-14" hr=".04,-.20,.44" wr="134" fr="-.30,-.02,.34,30" fl=".26,.02,.36,-10" phase="4" sway=".2" wind=".5" fierce="1"/>
+    <f ms="55" dx="98" z="-.06" lean="26" twist="8" hr=".38,-.22,.16" wr="38" fr="-.32,-.02,.08,20" fl=".36,.02,.02" phase="5" sway="-.4" wind=".3" fierce="1" hit="1" smear="142,34,.46,1.10"/>
+    <f ms="65" dx="100" z="-.30" lean="38" twist="22" hr=".34,-.22,-.20" wr="-28" fr="-.44,-.02,.02,26" fl=".44,.02,0" phase="6" sway="-.5" wind=".1" fierce="1" smear="78,-34,.50,1.10"/>
+    <f ms="280" dx="100" z="-.32" lean="38" twist="22" hr=".32,-.22,-.24" wr="-34" fr="-.44,-.02,.02,26" fl=".44,.02,0" phase="7" wind=".1"/>
+    <f ms="130" dx="82" z="-.18" lean="16" twist="4" hr=".20,-.24,-.24" wr="14" fr="-.28,-.02,0" fl=".30,.02,0" phase="8"/>
+    <f ms="90" dx="44" z=".04" lean="0" hr=".12,-.24,-.18" wr="44" fr="-.16,-.02,.16,20" fl=".20,.02,.14,-10" phase="9" sway="-.4"/>
+    <f ms="130" z="-.14" lean="12" hr=".10,-.24,-.26" wr="46" fr="-.24,-.02,0" fl=".24,.02,0" phase="10" sway=".2"/>
+  </anim>
+  <anim id="corvin_battle_hurt" figure="corvin" view="battle" like="wren_battle_hurt"><pose hr=".06,-.24,-.16" wr="66" spread=".30"/></anim>
+
+  <anim id="snuffer_battle_attack" figure="snuffer" view="battle" flip="1">
+    <f ms="140" z="-.03" lean="6" hr=".26,-.16,-.02" wr="92" phase="1"/>
+    <f ms="210" z="-.05" lean="-6" hr=".08,-.18,.16" wr="124" phase="2" sway="-.2" hp="2"/>
+    <f ms="80" dx="-34" z=".02" lean="14" hr=".10,-.18,.24" wr="118" phase="3" sway=".6"/>
+    <f ms="60" dx="-62" z="-.04" lean="24" hr=".38,-.18,.18" wr="58" phase="4" sway=".6" smear="128,60,.70,1.36"/>
+    <f ms="65" dx="-68" z="-.12" lean="32" hr=".46,-.18,-.04" wr="10" phase="5" sway=".3" hit="1" smear="104,6,.72,1.42"/>
+    <f ms="260" dx="-68" z="-.14" lean="33" hr=".44,-.18,-.10" wr="0" phase="6"/>
+    <f ms="150" dx="-44" z="-.06" lean="16" hr=".36,-.16,-.08" wr="46" phase="7" sway="-.2"/>
+    <f ms="140" dx="-12" z="-.02" lean="8" hr=".34,-.16,-.10" wr="74" phase="8" sway="-.2"/>
+  </anim>
+  <anim id="warden_battle_idle" figure="warden" view="battle" flip="1" loop="1" like="snuffer_battle_idle"/>
+  <anim id="warden_battle_attack" figure="warden" view="battle" flip="1" like="snuffer_battle_attack"/>
+  <anim id="warden_battle_hurt" figure="warden" view="battle" flip="1" like="snuffer_battle_hurt"/>
+
+  <anim id="dripling_battle_idle" figure="dripling" view="battle" flip="1" loop="1">
+    <f ms="180" phase="0" wr="30" wl="44"/><f ms="150" z="-.025" phase="1.5" sway=".1" wr="26" wl="40" hr=".26,-.20,-.13" hl=".28,.16,-.07"/>
+    <f ms="180" z="-.04" phase="3" sway=".15" lean="20" wr="24" wl="38" hr=".27,-.20,-.15" hl=".29,.16,-.09"/><f ms="150" z="-.025" phase="4.5" sway=".08" wr="28" wl="42" hr=".26,-.20,-.13" hl=".28,.16,-.07"/>
+  </anim>
+  <anim id="dripling_battle_attack" figure="dripling" view="battle" flip="1">
+    <f ms="170" z="-.09" lean="4" hr=".02,-.24,.06" hl=".06,.20,.08" wr="110" wl="120" phase="1"/>
+    <f ms="70" dx="-36" z=".10" lean="26" hr="-.06,-.24,.14" hl=".0,.20,.14" wr="140" wl="140" fr="-.22,0,.10" fl=".06,0,.14" phase="2" sway=".5"/>
+    <f ms="70" dx="-78" z=".34" lean="22" hr=".02,-.24,.26" hl=".06,.20,.26" wr="120" wl="124" fr="-.24,0,.30" fl=".0,0,.34" phase="3" sway=".6"/>
+    <f ms="60" dx="-108" z=".16" lean="34" hr=".36,-.22,.06" hl=".34,.18,.18" wr="10" wl="60" fr="-.20,0,.14" fl=".14,0,.10" phase="4" hit="1" smear="140,0,.30,.86"/>
+    <f ms="60" dx="-112" z="-.04" lean="38" hr=".30,-.20,-.16" hl=".40,.14,-.02" wr="-40" wl="-6" phase="5" smear="70,-50,.34,.84"/>
+    <f ms="200" dx="-112" z="-.07" lean="34" hr=".26,-.20,-.18" hl=".38,.14,-.06" wr="-46" wl="-14" phase="6"/>
+    <f ms="80" dx="-74" z=".18" lean="2" hr=".22,-.20,.0" hl=".26,.16,.04" wr="30" wl="40" fr="-.08,0,.18" fl=".12,0,.20" phase="7" sway="-.5"/>
+    <f ms="80" dx="-30" z=".14" lean="6" hr=".22,-.20,-.04" hl=".26,.16,.0" wr="32" wl="44" fr="-.08,0,.14" fl=".12,0,.16" phase="8" sway="-.4"/>
+    <f ms="120" z="-.07" lean="20" hr=".27,-.20,-.14" hl=".29,.16,-.08" wr="26" wl="40" phase="9"/>
+  </anim>
+  <anim id="dripling_battle_hurt" figure="dripling" view="battle" flip="1">
+    <f ms="90" dx="8" z="-.03" lean="-18" hr=".16,-.24,.12" hl=".16,.20,.14" wr="80" wl="90" hurt="1" sway="-.4" phase="1"/><f ms="150" dx="16" z=".04" lean="-28" hr=".12,-.24,.18" hl=".12,.20,.18" wr="96" wl="104" fl=".14,0,.10" hurt="1" sway="-.6" phase="2"/>
+    <f ms="140" dx="9" z="-.08" lean="10" wr="30" wl="40" phase="3"/>
+  </anim>
+
+  <anim id="hulk_battle_idle" figure="hulk" view="battle" flip="1" loop="1">
+    <f ms="360" phase="0"/><f ms="280" z="-.02" lean="16" phase="1.4" sway=".08" wr="57"/><f ms="360" z="-.035" lean="17" phase="2.8" sway=".12" wr="56"/><f ms="280" z="-.02" lean="16" phase="4.2" sway=".05" wr="57"/>
+  </anim>
+  <anim id="hulk_battle_attack" figure="hulk" view="battle" flip="1">
+    <f ms="160" z="-.03" lean="8" hr=".26,-.36,-.06" wr="84" phase="1"/>
+    <f ms="280" z="-.06" lean="-8" hr=".02,-.34,.34" wr="128" phase="2" sway="-.3"/>
+    <f ms="90" dx="-34" z=".0" lean="10" hr=".10,-.32,.40" wr="120" phase="3" fr="-.26,0,.0" fl=".30,0,.14" sway=".2"/>
+    <f ms="60" dx="-58" z="-.05" lean="26" hr=".46,-.32,.12" wr="44" phase="4" fr="-.30,0,.04" fl=".30,0,0" smear="136,48,.62,1.34"/>
+    <f ms="70" dx="-60" z="-.12" lean="34" hr=".46,-.30,-.24" wr="-8" phase="5" fr="-.30,0,.04" fl=".30,0,0" hit="1" smear="92,-10,.62,1.34"/>
+    <f ms="340" dx="-60" z="-.14" lean="34" hr=".44,-.30,-.30" wr="-14" phase="6" fr="-.30,0,.02" fl=".30,0,0"/>
+    <f ms="180" dx="-36" z="-.06" lean="20" hr=".42,-.34,-.24" wr="30" phase="7"/><f ms="160" dx="-8" z="-.02" lean="14" hr=".40,-.34,-.22" wr="54" phase="8" fl=".20,0,.08"/>
+  </anim>
+  <anim id="hulk_battle_hurt" figure="hulk" view="battle" flip="1">
+    <f ms="110" dx="4" z="-.03" lean="0" hp="-14" wr="70" hurt="1" sway="-.3" phase="1"/><f ms="170" dx="8" z="-.05" lean="-5" hp="-18" wr="76" hurt="1" sway="-.4" phase="2"/><f ms="160" dx="3" z="-.04" lean="12" wr="60" phase="3"/>
+  </anim>
+
+  <anim id="bramwell_map_idle" figure="bramwell" view="map" loop="1" turns="0 -90 180 90" like="wren_map_idle"><pose hr=".10,-.28,-.10" wr="82" wy="-.12" hl=".28,.14,-.06" dy="0"/></anim>
+  <anim id="bramwell_map_walk" figure="bramwell" view="map" loop="1" turns="0 -90 180 90" like="wren_map_walk"><pose hr=".10,-.28,-.10" wr="78" wy="-.12" hl=".28,.14,-.06" dy="0"/></anim>
+  <anim id="isk_map_idle" figure="isk" view="map" loop="1" turns="0 -90 180 90" like="wren_map_idle"><pose hr=".12,-.22,-.24" wr="-4" wy="0" hl=".26,.26,-.06"/></anim>
+  <anim id="isk_map_walk" figure="isk" view="map" loop="1" turns="0 -90 180 90" like="wren_map_walk"><pose wr="-4" wy="0" hl=".26,.26,-.06"/></anim>
+  <anim id="oda_map_idle" figure="oda" view="map" loop="1" turns="0 -90 180 90" like="wren_map_idle"><pose hr=".18,-.24,-.08" wr="86" wy="-.10" hl=".16,.16,-.18"/></anim>
+  <anim id="oda_map_walk" figure="oda" view="map" loop="1" turns="0 -90 180 90" like="wren_map_walk"><pose hr=".18,-.24,-.08" wr="82" wy="-.10"/></anim>
+  <anim id="corvin_map_idle" figure="corvin" view="map" loop="1" turns="0 -90 180 90" like="wren_map_idle"><pose hr=".16,-.22,-.16" wr="76" wy="-.45" spread=".26"/></anim>
+  <anim id="corvin_map_walk" figure="corvin" view="map" loop="1" turns="0 -90 180 90" like="wren_map_walk"><pose hr=".16,-.22,-.16" wr="72" wy="-.45" spread=".26"/></anim>
+
+  <anim id="snuffer_map_idle" figure="snuffer" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hr=".24,-.18,-.10" hp="0"/>
+    <f ms="420" wr="84" phase="0"/><f ms="300" z="-.015" wr="84.5" lean="11" phase="1.2" sway=".04"/><f ms="420" z="-.03" wr="85" lean="12" phase="2.4" sway=".06"/><f ms="300" z="-.015" wr="84.5" lean="11" phase="3.6" sway=".04"/>
+  </anim>
+  <anim id="snuffer_map_walk" figure="snuffer" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hr=".24,-.18,-.10" hp="0"/>
+    <f ms="110" z="-.02" lean="16" wr="80" phase="0" sway=".3"/><f ms="110" z=".03" lean="14" wr="84" phase="1.6" sway=".4"/><f ms="110" z="-.02" lean="16" wr="88" phase="3.1" sway=".3"/><f ms="110" z=".03" lean="14" wr="84" phase="4.7" sway=".2"/>
+  </anim>
+  <anim id="warden_map_idle" figure="warden" view="map" loop="1" turns="0 -90 180 90" like="snuffer_map_idle"><pose yaw="0" hyaw="0"/></anim>
+  <anim id="warden_map_walk" figure="warden" view="map" loop="1" turns="0 -90 180 90" like="snuffer_map_walk"><pose yaw="0" hyaw="0"/></anim>
+  <anim id="dripling_map_idle" figure="dripling" view="map" loop="1" turns="0 -90 180 90" like="dripling_battle_idle"><pose yaw="0" hr=".22,-.26,-.08" hl=".22,.24,-.08"/></anim>
+  <anim id="dripling_map_walk" figure="dripling" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hr=".22,-.26,-.06" hl=".22,.24,-.06" wr="40" wl="40"/>
+    <f ms="90" z="-.03" lean="20" fr="-.16,0,.04" fl=".16,0,0" phase="0" sway=".3"/><f ms="90" z=".07" lean="16" fr="-.02,0,.10" fl=".04,0,.05" phase="1.6" sway=".4"/><f ms="90" z="-.03" lean="20" fr=".16,0,0" fl="-.16,0,.04" phase="3.1" sway=".3"/><f ms="90" z=".07" lean="16" fr=".04,0,.05" fl="-.02,0,.10" phase="4.7" sway=".4"/>
+  </anim>
+  <anim id="hulk_map_idle" figure="hulk" view="map" loop="1" turns="0 -90 180 90" like="hulk_battle_idle"><pose yaw="0" hyaw="0" hr=".34,-.40,-.16" wr="72" wy="-.2" hl=".22,.46,-.26" fr="0,0,0" fl=".06,0,0"/></anim>
+  <anim id="hulk_map_walk" figure="hulk" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hr=".34,-.40,-.16" wr="72" wy="-.2" hl=".22,.46,-.26"/>
+    <f ms="140" z="-.03" lean="16" fr="-.20,0,.05" fl=".22,0,0" phase="0"/><f ms="140" z=".02" lean="14" fr="0,0,.12" fl=".04,0,0" phase="1.6"/><f ms="140" z="-.03" lean="16" fr=".22,0,0" fl="-.20,0,.05" phase="3.1"/><f ms="140" z=".02" lean="14" fr=".04,0,0" fl="0,0,.12" phase="4.7"/>
+  </anim>
+  <anim id="post_off" figure="post" view="small"><f ms="0" off="1"/></anim>
+  <anim id="shrine" figure="shrine" view="prop"><f ms="0"/></anim>
+
+  <!-- promoted heroes, the drowned chapel and its folk; mirror="1" also turns the lunge round -->
+  <anim id="wren2_battle_idle" figure="wren2" view="battle" loop="1" like="wren_battle_idle"/>
+  <anim id="wren2_battle_hurt" figure="wren2" view="battle" like="wren_battle_hurt"/>
+  <anim id="wren2_battle_attack" figure="wren2" view="battle" like="wren_battle_attack"/>
+  <anim id="wren2_map_idle" figure="wren2" view="map" loop="1" turns="0 -90 180 90" like="wren_map_idle"/>
+  <anim id="wren2_map_walk" figure="wren2" view="map" loop="1" turns="0 -90 180 90" like="wren_map_walk"/>
+  <anim id="bramwell2_battle_idle" figure="bramwell2" view="battle" loop="1" like="bramwell_battle_idle"/>
+  <anim id="bramwell2_battle_hurt" figure="bramwell2" view="battle" like="bramwell_battle_hurt"/>
+  <anim id="bramwell2_battle_attack" figure="bramwell2" view="battle" like="bramwell_battle_attack"/>
+  <anim id="bramwell2_map_idle" figure="bramwell2" view="map" loop="1" turns="0 -90 180 90" like="bramwell_map_idle"/>
+  <anim id="bramwell2_map_walk" figure="bramwell2" view="map" loop="1" turns="0 -90 180 90" like="bramwell_map_walk"/>
+  <anim id="isk2_battle_idle" figure="isk2" view="battle" loop="1" like="isk_battle_idle"/>
+  <anim id="isk2_battle_hurt" figure="isk2" view="battle" like="isk_battle_hurt"/>
+  <anim id="isk2_battle_attack" figure="isk2" view="battle" like="isk_battle_attack"/>
+  <anim id="isk2_map_idle" figure="isk2" view="map" loop="1" turns="0 -90 180 90" like="isk_map_idle"/>
+  <anim id="isk2_map_walk" figure="isk2" view="map" loop="1" turns="0 -90 180 90" like="isk_map_walk"/>
+  <anim id="oda2_battle_idle" figure="oda2" view="battle" loop="1" like="oda_battle_idle"/>
+  <anim id="oda2_battle_hurt" figure="oda2" view="battle" like="oda_battle_hurt"/>
+  <anim id="oda2_map_idle" figure="oda2" view="map" loop="1" turns="0 -90 180 90" like="oda_map_idle"/>
+  <anim id="oda2_map_walk" figure="oda2" view="map" loop="1" turns="0 -90 180 90" like="oda_map_walk"/>
+  <anim id="corvin2_battle_idle" figure="corvin2" view="battle" loop="1" like="corvin_battle_idle"/>
+  <anim id="corvin2_battle_hurt" figure="corvin2" view="battle" like="corvin_battle_hurt"/>
+  <anim id="corvin2_battle_attack" figure="corvin2" view="battle" like="corvin_battle_attack"/>
+  <anim id="corvin2_map_idle" figure="corvin2" view="map" loop="1" turns="0 -90 180 90" like="corvin_map_idle"/>
+  <anim id="corvin2_map_walk" figure="corvin2" view="map" loop="1" turns="0 -90 180 90" like="corvin_map_walk"/>
+  <anim id="sexton_battle_idle" figure="sexton" view="battle" flip="1" mirror="1" loop="1" like="corvin_battle_idle"/>
+  <anim id="sexton_battle_hurt" figure="sexton" view="battle" flip="1" mirror="1" like="corvin_battle_hurt"/>
+  <anim id="sexton_battle_attack" figure="sexton" view="battle" flip="1" mirror="1" like="corvin_battle_attack"/>
+  <anim id="sexton_map_idle" figure="sexton" view="map" loop="1" turns="0 -90 180 90" like="corvin_map_idle"/>
+  <anim id="sexton_map_walk" figure="sexton" view="map" loop="1" turns="0 -90 180 90" like="corvin_map_walk"/>
+  <anim id="wickshot_battle_idle" figure="wickshot" view="battle" flip="1" mirror="1" loop="1" like="isk_battle_idle"/>
+  <anim id="wickshot_battle_hurt" figure="wickshot" view="battle" flip="1" mirror="1" like="isk_battle_hurt"/>
+  <anim id="wickshot_battle_attack" figure="wickshot" view="battle" flip="1" mirror="1" like="isk_battle_attack"/>
+  <anim id="wickshot_map_idle" figure="wickshot" view="map" loop="1" turns="0 -90 180 90" like="isk_map_idle"/>
+  <anim id="wickshot_map_walk" figure="wickshot" view="map" loop="1" turns="0 -90 180 90" like="isk_map_walk"/>
+  <anim id="chorister_battle_idle" figure="chorister" view="battle" flip="1" loop="1" like="snuffer_battle_idle"><pose hr=".24,-.22,.16" hl=".34,-.12,-.26" orb=".55"/></anim>
+  <anim id="chorister_battle_hurt" figure="chorister" view="battle" flip="1" like="snuffer_battle_hurt"><pose hr=".14,-.22,.20" hl=".24,-.10,-.26"/></anim>
+  <anim id="chorister_battle_attack" figure="chorister" view="battle" flip="1">
+    <pose hl=".34,-.12,-.26"/>
+    <f ms="140" lean="6" hr=".28,-.20,.06" orb=".7" phase="1"/>
+    <f ms="150" z="-.03" lean="-4" hr=".14,-.22,.30" orb=".95" phase="2" sway="-.2" hp="0"/>
+    <f ms="230" z="-.04" lean="-10" hr=".02,-.22,.44" orb="1.35" phase="3" sway="-.3" hp="-6"/>
+    <f ms="60" z=".02" lean="16" hr=".42,-.20,.24" orb="1.1" phase="4" sway=".5" hit="1"/>
+    <f ms="260" z="-.04" lean="22" hr=".54,-.18,.08" phase="5" sway=".4"/>
+    <f ms="150" z="-.02" lean="10" hr=".36,-.20,.02" orb=".3" phase="6"/>
+    <f ms="120" lean="6" hr=".30,-.20,.02" orb=".5" phase="7"/>
+  </anim>
+  <anim id="chorister_map_idle" figure="chorister" view="map" loop="1" turns="0 -90 180 90" like="snuffer_map_idle"><pose yaw="0" hyaw="0" hr=".28,-.20,.14" hl=".32,.10,-.18" orb=".6"/></anim>
+  <anim id="chorister_map_walk" figure="chorister" view="map" loop="1" turns="0 -90 180 90" like="snuffer_map_walk"><pose yaw="0" hyaw="0" hr=".28,-.20,.14" hl=".32,.10,-.18" orb=".6"/></anim>
+  <anim id="cantor_battle_idle" figure="cantor" view="battle" flip="1" loop="1" like="snuffer_battle_idle"><pose hr=".24,-.22,.16" hl=".34,-.12,-.26" orb=".55"/></anim>
+  <anim id="cantor_battle_hurt" figure="cantor" view="battle" flip="1" like="snuffer_battle_hurt"><pose hr=".14,-.22,.20" hl=".24,-.10,-.26"/></anim>
+  <anim id="cantor_battle_attack" figure="cantor" view="battle" flip="1">
+    <pose hl=".34,-.12,-.26"/>
+    <f ms="140" lean="6" hr=".28,-.20,.06" orb=".7" phase="1"/>
+    <f ms="150" z="-.03" lean="-4" hr=".14,-.22,.30" orb=".95" phase="2" sway="-.2" hp="0"/>
+    <f ms="230" z="-.04" lean="-10" hr=".02,-.22,.44" orb="1.35" phase="3" sway="-.3" hp="-6"/>
+    <f ms="60" z=".02" lean="16" hr=".42,-.20,.24" orb="1.1" phase="4" sway=".5" hit="1"/>
+    <f ms="260" z="-.04" lean="22" hr=".54,-.18,.08" phase="5" sway=".4"/>
+    <f ms="150" z="-.02" lean="10" hr=".36,-.20,.02" orb=".3" phase="6"/>
+    <f ms="120" lean="6" hr=".30,-.20,.02" orb=".5" phase="7"/>
+  </anim>
+  <anim id="cantor_map_idle" figure="cantor" view="map" loop="1" turns="0 -90 180 90" like="snuffer_map_idle"><pose yaw="0" hyaw="0" hr=".28,-.20,.14" hl=".32,.10,-.18" orb=".6"/></anim>
+  <anim id="cantor_map_walk" figure="cantor" view="map" loop="1" turns="0 -90 180 90" like="snuffer_map_walk"><pose yaw="0" hyaw="0" hr=".28,-.20,.14" hl=".32,.10,-.18" orb=".6"/></anim>
+  <anim id="chest" figure="chest" view="small"><f ms="0"/></anim>
+  <anim id="chest_open" figure="chest" view="small"><f ms="0" open="1"/></anim>
+  <anim id="brazier" figure="brazier" view="small"><f ms="0"/></anim>
+  <anim id="brazier_off" figure="brazier" view="small"><f ms="0" off="1"/></anim>
+  <anim id="pillar" figure="pillar" view="small"><f ms="0"/></anim>
+  <anim id="pew" figure="pew" view="prop"><f ms="0"/></anim>
+  <anim id="organ" figure="organ" view="tower"><f ms="0"/></anim>
+</sprites>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Map letters are terrain ids in rules.xml. b and s are drawn over water. -->
+<chapter id="1" name="The Causeway Lamps" tile="32" goal="Defeat the Bellwarden" lose="Wren must not fall">
+  <row>gggttgggggwwwggttgggwwwggggttggg</row>
+  <row>ggggggggggwwwggggtggwwwgggggtggg</row>
+  <row>ggggggggggwwwggrrggggwwwgggggggg</row>
+  <row>gggggggggggsssgrrggggwwwgggttggg</row>
+  <row>ggppppggggggwwwggggggwwwggtttggg</row>
+  <row>ggpppppgggggwwwggppppbbbppggtggg</row>
+  <row>gggpppppggggwwwgppppgwwwppppgggg</row>
+  <row>gggggpppppppbbbppggggwwwggppdddg</row>
+  <row>tggggggpppgwwwwpggttgwwwgggpppgg</row>
+  <row>ttggggggggggwwwpgtttggwwwggggggg</row>
+  <row>tttggggtgggggwwppgtggggwwwggtggg</row>
+  <row>gtgggttttggggwwwppggggggssgtttgg</row>
+  <row>ggggggttggggggwwwppppppgwwwgttgg</row>
+  <row>gggggggggggggggssggggpggwwwggggg</row>
+  <row>ggtggggggggggggwwwgggggggwwwgggg</row>
+  <row>gggggggttggggggwwwggtgggggwwwggg</row>
+  <prop id="tower" x="4" y="3" solid="3,3 4,3 5,3 3,2 4,2 5,2" light="4"/>
+  <prop id="hut" x="8" y="4" solid="7,4 8,4 9,4 7,3 8,3 9,3"/>
+  <prop id="jetty" x="13" y="7" flat="1"/><prop id="jetty" x="22" y="5" flat="1"/>
+  <prop id="ruin" x="17" y="1" solid="16,1 17,1 18,1"/>
+  <prop id="shrine" x="29" y="6" solid="28,6 29,6 30,6 28,5 29,5 30,5"/>
+  <prop id="oak" at="0,2 1,5 6,1 13,1 14,5 20,3 24,1 31,3 26,1 0,12 4,13 9,10 12,13 18,14 22,10 31,10 29,13 23,14 30,15 9,2 27,10"/>
+  <prop id="maple" at="1,1 9,1 15,0 25,3 20,8 11,12 3,10 28,15 31,5 5,15 19,11"/>
+  <decor id="flowers" at="6,3 2,8 10,8 18,4 19,7 26,8 8,12 21,14 30,12 13,5"/>
+  <decor id="stones" at="15,2 16,3 16,2 15,3 5,9 24,9 11,10"/>
+  <decor id="steps" at="11,3 12,3 13,3 24,11 25,11 15,13 16,13"/>
+  <decor id="lily" at="11,1 13,9 22,8 25,14 16,15"/>
+  <decor id="reeds" at="12,2 14,6 21,1 23,4 14,10 26,13 24,10 17,14"/>
+  <lamp x="10" y="6" lit="1"/><lamp x="4" y="7" lit="1"/><lamp x="17" y="6" lit="1"/><lamp x="25" y="4" lit="0"/><lamp x="18" y="11" lit="1"/>
+
+  <unit id="wren" x="7" y="7"/><unit id="bramwell" x="8" y="7"/><unit id="isk" x="7" y="8"/><unit id="oda" x="6" y="6"/>
+  <unit id="dripling" x="16" y="7" ai="charge"/><unit id="dripling" x="18" y="9" ai="charge"/>
+  <unit id="snuffer" x="19" y="6" ai="snuff"/><unit id="snuffer" x="17" y="12" ai="snuff"/>
+  <unit id="hulk" x="25" y="6" ai="wait"/><unit id="dripling" x="26" y="9" ai="wait"/><unit id="snuffer" x="27" y="7" ai="wait"/>
+  <unit id="warden" x="29" y="7" ai="hold"/>
+
+  <event turn="3" scene="night"><unit id="corvin" x="18" y="2"/></event>
+  <event turn="5" scene="flank"><unit id="dripling" x="8" y="15" ai="charge"/><unit id="dripling" x="11" y="15" ai="charge"/></event>
+
+  <scene id="intro">
+    <line who="wren">Third lamp out since sundown. Oil's full, wick's dry. Nothing wrong with it, except it won't stay lit.</line>
+    <line who="bramwell">It isn't the lamp, it's the bell. I heard it across the water. One toll for every light that dies.</line>
+    <line who="isk">Then we cross and break the bell. I count wax-runts on the island, and things in hoods behind them.</line>
+    <line who="oda">Keep close to Wren's lantern, all of you. I can mend what I can see. I can't mend what the dark takes.</line>
+  </scene>
+  <scene id="night">
+    <line who="wren">There goes the last of the sun. If a lamp's out, we won't see what's standing under it.</line>
+    <line who="corvin">Then you'll want someone who knows how they march. I wore that hood till this morning. Point me at the bell.</line>
+    <line who="bramwell">A deserter with an axe. I've trusted worse doors than that.</line>
+  </scene>
+  <scene id="flank">
+    <line who="isk">Movement on the south bank, behind us. They're going around for the tower!</line>
+  </scene>
+  <scene id="boss">
+    <line who="warden">Little keeper. You have carried that flame so far, and it is so very heavy.</line>
+    <line who="wren">It weighs about as much as a lantern. Step away from the bell.</line>
+  </scene>
+  <scene id="win">
+    <line who="warden">Eight more bells... between here and the Hollow Lamp... you cannot light them all...</line>
+    <line who="wren">Eight. Good. I only packed oil for ten.</line>
+    <line who="oda">Look back. The causeway's burning gold from end to end.</line>
+  </scene>
+  <scene id="lose">
+    <line who="oda">Wren? Wren! Somebody get the lantern. Don't let it go out!</line>
+  </scene>
+</chapter>

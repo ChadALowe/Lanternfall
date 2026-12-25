@@ -1,0 +1,53 @@
+/* Colours arrive as variables from data/ui.xml. */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ground,#10272d);color:var(--ink,#f6ead0);font:16px/1.45 Rubik,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#screen{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;outline:0}
+h1,h2,b,button,#banner,#toast,dd{font-family:"Jersey 15",ui-monospace,monospace;font-weight:400;line-height:1.05}
+h2{font-size:30px;margin:0 0 8px}p{margin:0}em{font-style:normal;color:var(--gold)}
+button{font-size:22px;min-height:46px;padding:4px 16px 6px;color:var(--ink);background:var(--raise);border:2px solid var(--line);border-radius:3px;cursor:pointer;touch-action:manipulation}
+button.go,button.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+button.quiet{background:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#hud{position:fixed;inset:8px 8px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#hud .tools{display:flex;gap:8px;pointer-events:auto}
+.chip{background:var(--panel);border:2px solid var(--line);border-radius:3px;padding:5px 12px 6px;display:grid}
+.chip b{font-size:24px}.chip span{font-size:14px;color:var(--soft)}
+#panel{position:fixed;inset:auto 8px 8px;margin-inline:auto;max-width:560px;background:var(--panel);border:2px solid var(--line);border-radius:3px;padding:10px 12px;display:grid;gap:10px}
+.hint{color:var(--soft)}.hint em{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.card>.info:only-child{grid-column:1/-1}
+.face{image-rendering:pixelated;display:block;background:var(--raise);border-radius:2px}
+.info{display:grid;gap:5px;font-size:14px}.info p{color:var(--soft)}.info p em{display:block}
+.name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.name b{font-size:26px}.name span{color:var(--soft)}
+.hp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.meter{height:9px;background:var(--ground);border-radius:2px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ally)}.meter.foe i{background:var(--foe)}
+dl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0}dt{font-size:13px;color:var(--soft)}dd{margin:0;font-size:22px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:14px}.side{display:grid;gap:5px;align-content:start;font-size:14px}.side b{font-size:26px}.side dl{display:grid;gap:0}.side dl div{display:flex;justify-content:space-between;align-items:baseline}
+.good{color:var(--ally)}.bad{color:var(--gold)}.side.foe{text-align:start}
+#toast{position:fixed;inset:30% 0 auto;margin:auto;width:max-content;max-width:90vw;background:var(--panel);border:2px solid var(--gold);border-radius:3px;padding:6px 18px 8px;font-size:26px}
+#banner{position:fixed;inset:36% 0 auto;text-align:center;font-size:46px;padding:12px 0 16px;color:var(--accentInk);background:var(--accent)}
+#banner.foe{background:var(--ground);color:var(--foe);box-shadow:0 0 0 2px var(--foe)}
+#talk{position:fixed;inset:auto 0 0;padding:0 8px 8px;display:grid;max-width:760px;margin-inline:auto}
+.stand{display:flex;justify-content:space-between;align-items:flex-end;padding:0 10px}
+#talk.foe .stand{flex-direction:row-reverse}#talk .face{background:none}#talk #skip{margin-bottom:10px;background:var(--panel)}
+.say{display:grid;gap:4px;align-content:start;text-align:start;min-height:148px;padding:14px 18px;background:var(--panel);font:17px/1.5 Rubik,system-ui,sans-serif}
+.say b{font-size:28px;color:var(--gold)}#talk.foe .say b{color:var(--foe)}
+#title{position:fixed;inset:0;display:grid;place-items:center;background:var(--ground)}#title.ready{background:none}#title button.quiet{background:var(--panel)}
+#titlebox{display:grid;gap:12px;width:min(320px,86vw);text-align:center;margin-bottom:22vh}
+#titlebox h1{font-size:76px;margin:0}#titlebox p{margin-bottom:12px}
+#modal{position:fixed;inset:0;display:flex;padding:16px;background:color-mix(in srgb,var(--ground) 70%,transparent);overflow:auto}
+.sheet{margin:auto;display:grid;gap:12px;width:min(460px,100%);background:var(--panel);border:2px solid var(--line);border-radius:3px;padding:18px}
+.sheet h2{margin:0}.sheet ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}.soft{color:var(--soft)}
+.opt{display:grid;gap:6px}.seg{display:flex;gap:6px}.seg button{flex:1}
+.level dl{display:grid;gap:2px}.level dl div{display:flex;justify-content:space-between;align-items:baseline}
+#err{position:fixed;inset:auto 16px 16px;background:var(--ground,#10272d);padding:12px}
+/* .dock is set from the dock.height key: short screens keep panels at the side */
+.dock #panel{inset:auto 8px 8px auto;width:min(380px,48vw);margin:0;max-height:calc(100dvh - 74px);overflow:auto;gap:8px}
+.dock .row{position:sticky;bottom:-10px;margin:0 -12px -10px;padding:6px 12px 10px;background:var(--panel)}
+.dock .card .hint{display:none}.dock .card dl{gap:2px 10px;justify-content:space-between}.dock .card dd{font-size:20px}
+.dock #title{place-items:center end;padding-inline-end:5vw}.dock #titlebox{margin:0;gap:8px}.dock #titlebox h1{font-size:54px}.dock #titlebox p{margin:0}
+.dock .say{min-height:104px}.dock #banner{font-size:36px}
+.level .card dl,.dock .level .card dl{display:grid;grid-template-columns:minmax(0,190px);gap:3px;justify-content:start}

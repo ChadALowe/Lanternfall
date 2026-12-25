@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every number the rules use. -->
+<rules>
+  <key name="hit.base" value="72"/><key name="hit.perSkill" value="2"/><key name="avoid.perSpeed" value="2"/>
+  <key name="hit.min" value="5"/><key name="hit.max" value="100"/>
+  <key name="crit.perSkill" value="0.5"/><key name="crit.multiplier" value="3"/>
+  <key name="follow.speedMargin" value="4"/>
+  <key name="triangle.hit" value="15"/><key name="triangle.damage" value="1"/>
+  <key name="light.hit" value="10"/><key name="light.avoid" value="10"/><key name="light.defense" value="1"/>
+  <key name="light.radius" value="3"/>
+  <key name="lamp.radius" value="2.5"/><key name="sight.radius" value="2"/><key name="tower.radius" value="4"/>
+  <key name="xp.level" value="100"/><key name="xp.hit" value="12"/><key name="xp.kill" value="34"/><key name="xp.perLevelGap" value="4"/><key name="xp.boss" value="40"/>
+  <key name="xp.heal" value="17"/><key name="xp.lamp" value="10"/><key name="xp.min" value="1"/><key name="xp.miss" value="1"/>
+  <key name="heal.base" value="9"/><key name="night.turn" value="3"/>
+  <key name="ai.kill" value="60"/><key name="ai.keeper" value="8"/><key name="ai.counter" value="0.45"/><key name="ai.terrain" value="0.15"/><key name="ai.snuff" value="14"/>
+  <beats weapon="sword" over="axe"/><beats weapon="axe" over="spear"/><beats weapon="spear" over="sword"/>
+
+  <terrain id="g" name="Grass" cost="1" avoid="0" defense="0"/>
+  <terrain id="p" name="Road" cost="1" avoid="0" defense="0"/>
+  <terrain id="t" name="Tall grass" cost="2" avoid="20" defense="0"/>
+  <terrain id="b" name="Bridge" cost="1" avoid="0" defense="0"/>
+  <terrain id="s" name="Stepping stones" cost="2" avoid="-10" defense="0"/>
+  <terrain id="r" name="Ruins" cost="2" avoid="15" defense="2"/>
+  <terrain id="d" name="Bell dais" cost="1" avoid="10" defense="2"/>
+  <terrain id="w" name="Water" cost="0" avoid="0" defense="0"/>
+
+  <weapon id="wick-knife" name="Wick sabre" type="sword" might="5" hit="8" crit="6" min="1" max="1"/>
+  <weapon id="hook-spear" name="Lamp spear" type="spear" might="6" hit="4" crit="0" min="1" max="1"/>
+  <weapon id="marsh-bow" name="Marsh bow" type="bow" might="6" hit="6" crit="5" min="2" max="2"/>
+  <weapon id="felling-axe" name="Felling axe" type="axe" might="8" hit="-6" crit="4" min="1" max="1"/>
+  <weapon id="salve" name="Salve kettle" type="staff" might="0" hit="0" crit="0" min="1" max="1" heals="1"/>
+  <weapon id="glass" name="Lamp shards" type="sword" might="4" hit="6" crit="4" min="1" max="1"/>
+  <weapon id="snuffer" name="Great snuffer" type="spear" might="6" hit="2" crit="0" min="1" max="1"/>
+  <weapon id="lamppost" name="Torn lamp post" type="axe" might="8" hit="-14" crit="0" min="1" max="1"/>
+  <weapon id="deadbell" name="Dead bell" type="spear" might="8" hit="6" crit="0" min="1" max="1"/>
+
+  <!-- growth = percent chance per level of +1 -->
+  <unit id="wren" name="Wren" role="Lamp keeper" side="ally" weapon="wick-knife" level="1" hp="21" power="6" skill="8" speed="9" defense="4" move="5" growth="75 50 55 60 35" keeper="1"/>
+  <unit id="bramwell" name="Bramwell" role="Doorbearer" side="ally" weapon="hook-spear" level="3" hp="27" power="8" skill="7" speed="5" defense="9" move="4" growth="85 50 35 20 60"/>
+  <unit id="isk" name="Isk" role="Poacher" side="ally" weapon="marsh-bow" level="2" hp="19" power="6" skill="9" speed="8" defense="3" move="5" growth="60 50 65 55 20"/>
+  <unit id="oda" name="Oda" role="Field healer" side="ally" weapon="salve" level="2" hp="19" power="6" skill="5" speed="6" defense="3" move="5" growth="60 60 40 45 25"/>
+  <unit id="corvin" name="Corvin" role="Deserter" side="ally" weapon="felling-axe" level="3" hp="28" power="9" skill="6" speed="7" defense="6" move="5" growth="85 60 35 40 35"/>
+  <unit id="dripling" name="Dripling" role="Wax runt" side="foe" weapon="glass" level="1" hp="15" power="4" skill="5" speed="7" defense="2" move="5" growth="0 0 0 0 0"/>
+  <unit id="snuffer" name="Snuffer" role="Lamp killer" side="foe" weapon="snuffer" level="2" hp="19" power="5" skill="5" speed="4" defense="4" move="4" growth="0 0 0 0 0" snuffs="1"/>
+  <unit id="hulk" name="Tallow hulk" role="Wax giant" side="foe" weapon="lamppost" level="4" hp="29" power="8" skill="4" speed="2" defense="5" move="3" growth="0 0 0 0 0"/>
+  <unit id="warden" name="Ossel" role="Bellwarden" side="foe" weapon="deadbell" level="6" hp="34" power="8" skill="8" speed="6" defense="7" move="0" growth="0 0 0 0 0" boss="1"/>
+</rules>

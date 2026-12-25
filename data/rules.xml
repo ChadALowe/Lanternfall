@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every number the rules use. -->
+<rules>
+  <key name="hit.base" value="72"/><key name="hit.perSkill" value="2"/><key name="avoid.perSpeed" value="2"/>
+  <key name="hit.min" value="5"/><key name="hit.max" value="100"/>
+  <key name="crit.perSkill" value="0.5"/><key name="crit.multiplier" value="3"/>
+  <key name="follow.speedMargin" value="4"/>
+  <key name="triangle.hit" value="15"/><key name="triangle.damage" value="1"/>
+  <key name="light.hit" value="10"/><key name="light.avoid" value="10"/><key name="light.defense" value="1"/>
+  <key name="light.radius" value="3"/>
+  <key name="lamp.radius" value="2.5"/><key name="sight.radius" value="2"/><key name="tower.radius" value="4"/>
+  <key name="perk.flame" value="1.5"/><key name="perk.shelter" value="2"/><key name="perk.reach" value="1"/><key name="perk.hearth" value="4"/><key name="perk.breaker" value="4"/>
+  <key name="xp.level" value="100"/><key name="xp.hit" value="12"/><key name="xp.kill" value="34"/><key name="xp.perLevelGap" value="4"/><key name="xp.boss" value="40"/>
+  <key name="xp.heal" value="17"/><key name="xp.lamp" value="10"/><key name="xp.min" value="1"/><key name="xp.miss" value="1"/>
+  <key name="heal.base" value="9"/><key name="foe.growth" value="0.6"/><key name="bag.size" value="5"/><key name="promote.level" value="5"/><key name="stat.cap" value="30"/><key name="sell.rate" value="0.5"/><key name="bane.multiplier" value="2"/><key name="xp.promoted" value="4"/>
+  <key name="ai.kill" value="60"/><key name="ai.keeper" value="8"/><key name="ai.counter" value="0.45"/><key name="ai.terrain" value="0.15"/><key name="ai.snuff" value="14"/>
+  <beats weapon="sword" over="axe"/><beats weapon="axe" over="spear"/><beats weapon="spear" over="sword"/>
+
+  <!-- layer = which ground the renderer draws: base, path, tall, water or wall. cost 0 can't be crossed. -->
+  <terrain id="g" name="Grass" layer="base" cost="1" avoid="0" defense="0"/>
+  <terrain id="p" name="Road" layer="path" cost="1" avoid="0" defense="0"/>
+  <terrain id="t" name="Tall grass" layer="tall" cost="2" avoid="20" defense="0"/>
+  <terrain id="b" name="Bridge" layer="water" cost="1" avoid="0" defense="0"/>
+  <terrain id="s" name="Stepping stones" layer="water" cost="2" avoid="-10" defense="0"/>
+  <terrain id="r" name="Ruins" layer="base" cost="2" avoid="15" defense="2"/>
+  <terrain id="d" name="Bell dais" layer="path" cost="1" avoid="10" defense="2"/>
+  <terrain id="w" name="Water" layer="water" cost="0" avoid="0" defense="0"/>
+  <terrain id="f" name="Flagstones" layer="base" cost="1" avoid="0" defense="0"/>
+  <terrain id="m" name="Processional" layer="path" cost="1" avoid="0" defense="0"/>
+  <terrain id="u" name="Rubble" layer="tall" cost="2" avoid="20" defense="1"/>
+  <terrain id="#" name="Wall" layer="wall" cost="0" avoid="0" defense="0"/>
+
+  <!-- uses = strikes before it breaks. wear: hit costs a use per landed blow, shot costs one per throw.
+       bane doubles might against that kin. pierce = share of defence ignored. for = only that hero can use it. -->
+  <weapon id="wick-knife" name="Wick sabre" icon="sabre" type="sword" might="5" hit="8" crit="6" min="1" max="1" uses="18" wear="hit" price="480" text="A lamp trimmer's blade, ground down from something longer."/>
+  <weapon id="needle" name="Reed needle" icon="needle" type="sword" might="4" hit="14" crit="24" min="1" max="1" uses="12" wear="hit" price="860" text="Thin and quick. Lands critical hits far more often."/>
+  <weapon id="ember-brand" name="Ember brand" icon="brand" type="sword" might="7" hit="6" crit="4" min="1" max="1" uses="12" wear="hit" price="1400" bane="wax" for="wren" text="Burns while Wren holds it. Wax foes take double might."/>
+  <weapon id="hook-spear" name="Lamp spear" icon="spear" type="spear" might="6" hit="4" crit="0" min="1" max="1" uses="16" wear="hit" price="460" text="For reaching high wicks. Reaches other things too."/>
+  <weapon id="marsh-dart" name="Marsh dart" icon="dart" type="spear" might="4" hit="0" crit="0" min="1" max="2" uses="10" wear="shot" price="520" text="Can be thrown two tiles."/>
+  <weapon id="gate-pike" name="Gate pike" icon="pike" type="spear" might="10" hit="-10" crit="0" min="1" max="1" uses="10" wear="hit" price="820" text="Heavy, slow to aim, and hard to argue with."/>
+  <weapon id="felling-axe" name="Felling axe" icon="axe" type="axe" might="8" hit="-6" crit="4" min="1" max="1" uses="16" wear="hit" price="430" text="Corvin's own. The notches are trees, mostly."/>
+  <weapon id="hatchet" name="Hatchet" icon="hatchet" type="axe" might="6" hit="-10" crit="0" min="1" max="2" uses="10" wear="shot" price="540" text="Can be thrown two tiles."/>
+  <weapon id="bell-maul" name="Bell maul" icon="maul" type="axe" might="8" hit="-10" crit="0" min="1" max="1" uses="10" wear="hit" price="980" bane="bell" text="Cast to crack bells. Bell folk take double might."/>
+  <weapon id="marsh-bow" name="Marsh bow" icon="bow" type="bow" might="6" hit="6" crit="5" min="2" max="2" uses="18" wear="shot" price="500" text="Shoots two tiles away. No use up close."/>
+  <weapon id="long-bow" name="Reed longbow" icon="longbow" type="bow" might="8" hit="0" crit="5" min="2" max="3" uses="12" wear="shot" price="960" text="Shoots two or three tiles away."/>
+  <weapon id="salve" name="Salve kettle" icon="kettle" type="staff" might="0" hit="0" crit="0" min="1" max="1" uses="10" wear="shot" price="520" heals="1" text="Warm salve for whoever stands beside you."/>
+  <weapon id="far-kettle" name="Far kettle" icon="farkettle" type="staff" might="0" hit="0" crit="0" min="1" max="3" uses="6" wear="shot" price="1100" heals="1" text="Its steam carries up to three tiles."/>
+  <weapon id="glass" name="Lamp shards" icon="shards" type="sword" might="4" hit="6" crit="4" min="1" max="1" uses="60" wear="hit" price="0" text="Broken lamp glass."/>
+  <weapon id="snuffer" name="Great snuffer" icon="gsnuffer" type="spear" might="6" hit="2" crit="0" min="1" max="1" uses="60" wear="hit" price="0" text="Kills lamps, and lamp keepers."/>
+  <weapon id="lamppost" name="Torn lamp post" icon="lamppost" type="axe" might="8" hit="-14" crit="0" min="1" max="1" uses="60" wear="hit" price="0" text="Still has the bracket on it."/>
+  <weapon id="deadbell" name="Dead bell" icon="deadbell" type="spear" might="8" hit="6" crit="0" min="1" max="1" uses="99" wear="hit" price="0" text="Tolls without a sound."/>
+  <weapon id="grave-spade" name="Grave spade" icon="spade" type="axe" might="7" hit="-4" crit="0" min="1" max="1" uses="60" wear="hit" price="0" text="Digs one kind of hole."/>
+  <weapon id="wax-bow" name="Wax bow" icon="waxbow" type="bow" might="5" hit="4" crit="0" min="2" max="2" uses="60" wear="shot" price="0" text="Shoots two tiles away."/>
+  <weapon id="dirge" name="Dirge" icon="hymnal" type="song" might="4" hit="4" crit="0" min="1" max="2" uses="60" wear="shot" price="0" pierce="0.5" text="A song that passes through half of any armour."/>
+  <weapon id="cantata" name="Cantata" icon="hymnal" type="song" might="6" hit="8" crit="0" min="1" max="2" uses="99" wear="shot" price="0" pierce="0.5" text="Passes through half of any armour."/>
+
+  <item id="honey-salve" name="Honey salve" icon="jar" kind="tonic" amount="10" uses="3" price="240" text="Restores 10 HP to whoever uses it."/>
+  <item id="flare-jar" name="Flare jar" icon="flare" kind="flare" radius="3" turns="3" uses="2" price="320" text="Lights the ground around you for 3 turns."/>
+  <item id="kindled-wick" name="Kindled wick" icon="wick" kind="promote" uses="1" price="2400" text="Promotes a hero of level 5 or higher."/>
+  <item id="iron-draught" name="Iron draught" icon="draught" kind="boost" stat="defense" amount="2" uses="1" price="1300" text="Raises Defence by 2 for good."/>
+  <item id="heron-boots" name="Heron boots" icon="boot" kind="boost" stat="speed" amount="2" uses="1" price="1300" text="Raises Speed by 2 for good."/>
+
+  <perk id="flame" name="Wide flame" text="Wren's lantern lights a wider circle."/>
+  <perk id="shelter" name="Shelter" text="Allies next to Bramwell take 2 less damage."/>
+  <perk id="reach" name="Long draw" text="Bows reach one tile further."/>
+  <perk id="hearth" name="Hearth" text="Allies next to Oda recover 4 HP each turn."/>
+  <perk id="breaker" name="Bellbreaker" text="Hits bell folk for 4 more damage."/>
+  <promotion unit="wren" role="Lightbearer" look="wren2" perk="flame" hp="4" power="3" skill="2" speed="2" defense="3" move="1"/>
+  <promotion unit="bramwell" role="Gatekeeper" look="bramwell2" perk="shelter" hp="5" power="2" skill="2" speed="2" defense="4" move="1"/>
+  <promotion unit="isk" role="Fenstalker" look="isk2" perk="reach" hp="4" power="3" skill="3" speed="2" defense="2" move="1"/>
+  <promotion unit="oda" role="Hearthkeeper" look="oda2" perk="hearth" hp="4" power="3" skill="2" speed="2" defense="3" move="1"/>
+  <promotion unit="corvin" role="Bellbreaker" look="corvin2" perk="breaker" hp="5" power="3" skill="3" speed="2" defense="3" move="1"/>
+
+  <!-- growth = percent chance per level of +1 -->
+  <unit id="wren" name="Wren" role="Lamp keeper" side="ally" wields="sword" items="wick-knife honey-salve" level="1" hp="21" power="6" skill="8" speed="9" defense="4" move="5" growth="75 50 55 60 35" keeper="1"/>
+  <unit id="bramwell" name="Bramwell" role="Doorbearer" side="ally" wields="spear" items="hook-spear marsh-dart" level="3" hp="27" power="8" skill="7" speed="5" defense="9" move="4" growth="85 50 35 20 60"/>
+  <unit id="isk" name="Isk" role="Poacher" side="ally" wields="bow" items="marsh-bow" level="2" hp="19" power="6" skill="9" speed="8" defense="3" move="5" growth="60 50 65 55 20"/>
+  <unit id="oda" name="Oda" role="Field healer" side="ally" wields="staff" items="salve honey-salve" level="2" hp="19" power="6" skill="5" speed="6" defense="3" move="5" growth="60 60 40 45 25"/>
+  <unit id="corvin" name="Corvin" role="Deserter" side="ally" wields="axe" items="felling-axe hatchet" level="3" hp="28" power="9" skill="6" speed="7" defense="6" move="5" growth="85 60 35 40 35"/>
+  <unit id="dripling" name="Dripling" role="Wax runt" side="foe" kin="wax" wields="sword" items="glass" level="1" hp="15" power="4" skill="5" speed="7" defense="2" move="5" growth="0 0 0 0 0"/>
+  <unit id="snuffer" name="Snuffer" role="Lamp killer" side="foe" kin="bell" wields="spear" items="snuffer" level="2" hp="19" power="5" skill="5" speed="4" defense="4" move="4" growth="0 0 0 0 0" snuffs="1"/>
+  <unit id="hulk" name="Tallow hulk" role="Wax giant" side="foe" kin="wax" wields="axe" items="lamppost" level="4" hp="29" power="8" skill="4" speed="2" defense="5" move="3" growth="0 0 0 0 0"/>
+  <unit id="warden" name="Ossel" role="Bellwarden" side="foe" kin="bell" wields="spear" items="deadbell" level="6" hp="34" power="8" skill="8" speed="6" defense="7" move="0" growth="0 0 0 0 0" boss="1"/>
+  <unit id="sexton" name="Sexton" role="Gravedigger" side="foe" kin="bell" wields="axe" items="grave-spade" level="5" hp="27" power="7" skill="6" speed="4" defense="9" move="4" growth="0 0 0 0 0"/>
+  <unit id="wickshot" name="Wickshot" role="Wax archer" side="foe" kin="wax" wields="bow" items="wax-bow" level="4" hp="21" power="7" skill="7" speed="7" defense="4" move="5" growth="0 0 0 0 0"/>
+  <unit id="chorister" name="Chorister" role="Bell singer" side="foe" kin="bell" wields="song" items="dirge" level="5" hp="21" power="6" skill="7" speed="6" defense="3" move="4" growth="0 0 0 0 0"/>
+  <unit id="cantor" name="Threnn" role="Drowned cantor" side="foe" kin="bell" wields="song" items="cantata" level="9" hp="42" power="8" skill="9" speed="8" defense="8" move="0" growth="0 0 0 0 0" boss="1"/>
+</rules>

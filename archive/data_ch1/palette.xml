@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every colour in the game. Ramps run dark to light. glow="1" ramps ignore lighting and get no outline. -->
+<palette>
+  <ramp name="coat"    colors="2e1428 5a2036 8f3440 c25445 e8895a"/>
+  <ramp name="linen"   colors="4a3a4c 85706c bda58a e6d5ae fff6d8"/>
+  <ramp name="scarf"   colors="10242f 1a4650 27767a 52ae9c a2e0bd"/>
+  <ramp name="skin"    colors="5c2a3c 9c5550 d48d6c f2bf96 ffe3c2"/>
+  <ramp name="tan"     colors="40203a 7d4347 b5714f d99e6e f5cf9c"/>
+  <ramp name="umber"   colors="24142a 4a2a33 78483d a36c4c cf9a6c"/>
+  <ramp name="moss"    colors="26251f 45422b 6d683a 9b9150 cfc383"/>
+  <ramp name="straw"   colors="4a3440 82634f b8965f e0c784 f8eebc"/>
+  <ramp name="raven"   colors="14101c 251f30 3c3547 5d5468 8d8294"/>
+  <ramp name="tallow"  colors="3b2f48 6c5d68 a08d80 cbb996 ebdfb8"/>
+  <ramp name="gust"    colors="55708a 8fb0be c6dcdc eef7f0 ffffff" glow="1"/>
+  <ramp name="mist"    colors="2e4a66 4f7f94 86b9bf c2e4de f4fffa" glow="1"/>
+  <ramp name="hair"    colors="1c1020 3a1f2e 63353a 965440 c98550"/>
+  <ramp name="leather" colors="21141f 422632 6d4238 9c6a45 c99a5e"/>
+  <ramp name="cloth"   colors="161628 2a2c46 454d6b 6b7a92 9fb0b8"/>
+  <ramp name="steel"   colors="262a42 525e7c 8c9db4 cad8de ffffff"/>
+  <ramp name="brass"   colors="3d2422 7c4f27 bd8a34 eec75c fff3ae"/>
+  <ramp name="robe"    colors="0e0c1a 1c1a30 302f4c 4b4d6c 757a94"/>
+  <ramp name="shroud"  colors="1a1026 33203f 553555 80546c ae8086"/>
+  <ramp name="ink"     colors="120c1a 120c1a 1f1626 2d2234 40324a"/>
+  <ramp name="white"   colors="8c8494 c4bcc0 efe8dc fffaf0 ffffff"/>
+  <ramp name="flame"   colors="a8342c e8622c fb9a38 ffd25e fff8c8" glow="1"/>
+  <ramp name="gloom"   colors="1b1230 3b2560 6a45a0 a983d8 e2ccff" glow="1"/>
+  <ramp name="turf"    colors="2c5648 38684a 45784c 548850 6b9a54"/>
+  <ramp name="marsh"   colors="1b3557 214768 2a5c7c 3f7f98 8ccbca"/>
+  <ramp name="amber"   colors="3a1d30 7a3a35 b5622f dd973c f5cf6c"/>
+  <ramp name="dusk"    colors="232044 3f2f5e 77476f b9656a ec9f6c" glow="1"/>
+  <ramp name="far"     colors="1f2444 2c3556 3d4a68 566a80 7f97a0" glow="1"/>
+  <ramp name="grass"   colors="1c3140 2a5148 45794c 74a052 b2c868"/>
+  <ramp name="leaf"    colors="14233a 1d4046 2f664c 5a9150 9dbd5f"/>
+  <ramp name="earth"   colors="38273a 5d4148 89655a b69274 dfc79c"/>
+  <ramp name="stone"   colors="292a42 484d68 717b90 a2adb2 d6dccb"/>
+  <ramp name="water"   colors="15203f 1c3b60 2b6488 549cae a9dfd3"/>
+  <ramp name="tile"    colors="331a30 5f2c42 8f4648 bb6d54 e0a47a"/>
+  <ramp name="roof"    colors="26203c 3b3a5c 57607f 7f8fa2 b4c4c4"/>
+
+</palette>

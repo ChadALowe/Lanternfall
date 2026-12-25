@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Everything the game code reads: text, colours, timings, layout. -->
+<ui>
+  <text name="title">Lanternfall</text>
+  <text name="subtitle">Art test, in the browser</text>
+  <text name="map.title">The map</text>
+  <text name="map.hint">Tap the ground to walk. Switch to night to see the lantern at work.</text>
+  <text name="map.alt">Marsh map with a lantern tower, a hut, a bridge and Wren, who walks where you tap. Arrow keys also move Wren.</text>
+  <text name="light.day">Day</text>
+  <text name="light.dusk">Dusk</text>
+  <text name="light.night">Night</text>
+  <text name="battle.title">The battle scene</text>
+  <text name="battle.hint">Wren lights the blade on the lantern flame, then strikes.</text>
+  <text name="battle.alt">Side view of Wren facing a Snuffer across a marsh road at dusk</text>
+  <text name="battle.attack">Attack</text>
+  <text name="battle.slow">Slow motion</text>
+  <text name="battle.ally">Wren</text>
+  <text name="battle.foe">Snuffer</text>
+  <text name="talk.title">The portrait</text>
+  <text name="talk.hint">Tap the box for the next line.</text>
+  <text name="talk.speaker">Wren</text>
+  <text name="talk.alt">Portrait of Wren: chestnut hair, amber eyes, freckles, teal scarf</text>
+  <text name="talk.1">Third lamp out since sundown. Oil's full, wick's dry. Nothing wrong with it, except it won't stay lit.</text>
+  <text name="talk.2">Something's walking the causeway putting them out by hand. I can see its bell from here.</text>
+  <text name="talk.3">Stay inside my light. If the tower goes dark, the whole marsh goes with it.</text>
+  <text name="palette.title">The palette</text>
+  <text name="palette.hint">Every sprite, tile and portrait is locked to these colours.</text>
+  <text name="error">The art files didn't load. Reload the page to try again.</text>
+
+  <key name="css.ground" value="#14343a"/>
+  <key name="css.panel" value="#0e262c"/>
+  <key name="css.ink" value="#f6ead0"/>
+  <key name="css.soft" value="#a9c4bd"/>
+  <key name="css.accent" value="#c25445"/>
+  <key name="css.accentInk" value="#fff6e4"/>
+  <key name="css.line" value="#2c5a5e"/>
+
+  <key name="zoom.breakpoint" value="700"/>
+  <key name="zoom.small" value="1.34"/>
+  <key name="zoom.large" value="2"/>
+  <key name="map.viewTiles" value="11"/>
+  <key name="map.viewTilesSmall" value="10"/>
+  <key name="map.stepMs" value="230"/>
+  <key name="map.waterMs" value="280"/>
+  <key name="map.cameraEase" value="0.12"/>
+  <key name="map.footY" value="24"/>
+  <key name="map.shadowColor" value="rgba(18,12,26,.38)"/>
+  <key name="map.shadowW" value="11"/>
+  <key name="map.shadowH" value="4"/>
+  <key name="map.markColor" value="#fff8c8"/>
+  <key name="map.markMs" value="320"/>
+  <key name="map.markInset" value="3"/>
+  <key name="map.markArm" value="8"/>
+
+  <key name="light.start" value="dusk"/>
+  <key name="light.day.tint" value="#ffffff"/>
+  <key name="light.dusk.tint" value="#a88fb4"/>
+  <key name="light.night.tint" value="#39406e"/>
+  <key name="light.dusk.glow" value="0.07"/>
+  <key name="light.night.glow" value="0.08"/>
+  <key name="light.rings" value="1:#8a6c86 0.84:#c99a7c 0.64:#f2cf9c 0.40:#fff4dc"/>
+  <key name="light.glowColor" value="#fb9a38"/>
+  <key name="light.wrenRadius" value="92"/>
+  <key name="light.wrenRise" value="16"/>
+  <key name="light.flickerPx" value="2"/>
+  <key name="light.flickerMs" value="170"/>
+  <key name="light.ditherBand" value="7"/>
+
+  <key name="battle.height" value="176"/>
+  <key name="battle.groundY" value="150"/>
+  <key name="battle.allyX" value="-78"/>
+  <key name="battle.foeX" value="72"/>
+  <key name="battle.foeHp" value="24"/>
+  <key name="battle.allyHp" value="22"/>
+  <key name="battle.damage" value="8"/>
+  <key name="battle.shakePx" value="3"/>
+  <key name="battle.shakeMs" value="180"/>
+  <key name="battle.sparkMs" value="55"/>
+  <key name="battle.sparkX" value="-18"/>
+  <key name="battle.sparkY" value="-72"/>
+  <key name="battle.numberMs" value="900"/>
+  <key name="battle.numberY" value="-116"/>
+  <key name="battle.numberRise" value="14"/>
+  <key name="battle.fadeMs" value="900"/>
+  <key name="battle.returnMs" value="700"/>
+  <key name="battle.slowFactor" value="4"/>
+  <key name="battle.barW" value="84"/>
+  <key name="battle.barH" value="5"/>
+  <key name="battle.barTop" value="24"/>
+  <key name="battle.barMargin" value="10"/>
+  <key name="battle.barFrame" value="#120c1a"/>
+  <key name="battle.barEmpty" value="#422632"/>
+  <key name="battle.barAlly" value="#52ae9c"/>
+  <key name="battle.barFoe" value="#e8622c"/>
+
+  <key name="talk.charMs" value="26"/>
+  <key name="talk.mouthMs" value="95"/>
+  <key name="talk.blinkEveryMs" value="3400"/>
+  <key name="talk.blinkMs" value="130"/>
+
+  <sprite id="tower" ox="56" oy="150" lights="56,48,120"/>
+  <sprite id="hut" ox="56" oy="82" lights="70,62,54"/>
+  <sprite id="jetty" ox="56" oy="82"/>
+  <sprite id="ruin" ox="56" oy="82"/>
+  <sprite id="post" ox="20" oy="62" lights="29,25,76"/>
+  <sprite id="oak" ox="30" oy="64"/>
+  <sprite id="maple" ox="30" oy="64"/>
+  <sheet id="portrait" w="120" h="128"/>
+  <sheet id="digits" w="14" h="18"/>
+  <sheet id="spark" w="64" h="64"/>
+  <atlas grass="0" path="1" tall="2" water="3" waterFrames="4" pathFull="7" waterFull="8" decor="12" variants="16" decorOrder="flowers stones lily reeds"/>
+</ui>

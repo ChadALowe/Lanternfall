@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A flooded chapel, played from the south door up to the organ. toll = every so many turns the bell puts out the lit brazier nearest the boss. -->
+<chapter id="2" name="The Drowned Choir" theme="chapel" tile="32" night="1" win="bell" bell="10,3 11,3" toll="4" goal="Defeat Threnn, then silence the bell" lose="Wren must not fall" reward="900">
+  <row>######################</row>
+  <row>######################</row>
+  <row>######fffddddfff######</row>
+  <row>######fffddddfff######</row>
+  <row>##ff##ffffmmffff##ff##</row>
+  <row>##ffffffffmmffffffff##</row>
+  <row>##ffffufffmmfffuffff##</row>
+  <row>##wwsswwwwmmwwwwssww##</row>
+  <row>##wwsswwwwmmwwwwssww##</row>
+  <row>##ffffffffmmffffffff##</row>
+  <row>####ffff##mm##ffff####</row>
+  <row>##ffffff##mm##ffffff##</row>
+  <row>##ffffffffmmffffffff##</row>
+  <row>##fufff###mm###ffuff##</row>
+  <row>##ffffff##mm##ffffff##</row>
+  <row>####ff####mm####ff####</row>
+  <row>##ffffffffmmffffffff##</row>
+  <row>##ffffffffmmffffffff##</row>
+  <row>##ffuffwwfmmfwwffuff##</row>
+  <row>##fffffwwfmmfwwfffff##</row>
+  <row>######ffffmmffff######</row>
+  <row>########ffmmff########</row>
+  <row>########ffmmff########</row>
+  <row>########ffmmff########</row>
+  <prop id="organ" x="10.5" y="1" solid=""/>
+  <prop id="pillar" at="7,5 14,5 7,9 14,9 5,17 16,17 8,20 13,20"/>
+  <prop id="pew" x="7.5" y="12" solid="7,12 8,12"/><prop id="pew" x="13.5" y="12" solid="13,12 14,12"/>
+  <prop id="pew" x="6.5" y="16" solid="6,16 7,16"/><prop id="pew" x="14.5" y="16" solid="14,16 15,16"/>
+  <decor id="slabs" at="4,7 5,7 4,8 5,8 16,7 17,7 16,8 17,8"/>
+  <decor id="candles" at="6,2 15,2 2,5 19,5 2,12 19,12 9,20 13,21"/>
+  <decor id="bricks" at="8,6 13,9 6,14 15,11 3,16 18,19"/>
+  <decor id="pages" at="9,5 12,16 7,3 13,20 9,17"/>
+  <decor id="puddle" at="5,5 13,6 6,9 4,14 17,14 9,19 12,12"/>
+  <lamp x="8" y="22" lit="1"/><lamp x="12" y="19" lit="1"/><lamp x="9" y="14" lit="0"/><lamp x="4" y="12" lit="1"/><lamp x="17" y="12" lit="0"/><lamp x="8" y="4" lit="0"/><lamp x="13" y="4" lit="0"/>
+  <chest x="2" y="11" item="ember-brand"/><chest x="19" y="11" item="kindled-wick"/><chest x="18" y="4" item="heron-boots"/><chest x="3" y="4" coins="700"/>
+
+  <!-- the party used when someone starts here directly -->
+  <ready id="wren" level="4" items="wick-knife honey-salve"/><ready id="bramwell" level="5" items="hook-spear marsh-dart honey-salve"/><ready id="isk" level="4" items="marsh-bow honey-salve"/><ready id="oda" level="4" items="salve honey-salve flare-jar"/><ready id="corvin" level="5" items="felling-axe hatchet honey-salve"/>
+
+  <deploy at="10,21 11,21 9,22 11,23 10,23"/>
+  <unit id="dripling" x="9" y="17" ai="charge" level="3"/><unit id="dripling" x="12" y="16" ai="charge" level="3"/>
+  <unit id="sexton" x="4" y="14" ai="wait"/><unit id="wickshot" x="16" y="14" ai="wait" drop="honey-salve"/>
+  <unit id="snuffer" x="6" y="11" ai="snuff" level="3"/><unit id="chorister" x="15" y="12" ai="wait" drop="far-kettle"/>
+  <unit id="hulk" x="10" y="9" ai="wait" level="5"/><unit id="wickshot" x="8" y="6" ai="wait"/><unit id="snuffer" x="17" y="6" ai="snuff" level="3"/>
+  <unit id="sexton" x="12" y="5" ai="wait" drop="bell-maul"/><unit id="chorister" x="9" y="4" ai="wait"/>
+  <unit id="cantor" x="10" y="2" ai="hold" drop="flare-jar"/>
+
+  <event turn="4" scene="toll"/>
+  <event turn="7" scene="flank"><unit id="dripling" x="3" y="19" ai="charge" level="3"/><unit id="dripling" x="18" y="19" ai="charge" level="3"/><unit id="snuffer" x="18" y="16" ai="snuff" level="3"/></event>
+
+  <scene id="intro">
+    <line who="isk">The chapel's been under water since before I was born. So who's singing in it?</line>
+    <line who="bramwell">Same bell-folk as the causeway. That's no hymn. It has a hole in it where the tune should go.</line>
+    <line who="oda">There are braziers all the way up to the organ. Light them as we go and I'll keep you standing.</line>
+    <line who="wren">No sun to help us this time. Stay close, and don't step on anything that looks like a puddle.</line>
+  </scene>
+  <scene id="toll">
+    <line who="wren">Did you see that? The bell rang and a brazier just died, with nobody near it.</line>
+    <line who="oda">It'll ring again. Every fourth turn, by my count. We light them faster than it can kill them, or we end the ringer.</line>
+  </scene>
+  <scene id="flank">
+    <line who="isk">Splashing behind us, both sides. They were waiting under the floor!</line>
+  </scene>
+  <scene id="boss">
+    <line who="cantor">Hush. You have come in on the wrong verse, little keeper.</line>
+    <line who="wren">I've come to end the song.</line>
+    <line who="cantor">Everyone does. It ends the same way. In the dark, and in tune.</line>
+  </scene>
+  <scene id="bossdown">
+    <line who="oda">Threnn's down, but the bell's still swinging by itself. Wren, get up to the dais and stop it!</line>
+  </scene>
+  <scene id="win">
+    <line who="wren">There. Listen to that. Nothing at all.</line>
+    <line who="isk">You can hear the water dripping. I think that's the best thing I've ever heard.</line>
+    <line who="bramwell">Two bells quiet. Seven more. My back's going to have opinions about this.</line>
+  </scene>
+  <scene id="lose">
+    <line who="cantor">There. Now we are all in tune.</line>
+  </scene>
+</chapter>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lanternfall</title>
+<meta name="claude:search" content="Lanternfall, an original turn-based tactics game in pixel art. Lead a lamp keeper and four companions across a marsh causeway on a tile map, fight in side-view battle scenes, relight lamps after nightfall and defeat the Bellwarden. Works by touch, mouse or keyboard, with autosave. Strategy RPG, grid tactics, dusk colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="screen" tabindex="0" role="application"></canvas>
+<div id="hud" hidden><div class="chip"><b id="turn"></b><span id="lamps"></span></div><div class="tools"><button type="button" id="end" class="go"></button><button type="button" id="menu"></button></div></div>
+<div id="panel" aria-live="polite" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="banner" role="status" hidden></div>
+<div id="talk" hidden></div>
+<div id="title"><div id="titlebox"></div></div>
+<div id="modal" role="dialog" aria-modal="true" hidden></div>
+<p id="err" role="alert" hidden>The game files didn't load. Reload the page to try again.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

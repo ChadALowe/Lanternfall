@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lanternfall art test</title>
+<meta name="claude:search" content="A playable pixel art test for an original grid tactics game. Tap to walk a lantern keeper around a marsh map in day, dusk or night light, trigger a flaming sword attack in a side-view battle, and read a talking portrait. GBA-era tactics style, dusk colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground,#14343a)}
+body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header,.bar,.talk,.pal{width:min(1240px,100%);margin-inline:auto;padding-inline:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding-block:12px 10px}
+h1,h2,button,.who{font-family:"Jersey 15",ui-monospace,monospace;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:44px}h2{font-size:30px}
+p{margin:0}header p,.bar p,.pal p{color:var(--soft)}
+canvas{display:block;image-rendering:pixelated;touch-action:manipulation}
+.stage{width:100%;background:var(--panel);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-block:14px 34px}
+.bar>div:first-child{flex:1 1 260px}
+.set{display:flex;gap:8px}
+button{font-size:22px;min-height:46px;padding:4px 18px 6px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:3px;cursor:pointer}
+button[aria-pressed=true],.go{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.talk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;padding-block:6px 0}
+#say{font:18px/1.5 Rubik,system-ui,sans-serif;text-align:start;align-self:stretch;margin-top:44px;padding:16px 20px;border-inline-start:0;border-radius:0 3px 3px 0;display:flex;flex-direction:column;justify-content:flex-start;min-height:150px}
+.who{display:block;font-size:26px;color:var(--soft);margin-bottom:4px}
+.face{background:var(--accent);border-radius:3px 0 0 0}
+.note{padding-block:10px 34px}
+.pal{padding-block:0 48px}
+#ramps{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:14px}
+#ramps div{display:flex;height:26px}#ramps i{flex:1}
+#err{padding:16px}
+@media(max-width:600px){.talk{grid-template-columns:minmax(0,1fr)}#say{margin-top:0;border-inline-start:2px solid var(--line);border-radius:0 0 3px 3px}.face{width:max-content;border-radius:3px 3px 0 0}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><p data-t="subtitle"></p></header>
+<main hidden>
+<div class="stage"><canvas id="map" tabindex="0" role="img" data-label="map.alt"></canvas></div>
+<section class="bar"><div><h2 data-t="map.title"></h2><p data-t="map.hint"></p></div><div class="set" id="lights"></div></section>
+<div class="stage"><canvas id="fight" role="img" data-label="battle.alt"></canvas></div>
+<section class="bar"><div><h2 data-t="battle.title"></h2><p data-t="battle.hint"></p></div><div class="set"><button id="slow" aria-pressed="false" data-t="battle.slow"></button><button id="hit" class="go" data-t="battle.attack"></button></div></section>
+<section class="talk"><canvas id="face" class="face" role="img" data-label="talk.alt"></canvas><button id="say"><span class="who" data-t="talk.speaker"></span><span id="line"></span></button></section>
+<section class="bar note"><div><h2 data-t="talk.title"></h2><p data-t="talk.hint"></p></div></section>
+<section class="pal"><h2 data-t="palette.title"></h2><p data-t="palette.hint"></p><div id="ramps"></div></section>
+</main>
+<p id="err" role="alert" hidden>The game data didn't load. Reload the page to try again.</p>
+<script src="app.js"></script>
+</body>
+</html>

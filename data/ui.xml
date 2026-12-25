@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All words, colours, timings and layout for the screen. {x} marks a value filled in by the game. -->
+<ui>
+  <text name="title">Lanternfall</text>
+  <text name="title.new">New game</text>
+  <text name="title.continue">Continue</text>
+  <text name="title.how">How to play</text>
+  <text name="loading">Loading {done} of {all}</text>
+  <text name="screen.alt">Battle map. Arrow keys move the cursor, Enter selects, Escape goes back, E ends the turn.</text>
+  <text name="turn">Turn {turn}</text>
+  <text name="lamps">Lamps {lit}/{all}</text>
+  <text name="phase.ally">Your turn</text>
+  <text name="phase.foe">The dark moves</text>
+  <text name="phase.night">Night falls</text>
+  <text name="end">End turn</text>
+  <text name="menu">Menu</text>
+  <text name="act.attack">Attack</text>
+  <text name="act.heal">Heal</text>
+  <text name="act.lamp">Light</text>
+  <text name="act.wait">Wait</text>
+  <text name="act.undo">Undo</text>
+  <text name="act.back">Back</text>
+  <text name="act.fight">Fight</text>
+  <text name="act.close">Close</text>
+  <text name="act.next">Next</text>
+  <text name="end.ask">{n} heroes can still act. End the turn anyway?</text>
+  <text name="end.yes">End turn</text>
+  <text name="ambush">Ambush!</text>
+  <text name="level">Lv {level}</text>
+  <text name="stat.hp">HP</text>
+  <text name="stat.power">Power</text>
+  <text name="stat.skill">Skill</text>
+  <text name="stat.speed">Speed</text>
+  <text name="stat.defense">Defence</text>
+  <text name="stat.move">Move</text>
+  <text name="stat.damage">Damage</text>
+  <text name="stat.hit">Hit</text>
+  <text name="stat.crit">Critical</text>
+  <text name="stat.xp">XP</text>
+  <text name="stat.nocounter">Can't strike back</text>
+  <text name="light.in">In lantern light: hits and dodges better, takes 1 less damage</text>
+  <text name="light.out">Out of the light</text>
+  <text name="edge.good">Weapon advantage</text>
+  <text name="edge.bad">Weapon disadvantage</text>
+  <text name="terrain.line">{name}: {cost} to cross, {avoid} dodge, {defense} defence</text>
+  <text name="terrain.solid">Can't be crossed</text>
+  <text name="lamp.lit">Lit lamp. Heroes nearby fight better, and nothing hides here at night.</text>
+  <text name="lamp.out">Dead lamp. Wren can relight it from the next tile.</text>
+  <text name="battle.damage">Dmg {damage}</text>
+  <text name="battle.odds">Hit {hit}  Crit {crit}</text>
+  <text name="miss">Miss</text>
+  <text name="critical">Critical</text>
+  <text name="heal.done">{name} recovers {n} HP</text>
+  <text name="xp.gain">+{n} XP</text>
+  <text name="levelup">Level {level}</text>
+  <text name="fallen">{name} has fallen</text>
+  <text name="lamp.relit">The lamp catches</text>
+  <text name="lamp.snuffed">A lamp goes dark</text>
+  <text name="talk.next">Next</text>
+  <text name="talk.skip">Skip</text>
+  <text name="menu.scenes">Battle scenes</text>
+  <text name="menu.scenes.full">Full</text>
+  <text name="menu.scenes.fast">Fast</text>
+  <text name="menu.scenes.off">Off</text>
+  <text name="menu.sound">Sound</text>
+  <text name="menu.on">On</text>
+  <text name="menu.off">Off</text>
+  <text name="menu.restart">Restart chapter</text>
+  <text name="menu.restart.sure">Tap again to restart</text>
+  <text name="how.title">How to play</text>
+  <text name="how.1">Tap a hero, then a blue tile to walk there. Undo takes the step back. Drag to look around and pinch to zoom.</text>
+  <text name="how.2">Tap a foe in reach to see the whole fight before you commit. Swords beat axes, axes beat spears, spears beat swords.</text>
+  <text name="how.3">Weapons wear out. The number beside each one is how many blows it has left, and at zero it breaks. Carry a spare.</text>
+  <text name="how.4">Stay in lantern light. Heroes there hit more, dodge more and take 1 less damage. Foes in the dark can't be seen.</text>
+  <text name="how.5">Snuffers put lamps out. Wren can stand next to one and light it again.</text>
+  <text name="how.6">Open chests, visit houses, and look for foes with a small bag beside them: they drop what they carry.</text>
+  <text name="lose.title">The lantern went out</text>
+  <text name="over.turns">Turns taken: {n}</text>
+  <text name="over.lamps">Lamps burning: {lit} of {all}</text>
+  <text name="over.fallen">Fallen: {names}</text>
+  <text name="over.nofallen">Everyone made it home</text>
+  <text name="over.more">That is the end of the road for now. Chapter 3 is next to be built.</text>
+  <text name="over.again">Play again</text>
+  <text name="over.retry">Try again</text>
+  <text name="error">The game files didn't load. Reload the page to try again.</text>
+
+  <text name="title.where">Chapter {n}, turn {turn}</text>
+  <text name="title.camp">Camp before chapter {n}</text>
+  <text name="title.start">Start of chapter {n}</text>
+  <text name="title.skip">Start at chapter 2</text>
+  <text name="chapter.n">Chapter {n}</text>
+  <text name="chapter.title">Chapter {n}: {name}</text>
+  <text name="coins">Coins: {n}</text>
+  <text name="goal.bell">Threnn is down. Take Wren to the bell and silence it</text>
+  <text name="toll.in">The bell tolls in {n} turns</text>
+  <text name="toll.rings">The bell tolls. A brazier dies.</text>
+  <text name="act.range">Foe range</text>
+  <text name="act.nexthero">Next hero</text>
+  <text name="act.status">Details</text>
+  <text name="act.here">Act here</text>
+  <text name="act.open">Open</text>
+  <text name="act.visit">Visit</text>
+  <text name="act.ring">Silence</text>
+  <text name="act.items">Items</text>
+  <text name="act.trade">Trade</text>
+  <text name="act.more">Other</text>
+  <text name="act.equip">Equip</text>
+  <text name="act.use">Use</text>
+  <text name="act.promote">Promote</text>
+  <text name="act.drop">Discard</text>
+  <text name="act.drop.sure">Discard for good</text>
+  <text name="act.done">Done</text>
+  <text name="unarmed">No weapon</text>
+  <text name="broke">Broke!</text>
+  <text name="broke.item">{name} broke</text>
+  <text name="got">Got {name}</text>
+  <text name="got.wagon">Bag full. {name} went to the wagon</text>
+  <text name="got.coins">Found {n} coins</text>
+  <text name="flare.lit">The flare catches. It burns for 3 turns</text>
+  <text name="stat.raised">{name}: {stat} +{n}</text>
+  <text name="promoted">Promoted to {role}</text>
+  <text name="bag.title">{name}'s bag</text>
+  <text name="bag.help">Tap an item to see what it does.</text>
+  <text name="bag.full">Bag full</text>
+  <text name="slot.empty">Empty</text>
+  <text name="tag.equipped">In hand</text>
+  <text name="tag.cannot">Can't use this</text>
+  <text name="use.full">Already at full health.</text>
+  <text name="use.promoted">Already promoted.</text>
+  <text name="use.level">Needs level {level} first.</text>
+  <text name="item.one">{text}</text>
+  <text name="item.staff">{text} Reach {max}.</text>
+  <text name="item.weapon">Might {might}, hit {hit}, critical {crit}, range {range}.</text>
+  <text name="trade.help">Tap an item to hand it over. Trading is free.</text>
+  <text name="trade.swap">That bag is full. Tap an item there to swap.</text>
+  <text name="trade.other">Someone else</text>
+  <text name="note.bane">Double might against this foe</text>
+  <text name="note.breaks">{name} may break in this fight</text>
+  <text name="drops">Carries: {name}</text>
+  <text name="perk.has">{name}: {text}</text>
+  <text name="perk.will">Becomes a {role} at level {level} with a kindled wick. {text}</text>
+  <text name="stat.xpof"> {xp}/{all} XP</text>
+  <text name="chest.full">A locked-up chest. Stand next to it to open it.</text>
+  <text name="chest.empty">An empty chest.</text>
+  <text name="visit.here">Someone is home. End a move here to visit.</text>
+  <text name="battle.left">{n} left</text>
+  <text name="battle.twice">Dmg {damage} × {times}</text>
+  <text name="end.ask.one">1 hero can still act. End the turn anyway?</text>
+  <text name="win.title">{name}: cleared</text>
+  <text name="over.reward">Reward: {n} coins</text>
+  <text name="over.back">Carried home hurt: {names}. They will be back.</text>
+  <text name="over.camp">Make camp</text>
+  <text name="over.title">Back to title</text>
+  <text name="mode.title">How should falling work?</text>
+  <text name="mode.gentle">Gentle</text>
+  <text name="mode.gentle.text">Fallen heroes come back next chapter.</text>
+  <text name="mode.classic">Classic</text>
+  <text name="mode.classic.text">Fallen heroes are gone for good.</text>
+  <text name="menu.leave">Save and quit</text>
+  <text name="menu.leave.sure">Tap again to quit</text>
+  <text name="who.nib">Nib</text>
+  <text name="camp.title">Camp</text>
+  <text name="camp.heroes">Heroes</text>
+  <text name="camp.wagon">Wagon</text>
+  <text name="camp.shop">Nib's stall</text>
+  <text name="camp.march">March on</text>
+  <text name="camp.go">March on</text>
+  <text name="camp.store">To wagon</text>
+  <text name="camp.ready">Ready to promote</text>
+  <text name="camp.bare">Nothing to fight with: {names}</text>
+  <text name="camp.healed">Everyone is rested and back to full health.</text>
+  <text name="wagon.empty">The wagon is empty. Anything that doesn't fit in a bag ends up here.</text>
+  <text name="wagon.help">Tap something to hand it to a hero.</text>
+  <text name="shop.buy">Buy</text>
+  <text name="shop.sell">Sell</text>
+  <text name="shop.hint">Blades wear out. Spares are cheaper than funerals.</text>
+  <text name="shop.sellhint">I pay half, less for anything worn.</text>
+  <text name="shop.sellfor">Sell for {n}</text>
+  <text name="shop.short">{n} coins short.</text>
+  <text name="shop.bought">{item} to {name}</text>
+  <text name="how.7">At level 5 a kindled wick promotes a hero to a stronger class with a new skill.</text>
+  <text name="how.8">If Wren falls, the chapter is lost.</text>
+  <key name="css.sky" value="#232044"/><key name="css.ground" value="#10272d"/><key name="css.panel" value="#14343a"/><key name="css.raise" value="#1d474c"/>
+  <key name="css.ink" value="#f6ead0"/><key name="css.soft" value="#a9c4bd"/><key name="css.accent" value="#c25445"/><key name="css.accentInk" value="#fff6e4"/>
+  <key name="css.line" value="#35686a"/><key name="css.ally" value="#52ae9c"/><key name="css.foe" value="#a983d8"/><key name="css.gold" value="#eec75c"/>
+
+  <key name="css.foeDeep" value="#6f4aa8"/><key name="css.outline" value="#120c1a"/><key name="css.veil" value="rgba(12,18,28,.62)"/><key name="css.sheet" value="#e6d5ae"/><key name="css.pen" value="#2a1b2c"/><key name="css.penSoft" value="#6d5250"/><key name="css.penGood" value="#1f6b63"/><key name="css.penBad" value="#a3323a"/><key name="css.rule" value="#c4ad86"/><key name="css.wear" value="#c98a2c"/>
+  <key name="chapters" value="chapter1 chapter2"/><key name="ready.coins" value="1500"/><key name="ready.stock" value="kindled-wick honey-salve"/><key name="ui.small" value="1.34"/><key name="ui.large" value="1.5"/><key name="wear.low" value="0.34"/><key name="level.tickMs" value="190"/><key name="camp.step" value="54"/><key name="camp.height" value="150"/>
+  <key name="chapter.seed" value="0"/>
+  <key name="zoom.breakpoint" value="700"/><key name="zoom.small" value="1.34"/><key name="zoom.large" value="2"/><key name="zoom.min" value="1"/><key name="zoom.max" value="3.4"/><key name="zoom.pinch" value="1.22"/>
+  <key name="dock.height" value="480"/><key name="dock.width" value="900"/>
+  <key name="title.theme" value="fen"/><key name="title.cast" value="corvin:-262 isk:-190 bramwell:-122 wren:-46"/>
+  <key name="tap.slop" value="9"/><key name="view.margin" value="150"/><key name="view.ease" value="0.16"/><key name="view.edge" value="3"/>
+  <key name="map.footY" value="24"/><key name="map.waterMs" value="280"/><key name="map.stepMs" value="120"/><key name="map.foeStepMs" value="110"/><key name="map.foePauseMs" value="260"/><key name="map.panMs" value="260"/>
+  <key name="map.moveFill" value="rgba(44,120,214,.52)"/><key name="map.moveEdge" value="rgba(150,214,245,.75)"/><key name="map.hitFill" value="rgba(206,72,62,.36)"/><key name="map.hitEdge" value="rgba(244,150,126,.7)"/><key name="map.healFill" value="rgba(94,190,150,.42)"/><key name="map.healEdge" value="rgba(180,240,205,.8)"/>
+  <key name="map.dangerFill" value="rgba(150,60,120,.30)"/><key name="map.dangerEdge" value="rgba(228,120,150,.60)"/><key name="map.mothMs" value="150"/><key name="map.mothRise" value="34"/><key name="map.bobPx" value="3"/><key name="map.pointY" value="26"/><key name="map.pathColor" value="#fff6d8"/><key name="map.pathW" value="6"/><key name="map.pathShade" value="#3a2f4e"/><key name="map.markColor" value="#fff8c8"/><key name="map.markMs" value="320"/><key name="map.markInset" value="2"/><key name="map.markArm" value="9"/>
+  <key name="map.ringAlly" value="rgba(82,174,156,.85)"/><key name="map.ringFoe" value="rgba(150,96,214,.85)"/><key name="map.ringW" value="12"/><key name="map.ringH" value="5"/><key name="map.shadow" value="rgba(18,12,26,.45)"/>
+  <key name="map.barW" value="20"/><key name="map.barH" value="3"/><key name="map.barY" value="4"/><key name="map.barBack" value="#120c1a"/><key name="map.bossMark" value="#eec75c"/>
+  <key name="map.gray" value="0.72"/><key name="map.bumpPx" value="10"/><key name="map.bumpMs" value="260"/><key name="map.fadeMs" value="520"/><key name="map.floatMs" value="900"/><key name="map.floatRise" value="18"/><key name="map.floatY" value="42"/>
+
+  <key name="light.turnMs" value="1600"/><key name="light.glow" value="0.08"/><key name="light.glowColor" value="#fb9a38"/>
+  <key name="light.rings" value="1:#8a6c86 0.84:#c99a7c 0.64:#f2cf9c 0.40:#fff4dc"/><key name="light.pad" value="0.55"/><key name="light.rise" value="16"/><key name="light.towerY" value="102"/><key name="light.flickerPx" value="2"/><key name="light.flickerMs" value="170"/><key name="light.ditherBand" value="7"/>
+
+  <key name="battle.height" value="176"/><key name="battle.groundY" value="150"/><key name="battle.allyX" value="-78"/><key name="battle.foeX" value="72"/>
+  <key name="battle.wipeMs" value="260"/><key name="battle.openMs" value="320"/><key name="battle.gapMs" value="240"/><key name="battle.closeMs" value="420"/><key name="battle.fast" value="2.2"/><key name="battle.skip" value="5"/>
+  <key name="battle.shakePx" value="3"/><key name="battle.critShakePx" value="6"/><key name="battle.shakeMs" value="180"/><key name="battle.sparkMs" value="55"/><key name="battle.sparkY" value="-62"/><key name="battle.numberMs" value="800"/><key name="battle.numberY" value="-102"/><key name="battle.numberRise" value="9"/><key name="battle.fadeMs" value="800"/><key name="battle.barMs" value="380"/>
+  <key name="battle.dodgePx" value="22"/><key name="battle.dodgeMs" value="340"/><key name="battle.flightMs" value="190"/><key name="battle.arrowY" value="-62"/><key name="battle.arrowFrom" value="34"/><key name="battle.arrowLen" value="26"/><key name="battle.arrowColor" value="#fff6d8"/><key name="battle.arrowTip" value="#ffffff"/>
+  <key name="battle.plateW" value="126"/><key name="battle.plateH" value="35"/><key name="battle.wideMax" value="250"/><key name="battle.plateTop" value="5"/><key name="battle.platePad" value="8"/><key name="battle.barH" value="6"/><key name="battle.barMargin" value="6"/><key name="battle.throwTurnMs" value="70"/><key name="battle.orb" value="9"/><key name="battle.orbColors" value="#5a3aa0 #a983d8 #f0e4ff"/><key name="promote.holdMs" value="700"/><key name="promote.riseMs" value="1100"/><key name="promote.motes" value="26"/><key name="promote.glow" value="#fff3c4"/><key name="battle.barFrame" value="#120c1a"/><key name="battle.barEmpty" value="#422632"/><key name="battle.critFlash" value="rgba(255,248,200,.8)"/><key name="battle.surround" value="#0b1a20"/><key name="battle.surroundAlpha" value="0.72"/><key name="battle.stripH" value="54"/><key name="battle.stripTight" value="128"/><key name="battle.stripTall" value="72"/><key name="battle.stripPad" value="7"/><key name="battle.stripLine" value="16"/><key name="battle.stripMax" value="186"/><key name="battle.font" value="16"/>
+
+  <key name="talk.charMs" value="22"/><key name="talk.mouthMs" value="95"/><key name="talk.blinkEveryMs" value="3400"/><key name="talk.blinkMs" value="130"/><key name="banner.ms" value="1050"/><key name="title.ms" value="2300"/><key name="toast.ms" value="1300"/><key name="hold.ms" value="650"/>
+
+  <sprite id="tower" ox="56" oy="150"/><sprite id="hut" ox="56" oy="82"/><sprite id="jetty" ox="56" oy="82"/><sprite id="ruin" ox="56" oy="82"/><sprite id="shrine" ox="56" oy="70"/>
+  <sprite id="post" ox="20" oy="62"/><sprite id="post_off" ox="20" oy="62"/><sprite id="oak" ox="30" oy="64"/><sprite id="maple" ox="30" oy="64"/>
+  <sprite id="brazier" ox="20" oy="62"/><sprite id="brazier_off" ox="20" oy="62"/><sprite id="chest" ox="20" oy="58"/><sprite id="chest_open" ox="20" oy="58"/><sprite id="pillar" ox="20" oy="60"/><sprite id="pew" ox="56" oy="82"/><sprite id="organ" ox="56" oy="150"/>
+  <theme id="fen" tiles="tiles" bg="battle_bg" lamp="post" lampX="9" lampY="37" dusk="#b09ab8" night="#5a64a4" battle="#7f86bd" decorOrder="flowers stones lily reeds steps"/>
+  <theme id="chapel" tiles="tiles2" bg="battle_bg2" lamp="brazier" lampX="0" lampY="34" dusk="#b09ab8" night="#828ad0" battle="#dcd8ee" decorOrder="candles bricks pages puddle slabs"/>
+  <sheet id="bust" x="22" y="16" w="80" h="80"/><sheet id="token" x="4" y="6" w="40" h="40"/><sheet id="portrait" w="120" h="128"/><sheet id="digits" w="14" h="18"/><sheet id="spark" w="64" h="64"/>
+  <atlas grass="0" path="1" tall="2" water="3" waterFrames="4" pathFull="7" waterFull="8" decor="12" variants="16" wallTop="13" wallFace="14"/>
+
+  <icons size="24" order="sabre brand needle spear dart pike axe hatchet maul bow longbow kettle farkettle jar flare wick draught coins satchel lantern deadlamp chest glass bell book eye arrow undo swap door sun moon boot shards gsnuffer lamppost deadbell spade hymnal waxbow"/>
+  <skin id="paper" x="0" y="0" w="24" h="24" slice="8"/><skin id="plate" x="24" y="0" w="24" h="24" slice="8"/><skin id="plate_foe" x="48" y="0" w="24" h="24" slice="8"/><skin id="card" x="72" y="0" w="16" h="16" slice="5"/><skin id="card_on" x="88" y="0" w="16" h="16" slice="5"/><skin id="button" x="104" y="0" w="16" h="16" slice="5"/><skin id="button_go" x="120" y="0" w="16" h="16" slice="5"/><skin id="button_low" x="136" y="0" w="16" h="16" slice="5"/><skin id="button_in" x="152" y="0" w="16" h="16" slice="5"/><skin id="moth" x="72" y="16" w="32" h="10" slice="0"/><skin id="lit" x="104" y="16" w="8" h="10" slice="0"/><skin id="out" x="112" y="16" w="8" h="10" slice="0"/><skin id="up" x="120" y="16" w="8" h="9" slice="0"/><skin id="down" x="128" y="16" w="8" h="9" slice="0"/><skin id="loot" x="136" y="16" w="8" h="7" slice="0"/>
+
+  <sfx id="tap" wave="square" from="520" to="620" ms="45" gain="0.05"/><sfx id="step" wave="triangle" from="150" to="90" ms="50" gain="0.10"/><sfx id="swing" noise="1" from="2600" to="500" ms="150" gain="0.10"/>
+  <sfx id="hit" noise="1" from="900" to="120" ms="190" gain="0.30"/><sfx id="crit" noise="1" from="3200" to="90" ms="380" gain="0.42"/><sfx id="miss" noise="1" from="3400" to="1500" ms="120" gain="0.07"/><sfx id="bow" wave="triangle" from="420" to="130" ms="120" gain="0.18"/>
+  <sfx id="heal" wave="sine" from="440" to="990" ms="420" gain="0.14"/><sfx id="lamp" wave="triangle" from="330" to="880" ms="360" gain="0.14"/><sfx id="snuff" wave="sine" from="300" to="70" ms="620" gain="0.22"/><sfx id="level" wave="square" from="392" to="1175" ms="520" gain="0.07"/><sfx id="fall" wave="sawtooth" from="240" to="45" ms="620" gain="0.10"/><sfx id="bell" wave="sine" from="196" to="190" ms="1700" gain="0.26"/>
+  <sfx id="break" noise="1" from="5200" to="700" ms="260" gain="0.26"/><sfx id="coin" wave="square" from="880" to="1320" ms="110" gain="0.05"/><sfx id="chest" wave="triangle" from="196" to="587" ms="340" gain="0.16"/><sfx id="tick" wave="square" from="700" to="760" ms="40" gain="0.05"/>
+</ui>
