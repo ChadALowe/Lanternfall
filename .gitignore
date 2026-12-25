@@ -3,3 +3,4 @@ web/data/
 __pycache__/
 test/browser/shots/
 app/assets/
+dist/

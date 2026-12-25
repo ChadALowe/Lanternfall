@@ -1,6 +1,5 @@
 /* Lanternfall. --u is one art pixel; --f-* are pixel frames and --p-* small pictures, both cut from assets/skin.png.
    Colours arrive as variables from data/ui.xml. */
-@font-face{font-family:"Jersey 15";src:url(fonts/jersey15.woff2) format("woff2");font-display:block}      /* SIL Open Font License, see fonts/OFL.txt */
 :root{color-scheme:dark;--u:1.34px;--gap:calc(4*var(--u))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
