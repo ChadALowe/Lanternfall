@@ -10,10 +10,11 @@
   <key name="light.radius" value="3"/>
   <key name="lamp.radius" value="2.5"/><key name="sight.radius" value="2"/><key name="tower.radius" value="4"/>
   <key name="perk.flame" value="1.5"/><key name="perk.shelter" value="2"/><key name="perk.reach" value="1"/><key name="perk.hearth" value="4"/><key name="perk.breaker" value="4"/>
-  <key name="xp.level" value="100"/><key name="xp.hit" value="12"/><key name="xp.kill" value="34"/><key name="xp.perLevelGap" value="4"/><key name="xp.boss" value="40"/>
-  <key name="xp.heal" value="17"/><key name="xp.lamp" value="10"/><key name="xp.min" value="1"/><key name="xp.miss" value="1"/>
-  <key name="heal.base" value="9"/><key name="foe.growth" value="0.6"/><key name="bag.size" value="5"/><key name="promote.level" value="5"/><key name="stat.cap" value="30"/><key name="sell.rate" value="0.5"/><key name="bane.multiplier" value="2"/><key name="xp.promoted" value="4"/>
+  <key name="xp.level" value="100"/><key name="xp.hit" value="16"/><key name="xp.kill" value="46"/><key name="xp.perLevelGap" value="4"/><key name="xp.boss" value="40"/>
+  <key name="xp.heal" value="32"/><key name="xp.lamp" value="16"/><key name="xp.min" value="1"/><key name="xp.miss" value="1"/>
+  <key name="heal.base" value="9"/><key name="foe.growth" value="0.6"/><key name="bag.size" value="5"/><key name="promote.level" value="4"/><key name="stat.cap" value="30"/><key name="sell.rate" value="0.5"/><key name="bane.multiplier" value="2"/><key name="xp.promoted" value="4"/>
   <key name="ai.kill" value="60"/><key name="ai.keeper" value="8"/><key name="ai.counter" value="0.45"/><key name="ai.terrain" value="0.15"/><key name="ai.snuff" value="14"/>
+  <key name="hearth.more" value="1"/><key name="fake.wake" value="1"/><key name="swim.avoid" value="20"/><key name="swim.defense" value="1"/><key name="tide.hurt" value="4"/><key name="twin.turns" value="2"/><key name="twin.back" value="0.5"/><key name="echo.weaker" value="1"/><key name="perk.chorus" value="3"/>
   <beats weapon="sword" over="axe"/><beats weapon="axe" over="spear"/><beats weapon="spear" over="sword"/>
 
   <!-- layer = which ground the renderer draws: base, path, tall, water or wall. cost 0 can't be crossed. -->
@@ -30,6 +31,17 @@
   <terrain id="u" name="Rubble" layer="tall" cost="2" avoid="20" defense="1"/>
   <terrain id="#" name="Wall" layer="wall" cost="0" avoid="0" defense="0"/>
 
+  <terrain id="e" name="Sand" layer="base" cost="1" avoid="0" defense="0"/>
+  <terrain id="k" name="Cave floor" layer="base" cost="1" avoid="0" defense="0"/>
+  <terrain id="a" name="Worn stair" layer="path" cost="1" avoid="0" defense="0"/>
+  <terrain id="j" name="Floorboards" layer="base" cost="1" avoid="0" defense="0"/>
+  <terrain id="c" name="Carpet" layer="path" cost="1" avoid="0" defense="0"/>
+  <terrain id="x" name="Broken mirror" layer="tall" cost="2" avoid="15" defense="0"/>
+  <terrain id="z" name="Mudflat" layer="path" cost="1" avoid="0" defense="0" high="y"/>
+  <terrain id="y" name="Rising water" layer="water" cost="3" avoid="-20" defense="-1" soaks="1"/>
+  <terrain id="o" name="Open drop" layer="water" cost="0" avoid="0" defense="0"/>
+  <terrain id="i" name="Brass inlay" layer="path" cost="1" avoid="10" defense="1"/>
+
   <!-- uses = strikes before it breaks. wear: hit costs a use per landed blow, shot costs one per throw.
        bane doubles might against that kin. pierce = share of defence ignored. for = only that hero can use it. -->
   <weapon id="wick-knife" name="Wick sabre" icon="sabre" type="sword" might="5" hit="8" crit="6" min="1" max="1" uses="18" wear="hit" price="480" text="A lamp trimmer's blade, ground down from something longer."/>
@@ -45,6 +57,27 @@
   <weapon id="long-bow" name="Reed longbow" icon="longbow" type="bow" might="8" hit="0" crit="5" min="2" max="3" uses="12" wear="shot" price="960" text="Shoots two or three tiles away."/>
   <weapon id="salve" name="Salve kettle" icon="kettle" type="staff" might="0" hit="0" crit="0" min="1" max="1" uses="10" wear="shot" price="520" heals="1" text="Warm salve for whoever stands beside you."/>
   <weapon id="far-kettle" name="Far kettle" icon="farkettle" type="staff" might="0" hit="0" crit="0" min="1" max="3" uses="6" wear="shot" price="1100" heals="1" text="Its steam carries up to three tiles."/>
+  <weapon id="keeper-sabre" name="Keeper's sabre" icon="sabre2" type="sword" might="8" hit="8" crit="8" min="1" max="1" uses="16" wear="hit" price="1300" text="Issued to lamp keepers who last ten winters. There are few of these."/>
+  <weapon id="tide-fork" name="Tide fork" icon="fork" type="spear" might="8" hit="2" crit="0" min="1" max="1" uses="16" wear="hit" price="1250" bane="tide" text="Made for eels. Drowned things take double might."/>
+  <weapon id="storm-axe" name="Storm axe" icon="stormaxe" type="axe" might="11" hit="-8" crit="6" min="1" max="1" uses="14" wear="hit" price="1350" text="Cut from a ship's hull. Swings like one, too."/>
+  <weapon id="pin-bow" name="Pinning bow" icon="pinbow" type="bow" might="9" hit="6" crit="5" min="2" max="2" uses="14" wear="shot" price="1300" bane="moth" text="Fires pins as long as a hand. Moths take double might."/>
+  <weapon id="chimes" name="Hand chimes" icon="chimes" type="song" might="5" hit="6" crit="4" min="1" max="2" uses="18" wear="shot" price="560" pierce="0.5" text="Pell's own. The notes pass through half of any armour."/>
+  <weapon id="carol" name="Ember carol" icon="carol" type="song" might="8" hit="4" crit="4" min="1" max="2" uses="12" wear="shot" price="1400" pierce="0.5" bane="shade" text="Sung on the shortest night. Shades take double might."/>
+  <weapon id="hearth-kettle" name="Hearth kettle" icon="hearthkettle" type="staff" might="0" hit="0" crit="0" min="1" max="1" bonus="12" uses="8" wear="shot" price="1000" heals="1" text="Heals 12 more than a plain kettle."/>
+  <weapon id="warm-post" name="Dollop's lamp" icon="lamppost" type="axe" might="8" hit="-4" crit="0" min="1" max="1" uses="20" wear="hit" price="520" text="Somebody's street lamp. Dollop says it was lonely."/>
+
+  <weapon id="fingers" name="Glass fingers" icon="fingers" type="sword" might="5" hit="8" crit="10" min="1" max="1" uses="90" wear="hit" price="0" text="Ten of them. Then ten more."/>
+  <weapon id="facelamp" name="Borrowed face" icon="facelamp" type="song" might="6" hit="6" crit="0" min="1" max="2" uses="99" wear="shot" price="0" pierce="0.5" text="It says your name in a voice you know."/>
+  <weapon id="teeth" name="Cold teeth" icon="teeth" type="axe" might="5" hit="4" crit="6" min="1" max="1" uses="90" wear="hit" price="0" text="A ring of them, going all the way down."/>
+  <weapon id="anchor" name="Rusted anchor" icon="anchor" type="axe" lunge="1" might="8" hit="4" crit="0" min="1" max="2" uses="99" wear="hit" price="0" text="On a long chain."/>
+  <weapon id="shears" name="Pruning hooks" icon="shears" type="sword" might="7" hit="2" crit="12" min="1" max="1" uses="90" wear="hit" price="0" text="For taking off what doesn't belong."/>
+  <weapon id="yes-bell" name="The bell that says yes" icon="handbell" type="song" might="6" hit="8" crit="0" min="1" max="2" uses="99" wear="shot" price="0" pierce="0.5" text="Agrees with everything. Forever."/>
+  <weapon id="no-bell" name="The bell that says no" icon="handbell" type="axe" might="8" hit="0" crit="0" min="1" max="1" uses="99" wear="hit" price="0" text="As heavy as it sounds."/>
+  <weapon id="dust" name="Wing dust" icon="dust" type="song" might="4" hit="6" crit="0" min="1" max="1" uses="90" wear="shot" price="0" pierce="0.5" text="Tastes of old curtains."/>
+  <weapon id="tongue" name="Long tongue" icon="tongue" type="spear" lunge="1" might="8" hit="8" crit="4" min="1" max="2" uses="99" wear="hit" price="0" text="It has been saving this for you."/>
+  <weapon id="greatsword" name="Last order" icon="greatsword" type="sword" might="9" hit="2" crit="4" min="1" max="1" uses="99" wear="hit" price="0" text="Nobody ever asked Vesk to repeat it."/>
+  <weapon id="blackflame" name="Black flame" icon="blackflame" type="sword" orb="1" might="8" hit="8" crit="6" min="1" max="2" uses="99" wear="hit" price="0" text="A keeper's flame, burned all the way down."/>
+  <weapon id="hollow-light" name="Hollow light" icon="eye2" type="song" orb="1" might="8" hit="8" crit="0" min="1" max="3" uses="999" wear="shot" price="0" pierce="0.3" text="Light with everything taken out of it."/>
   <weapon id="glass" name="Lamp shards" icon="shards" type="sword" might="4" hit="6" crit="4" min="1" max="1" uses="60" wear="hit" price="0" text="Broken lamp glass."/>
   <weapon id="snuffer" name="Great snuffer" icon="gsnuffer" type="spear" might="6" hit="2" crit="0" min="1" max="1" uses="60" wear="hit" price="0" text="Kills lamps, and lamp keepers."/>
   <weapon id="lamppost" name="Torn lamp post" icon="lamppost" type="axe" might="8" hit="-14" crit="0" min="1" max="1" uses="60" wear="hit" price="0" text="Still has the bracket on it."/>
@@ -56,20 +89,30 @@
 
   <item id="honey-salve" name="Honey salve" icon="jar" kind="tonic" amount="10" uses="3" price="240" text="Restores 10 HP to whoever uses it."/>
   <item id="flare-jar" name="Flare jar" icon="flare" kind="flare" radius="3" turns="3" uses="2" price="320" text="Lights the ground around you for 3 turns."/>
-  <item id="kindled-wick" name="Kindled wick" icon="wick" kind="promote" uses="1" price="2400" text="Promotes a hero of level 5 or higher."/>
+  <item id="kindled-wick" name="Kindled wick" icon="wick" kind="promote" uses="1" price="1600" text="Promotes a hero of level {level} or higher."/>
   <item id="iron-draught" name="Iron draught" icon="draught" kind="boost" stat="defense" amount="2" uses="1" price="1300" text="Raises Defence by 2 for good."/>
   <item id="heron-boots" name="Heron boots" icon="boot" kind="boost" stat="speed" amount="2" uses="1" price="1300" text="Raises Speed by 2 for good."/>
+
+  <item id="comb-salve" name="Comb salve" icon="comb" kind="tonic" amount="24" uses="2" price="420" text="Restores 24 HP to whoever uses it."/>
+  <item id="whetstone" name="Night whetstone" icon="whetstone" kind="boost" stat="power" amount="2" uses="1" price="1400" text="Raises Power by 2 for good."/>
+  <item id="spyglass" name="Ferry spyglass" icon="spyglass" kind="boost" stat="skill" amount="3" uses="1" price="1200" text="Raises Skill by 3 for good."/>
+  <item id="broth" name="Marrow broth" icon="broth" kind="boost" stat="hp" amount="5" uses="1" price="1200" text="Raises maximum HP by 5 for good."/>
 
   <perk id="flame" name="Wide flame" text="Wren's lantern lights a wider circle."/>
   <perk id="shelter" name="Shelter" text="Allies next to Bramwell take 2 less damage."/>
   <perk id="reach" name="Long draw" text="Bows reach one tile further."/>
   <perk id="hearth" name="Hearth" text="Allies next to Oda recover 4 HP each turn."/>
   <perk id="breaker" name="Bellbreaker" text="Hits bell folk for 4 more damage."/>
+  <perk id="chorus" name="Chorus" text="Allies next to Pell hit for 3 more damage."/>
+  <perk id="candles" name="Five candles" text="Dollop's candles light a wider circle."/>
   <promotion unit="wren" role="Lightbearer" look="wren2" perk="flame" hp="4" power="3" skill="2" speed="2" defense="3" move="1"/>
   <promotion unit="bramwell" role="Gatekeeper" look="bramwell2" perk="shelter" hp="5" power="2" skill="2" speed="2" defense="4" move="1"/>
   <promotion unit="isk" role="Fenstalker" look="isk2" perk="reach" hp="4" power="3" skill="3" speed="2" defense="2" move="1"/>
   <promotion unit="oda" role="Hearthkeeper" look="oda2" perk="hearth" hp="4" power="3" skill="2" speed="2" defense="3" move="1"/>
   <promotion unit="corvin" role="Bellbreaker" look="corvin2" perk="breaker" hp="5" power="3" skill="3" speed="2" defense="3" move="1"/>
+
+  <promotion unit="pell" role="Carillon" look="pell2" perk="chorus" hp="4" power="3" skill="2" speed="2" defense="3" move="1"/>
+  <promotion unit="dollop" role="Candle giant" look="dollop2" perk="candles" hp="6" power="3" skill="3" speed="2" defense="3" move="1"/>
 
   <!-- growth = percent chance per level of +1 -->
   <unit id="wren" name="Wren" role="Lamp keeper" side="ally" wields="sword" items="wick-knife honey-salve" level="1" hp="21" power="6" skill="8" speed="9" defense="4" move="5" growth="75 50 55 60 35" keeper="1"/>
@@ -77,12 +120,32 @@
   <unit id="isk" name="Isk" role="Poacher" side="ally" wields="bow" items="marsh-bow" level="2" hp="19" power="6" skill="9" speed="8" defense="3" move="5" growth="60 50 65 55 20"/>
   <unit id="oda" name="Oda" role="Field healer" side="ally" wields="staff" items="salve honey-salve" level="2" hp="19" power="6" skill="5" speed="6" defense="3" move="5" growth="60 60 40 45 25"/>
   <unit id="corvin" name="Corvin" role="Deserter" side="ally" wields="axe" items="felling-axe hatchet" level="3" hp="28" power="9" skill="6" speed="7" defense="6" move="5" growth="85 60 35 40 35"/>
-  <unit id="dripling" name="Dripling" role="Wax runt" side="foe" kin="wax" wields="sword" items="glass" level="1" hp="15" power="4" skill="5" speed="7" defense="2" move="5" growth="0 0 0 0 0"/>
-  <unit id="snuffer" name="Snuffer" role="Lamp killer" side="foe" kin="bell" wields="spear" items="snuffer" level="2" hp="19" power="5" skill="5" speed="4" defense="4" move="4" growth="0 0 0 0 0" snuffs="1"/>
-  <unit id="hulk" name="Tallow hulk" role="Wax giant" side="foe" kin="wax" wields="axe" items="lamppost" level="4" hp="29" power="8" skill="4" speed="2" defense="5" move="3" growth="0 0 0 0 0"/>
-  <unit id="warden" name="Ossel" role="Bellwarden" side="foe" kin="bell" wields="spear" items="deadbell" level="6" hp="34" power="8" skill="8" speed="6" defense="7" move="0" growth="0 0 0 0 0" boss="1"/>
-  <unit id="sexton" name="Sexton" role="Gravedigger" side="foe" kin="bell" wields="axe" items="grave-spade" level="5" hp="27" power="7" skill="6" speed="4" defense="9" move="4" growth="0 0 0 0 0"/>
-  <unit id="wickshot" name="Wickshot" role="Wax archer" side="foe" kin="wax" wields="bow" items="wax-bow" level="4" hp="21" power="7" skill="7" speed="7" defense="4" move="5" growth="0 0 0 0 0"/>
-  <unit id="chorister" name="Chorister" role="Bell singer" side="foe" kin="bell" wields="song" items="dirge" level="5" hp="21" power="6" skill="7" speed="6" defense="3" move="4" growth="0 0 0 0 0"/>
-  <unit id="cantor" name="Threnn" role="Drowned cantor" side="foe" kin="bell" wields="song" items="cantata" level="9" hp="42" power="8" skill="9" speed="8" defense="8" move="0" growth="0 0 0 0 0" boss="1"/>
+  <unit id="pell" name="Pell" role="Bell apprentice" side="ally" wields="song" items="chimes honey-salve" level="5" hp="23" power="8" skill="10" speed="10" defense="4" move="5" growth="55 60 55 55 25"/>
+  <!-- glow = carries its own small light -->
+  <unit id="dollop" name="Dollop" role="Tallow giant" side="ally" wields="axe" items="warm-post comb-salve" level="8" hp="42" power="13" skill="7" speed="5" defense="11" move="4" growth="95 60 35 20 45" glow="2"/>
+  <unit id="dripling" name="Dripling" role="Wax runt" side="foe" kin="wax" wields="sword" items="glass" level="1" hp="15" power="4" skill="5" speed="7" defense="2" move="5" growth="0 0 0 0 0" cry="cry.drip"/>
+  <unit id="snuffer" name="Snuffer" role="Lamp killer" side="foe" kin="bell" wields="spear" items="snuffer" level="2" hp="19" power="5" skill="5" speed="4" defense="4" move="4" growth="0 0 0 0 0" snuffs="1" cry="cry.hiss"/>
+  <unit id="hulk" name="Tallow hulk" role="Wax giant" side="foe" kin="wax" wields="axe" items="lamppost" level="4" hp="29" power="8" skill="4" speed="2" defense="5" move="3" growth="0 0 0 0 0" cry="cry.hulk"/>
+  <unit id="warden" name="Ossel" role="Bellwarden" side="foe" kin="bell" wields="spear" items="deadbell" level="6" hp="34" power="8" skill="8" speed="6" defense="7" move="0" growth="0 0 0 0 0" boss="1" cry="cry.toll"/>
+  <unit id="sexton" name="Sexton" role="Gravedigger" side="foe" kin="bell" wields="axe" items="grave-spade" level="5" hp="27" power="7" skill="6" speed="4" defense="9" move="4" growth="0 0 0 0 0" cry="cry.scrape"/>
+  <unit id="wickshot" name="Wickshot" role="Wax archer" side="foe" kin="wax" wields="bow" items="wax-bow" level="4" hp="21" power="7" skill="7" speed="7" defense="4" move="5" growth="0 0 0 0 0" cry="cry.whisper"/>
+  <unit id="chorister" name="Chorister" role="Bell singer" side="foe" kin="bell" wields="song" items="dirge" level="5" hp="21" power="6" skill="7" speed="6" defense="3" move="4" growth="0 0 0 0 0" cry="cry.moan"/>
+  <unit id="cantor" name="Threnn" role="Drowned cantor" side="foe" kin="bell" wields="song" items="cantata" level="9" hp="42" power="8" skill="9" speed="8" defense="8" move="0" growth="0 0 0 0 0" boss="1" cry="cry.toll"/>
+
+  <!-- swims, flies: how it moves. lured: only sees what stands in the light. twin: gets up again unless the other is down.
+       ward: armour for every beacon that is out. becomes: what it turns into. -->
+  <unit id="lampwight" name="Lampwight" role="Not a lamp" side="foe" kin="wax" wields="sword" items="fingers" level="6" hp="27" power="8" skill="8" speed="9" defense="5" move="5" growth="0 0 0 0 0" cry="cry.glass"/>
+  <unit id="facewearer" name="The Borrowed Face" role="It looks like someone" side="foe" kin="bell" wields="song" items="facelamp" level="10" hp="44" power="9" skill="10" speed="9" defense="8" move="4" growth="0 0 0 0 0" boss="1" cry="cry.glass"/>
+  <unit id="drownling" name="Drownling" role="Still thirsty" side="foe" kin="tide" wields="axe" items="teeth" level="7" hp="28" power="10" skill="8" speed="10" defense="4" move="5" growth="0 0 0 0 0" swims="1" cry="cry.gurgle"/>
+  <unit id="undertow" name="Mother Undertow" role="Keeper of the drowned" side="foe" kin="tide" wields="axe" items="anchor" level="12" hp="58" power="12" skill="11" speed="8" defense="11" move="0" growth="0 0 0 0 0" swims="1" boss="1" cry="cry.toll"/>
+  <unit id="grafter" name="Grafter" role="Orchard hand" side="foe" kin="wax" wields="sword" items="shears" level="8" hp="31" power="11" skill="10" speed="8" defense="8" move="5" growth="0 0 0 0 0" cry="cry.creak"/>
+  <unit id="aye" name="Aye" role="The bell that agrees" side="foe" kin="bell" wields="song" items="yes-bell" level="13" hp="42" power="12" skill="12" speed="11" defense="9" move="4" growth="0 0 0 0 0" boss="1" twin="nay" cry="cry.toll"/>
+  <unit id="nay" name="Nay" role="The bell that refuses" side="foe" kin="bell" wields="axe" items="no-bell" level="13" hp="48" power="13" skill="11" speed="8" defense="13" move="4" growth="0 0 0 0 0" boss="1" twin="aye" cry="cry.toll"/>
+  <unit id="gloamoth" name="Gloamoth" role="Drawn to you" side="foe" kin="moth" wields="song" items="dust" level="9" hp="25" power="10" skill="11" speed="13" defense="6" move="6" growth="0 0 0 0 0" flies="1" lured="1" snuffs="1" cry="cry.wings"/>
+  <unit id="patient" name="The Patient One" role="It can wait" side="foe" kin="moth" wields="spear" items="tongue" level="15" hp="62" power="14" skill="13" speed="12" defense="12" move="0" growth="0 0 0 0 0" boss="1" lured="1" cry="cry.wings"/>
+  <unit id="vesk" name="Marshal Vesk" role="Commander of the hoods" side="foe" kin="bell" wields="sword" items="greatsword" level="17" hp="64" power="16" skill="14" speed="12" defense="17" move="5" growth="0 0 0 0 0" boss="1" cry="cry.toll"/>
+  <unit id="marl" name="Marl" role="Keeper of nothing" side="foe" kin="shade" wields="sword" items="blackflame" level="18" hp="52" power="13" skill="15" speed="15" defense="12" move="5" growth="0 0 0 0 0" boss="1" becomes="hollow"/>
+  <unit id="hollow" name="The Hollow Lamp" role="The last light" side="foe" kin="shade" wields="song" items="hollow-light" level="20" hp="84" power="14" skill="14" speed="11" defense="11" move="0" growth="0 0 0 0 0" boss="1" ward="3" ai="hold" cry="cry.hollow"/>
+  <!-- the pattern every hero's echo is made from -->
+  <echo name="{name}'s echo" role="Reflection" kin="shade" cry="cry.mirror"/>
 </rules>

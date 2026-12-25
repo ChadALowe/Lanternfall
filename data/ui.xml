@@ -62,7 +62,8 @@
   <text name="menu.scenes.full">Full</text>
   <text name="menu.scenes.fast">Fast</text>
   <text name="menu.scenes.off">Off</text>
-  <text name="menu.sound">Sound</text>
+  <text name="menu.music">Music</text>
+  <text name="menu.sound">Sounds</text>
   <text name="menu.on">On</text>
   <text name="menu.off">Off</text>
   <text name="menu.restart">Restart chapter</text>
@@ -79,7 +80,6 @@
   <text name="over.lamps">Lamps burning: {lit} of {all}</text>
   <text name="over.fallen">Fallen: {names}</text>
   <text name="over.nofallen">Everyone made it home</text>
-  <text name="over.more">That is the end of the road for now. Chapter 3 is next to be built.</text>
   <text name="over.again">Play again</text>
   <text name="over.retry">Try again</text>
   <text name="error">The game files didn't load. Reload the page to try again.</text>
@@ -87,7 +87,8 @@
   <text name="title.where">Chapter {n}, turn {turn}</text>
   <text name="title.camp">Camp before chapter {n}</text>
   <text name="title.start">Start of chapter {n}</text>
-  <text name="title.skip">Start at chapter 2</text>
+  <text name="title.skip">Choose a chapter</text>
+  <text name="title.skip.text">Later chapters start with a party that has been made ready for them.</text>
   <text name="chapter.n">Chapter {n}</text>
   <text name="chapter.title">Chapter {n}: {name}</text>
   <text name="coins">Coins: {n}</text>
@@ -148,6 +149,7 @@
   <text name="end.ask.one">1 hero can still act. End the turn anyway?</text>
   <text name="win.title">{name}: cleared</text>
   <text name="over.reward">Reward: {n} coins</text>
+  <text name="over.gift">Reward: {n} coins and a {item}</text>
   <text name="over.back">Carried home hurt: {names}. They will be back.</text>
   <text name="over.camp">Make camp</text>
   <text name="over.title">Back to title</text>
@@ -168,6 +170,8 @@
   <text name="camp.store">To wagon</text>
   <text name="camp.ready">Ready to promote</text>
   <text name="camp.bare">Nothing to fight with: {names}</text>
+  <text name="camp.drill">Night drills: {names} reached level {n}</text>
+  <text name="camp.lend">Nib will lend a plain one to anyone who sets out with nothing.</text>
   <text name="camp.healed">Everyone is rested and back to full health.</text>
   <text name="wagon.empty">The wagon is empty. Anything that doesn't fit in a bag ends up here.</text>
   <text name="wagon.help">Tap something to hand it to a hero.</text>
@@ -178,15 +182,39 @@
   <text name="shop.sellfor">Sell for {n}</text>
   <text name="shop.short">{n} coins short.</text>
   <text name="shop.bought">{item} to {name}</text>
-  <text name="how.7">At level 5 a kindled wick promotes a hero to a stronger class with a new skill.</text>
+  <text name="how.7">At level {level} a kindled wick promotes a hero to a stronger class with a new skill.</text>
+  <text name="loading.chapter">Walking on</text>
+  <text name="unmasked">That was no lamp. {name}!</text>
+  <text name="twin.back">{name} gets back up</text>
+  <text name="phase.tide.in">The sea comes in</text>
+  <text name="phase.tide.out">The sea draws back</text>
+  <text name="phase.dawn">Dawn</text>
+  <text name="tide.in">The sea comes in after {n} turns</text>
+  <text name="tide.out">The sea draws back after {n} turns</text>
+  <text name="dawn.in">Dawn in {n} turns</text>
+  <text name="twin.in">The fallen twin rises in {n} turns</text>
+  <text name="ward.in">Dark beacons give the Hollow Lamp {n} extra defence</text>
+  <text name="lamp.fake">Lit lamp. It seems to be humming.</text>
+  <text name="hearth.lit">The hearth lamp. If it is out when your turn ends, the chapter is lost.</text>
+  <text name="hearth.out">The hearth lamp is out! Wren must relight it this turn.</text>
+  <text name="note.echo">Double might against your own echo</text>
+  <text name="note.ward">Dark beacons add {n} defence</text>
+  <text name="note.unseen">Can't see you out of the light</text>
+  <text name="ending.title">It stays lit</text>
+  <text name="ending.1">Nine bells are quiet, and every lamp from the fen to the sea is burning.</text>
+  <text name="ending.2">Lanternfall is an original story. Every figure, tile, tune and monster in it was made for this game.</text>
+  <text name="ending.3">Thank you for keeping the light.</text>
+  <text name="how.9">Lamps that hum are not lamps. Tap one to listen before you walk past it.</text>
   <text name="how.8">If Wren falls, the chapter is lost.</text>
   <key name="css.sky" value="#232044"/><key name="css.ground" value="#10272d"/><key name="css.panel" value="#14343a"/><key name="css.raise" value="#1d474c"/>
   <key name="css.ink" value="#f6ead0"/><key name="css.soft" value="#a9c4bd"/><key name="css.accent" value="#c25445"/><key name="css.accentInk" value="#fff6e4"/>
   <key name="css.line" value="#35686a"/><key name="css.ally" value="#52ae9c"/><key name="css.foe" value="#a983d8"/><key name="css.gold" value="#eec75c"/>
 
   <key name="css.foeDeep" value="#6f4aa8"/><key name="css.outline" value="#120c1a"/><key name="css.veil" value="rgba(12,18,28,.62)"/><key name="css.sheet" value="#e6d5ae"/><key name="css.pen" value="#2a1b2c"/><key name="css.penSoft" value="#6d5250"/><key name="css.penGood" value="#1f6b63"/><key name="css.penBad" value="#a3323a"/><key name="css.rule" value="#c4ad86"/><key name="css.wear" value="#c98a2c"/>
-  <key name="chapters" value="chapter1 chapter2"/><key name="ready.coins" value="1500"/><key name="ready.stock" value="kindled-wick honey-salve"/><key name="ui.small" value="1.34"/><key name="ui.large" value="1.5"/><key name="wear.low" value="0.34"/><key name="level.tickMs" value="190"/><key name="camp.step" value="54"/><key name="camp.height" value="150"/>
-  <key name="chapter.seed" value="0"/>
+  <key name="chapters" value="chapter1 chapter2 chapter3 chapter4 chapter5 chapter6 chapter7 chapter8"/><key name="sprites" value="sprites"/><key name="ui.small" value="1.34"/><key name="ui.large" value="1.5"/><key name="wear.low" value="0.34"/><key name="level.tickMs" value="190"/><key name="camp.step" value="54"/><key name="camp.height" value="150"/>
+  <key name="chapter.seed" value="0"/><key name="echo.gray" value="#4a4a5e"/><key name="echo.drain" value="0.82"/><key name="echo.dark" value="#8f88c8"/><key name="echo.floor" value="#1a1430"/>
+  <key name="unmask.ms" value="900"/><key name="unmask.shakes" value="14"/><key name="unmask.px" value="4"/><key name="tide.ms" value="1500"/><key name="dawn.ms" value="2600"/><key name="light.dawn" value="#ffe9cf"/><key name="map.twitchEveryMs" value="5200"/><key name="map.twitchMs" value="110"/><key name="promote.dark" value="#1a1430"/>
+  <key name="battle.orbWarm" value="#fb9a38 #ffd27a #fff6d8"/><key name="battle.orbBlack" value="#a983d8 #3a2a68 #0c0814"/>
   <key name="zoom.breakpoint" value="700"/><key name="zoom.small" value="1.34"/><key name="zoom.large" value="2"/><key name="zoom.min" value="1"/><key name="zoom.max" value="3.4"/><key name="zoom.pinch" value="1.22"/>
   <key name="dock.height" value="480"/><key name="dock.width" value="900"/>
   <key name="title.theme" value="fen"/><key name="title.cast" value="corvin:-262 isk:-190 bramwell:-122 wren:-46"/>
@@ -213,7 +241,13 @@
   <sprite id="post" ox="20" oy="62"/><sprite id="post_off" ox="20" oy="62"/><sprite id="oak" ox="30" oy="64"/><sprite id="maple" ox="30" oy="64"/>
   <sprite id="brazier" ox="20" oy="62"/><sprite id="brazier_off" ox="20" oy="62"/><sprite id="chest" ox="20" oy="58"/><sprite id="chest_open" ox="20" oy="58"/><sprite id="pillar" ox="20" oy="60"/><sprite id="pew" ox="56" oy="82"/><sprite id="organ" ox="56" oy="150"/>
   <theme id="fen" tiles="tiles" bg="battle_bg" lamp="post" lampX="9" lampY="37" dusk="#b09ab8" night="#5a64a4" battle="#7f86bd" decorOrder="flowers stones lily reeds steps"/>
-  <theme id="chapel" tiles="tiles2" bg="battle_bg2" lamp="brazier" lampX="0" lampY="34" dusk="#b09ab8" night="#828ad0" battle="#dcd8ee" decorOrder="candles bricks pages puddle slabs"/>
+  <theme id="chapel" motes="26" moteColors="#fff4dc #a983d8" moteX="3" moteY="-5" moteSway="10" moteSize="1" moteAlpha="0.5" tiles="tiles2" bg="battle_bg2" lamp="brazier" lampX="0" lampY="34" dusk="#b09ab8" night="#828ad0" battle="#dcd8ee" decorOrder="candles bricks pages puddle slabs"/>
+  <theme id="village" motes="16" moteColors="#c98a2c #a3523a #7d6a3a" moteX="22" moteY="16" moteSway="18" moteSize="2" moteAlpha="0.85" tiles="tiles3" bg="battle_bg3" lamp="post" lampX="9" lampY="37" dusk="#6f76ac" night="#565f9c" battle="#8a90c4" decorOrder="leaves puddle crates cabbages papers"/>
+  <theme id="shore" motes="34" moteColors="#dfe9f2 #a9c4d8" moteX="-46" moteY="6" moteSway="6" moteSize="1" moteAlpha="0.5" tiles="tiles4" bg="battle_bg4" lamp="post" lampX="9" lampY="37" dusk="#a8a2c0" night="#5c6ea8" battle="#8791c4" decorOrder="shells weed starfish planks bones"/>
+  <theme id="orchard" motes="34" moteColors="#fff8ee #ecd9d9 #d8c9e0" moteX="14" moteY="20" moteSway="22" moteSize="2" moteAlpha="0.9" tiles="tiles5" bg="battle_bg5" lamp="post" lampX="9" lampY="37" dusk="#b8a0b4" night="#6a6ea6" battle="#9a9ac8" decorOrder="petals windfalls waxdrips roots stumps"/>
+  <theme id="mine" motes="40" moteColors="#d8cdb0 #a99cc0" moteX="2" moteY="-9" moteSway="14" moteSize="1" moteAlpha="0.6" tiles="tiles6" bg="battle_bg6" lamp="post" lampX="9" lampY="37" dusk="#5e5f96" night="#565a92" battle="#8484bc" decorOrder="moths cocoons rails lantern_bits dust"/>
+  <theme id="hall" motes="30" moteColors="#fff4dc #b9b2d8" moteX="2" moteY="4" moteSway="12" moteSize="1" moteAlpha="0.45" tiles="tiles7" bg="battle_bg7" lamp="candelabra" lampX="0" lampY="40" dusk="#7c76ae" night="#7c76ae" battle="#b4aad2" decorOrder="shards books candles letters footprints"/>
+  <theme id="crown" motes="44" moteColors="#c9c4f0 #8a86c8 #ffffff" moteX="-30" moteY="-10" moteSway="8" moteSize="2" moteAlpha="0.6" tiles="tiles8" bg="battle_bg8" lamp="beacon" lampX="0" lampY="40" dusk="#6e78b6" night="#6e78b6" battle="#a4a8d8" decorOrder="feathers chains oilstain cracks lenses"/>
   <sheet id="bust" x="22" y="16" w="80" h="80"/><sheet id="token" x="4" y="6" w="40" h="40"/><sheet id="portrait" w="120" h="128"/><sheet id="digits" w="14" h="18"/><sheet id="spark" w="64" h="64"/>
   <atlas grass="0" path="1" tall="2" water="3" waterFrames="4" pathFull="7" waterFull="8" decor="12" variants="16" wallTop="13" wallFace="14"/>
 
@@ -224,4 +258,21 @@
   <sfx id="hit" noise="1" from="900" to="120" ms="190" gain="0.30"/><sfx id="crit" noise="1" from="3200" to="90" ms="380" gain="0.42"/><sfx id="miss" noise="1" from="3400" to="1500" ms="120" gain="0.07"/><sfx id="bow" wave="triangle" from="420" to="130" ms="120" gain="0.18"/>
   <sfx id="heal" wave="sine" from="440" to="990" ms="420" gain="0.14"/><sfx id="lamp" wave="triangle" from="330" to="880" ms="360" gain="0.14"/><sfx id="snuff" wave="sine" from="300" to="70" ms="620" gain="0.22"/><sfx id="level" wave="square" from="392" to="1175" ms="520" gain="0.07"/><sfx id="fall" wave="sawtooth" from="240" to="45" ms="620" gain="0.10"/><sfx id="bell" wave="sine" from="196" to="190" ms="1700" gain="0.26"/>
   <sfx id="break" noise="1" from="5200" to="700" ms="260" gain="0.26"/><sfx id="coin" wave="square" from="880" to="1320" ms="110" gain="0.05"/><sfx id="chest" wave="triangle" from="196" to="587" ms="340" gain="0.16"/><sfx id="tick" wave="square" from="700" to="760" ms="40" gain="0.05"/>
+  <!-- Voices of the dark. Each layer is a swept tone or swept noise: wob = Hz:cents of wobble, dull = low-pass, band = narrow noise, soft = fade-in ms, wait = late start, echo = room. -->
+  <sfx id="song" wave="sine" from="330" to="392" ms="520" gain="0.12" soft="60" echo="0.6"><layer wave="sine" from="494" to="587" ms="520" gain="0.08" soft="90" echo="0.6"/></sfx>
+  <sfx id="cry.drip" wave="sine" from="980" to="380" ms="120" gain="0.14" echo="0.3"><layer wave="sine" from="760" to="240" ms="150" gain="0.14" wait="110" echo="0.3"/><layer noise="1" from="700" to="160" ms="230" gain="0.16" wait="60"/></sfx>
+  <sfx id="cry.hiss" noise="1" band="4" from="2600" to="800" ms="620" gain="0.20" soft="140" echo="0.4"><layer wave="sine" from="112" to="104" ms="900" gain="0.16" wob="5:45" echo="0.5"/></sfx>
+  <sfx id="cry.hulk" wave="sawtooth" from="72" to="40" ms="950" gain="0.34" wob="11:140" dull="420" echo="0.35"><layer noise="1" from="340" to="90" ms="700" gain="0.24"/></sfx>
+  <sfx id="cry.scrape" noise="1" band="9" from="2100" to="520" ms="640" gain="0.34" echo="0.35"><layer wave="triangle" from="84" to="58" ms="700" gain="0.22" wob="7:60"/></sfx>
+  <sfx id="cry.whisper" noise="1" band="6" from="3400" to="1500" ms="420" gain="0.24" soft="60" echo="0.7"><layer noise="1" band="7" from="1900" to="3300" ms="380" gain="0.20" soft="80" wait="190" echo="0.7"/></sfx>
+  <sfx id="cry.moan" wave="sawtooth" from="196" to="183" ms="1150" gain="0.10" soft="220" dull="720" wob="4.5:30" echo="0.9"><layer wave="sawtooth" from="208" to="172" ms="1150" gain="0.10" soft="260" dull="640" wob="5:34" echo="0.9"/></sfx>
+  <sfx id="cry.glass" wave="sine" from="2450" to="2280" ms="520" gain="0.05" wob="31:70" echo="0.6"><layer wave="sine" from="3180" to="2860" ms="460" gain="0.04" wait="90" wob="27:90" echo="0.6"/><layer noise="1" band="14" from="5400" to="3600" ms="300" gain="0.22" wait="40"/><layer wave="sawtooth" from="92" to="66" ms="900" gain="0.20" soft="180" dull="300" echo="0.4"/></sfx>
+  <sfx id="cry.gurgle" wave="sine" from="260" to="84" ms="640" gain="0.24" wob="17:650" echo="0.4"><layer noise="1" from="900" to="170" ms="560" gain="0.22"/><layer wave="sine" from="420" to="150" ms="260" gain="0.12" wait="330" wob="24:500"/></sfx>
+  <sfx id="cry.creak" wave="pulse" duty="0.1" from="58" to="104" ms="520" gain="0.17" wob="21:320" dull="950" echo="0.35"><layer noise="1" from="7200" to="3000" ms="60" gain="0.24" wait="400"/><layer noise="1" from="7800" to="3400" ms="70" gain="0.24" wait="500"/></sfx>
+  <sfx id="cry.wings" noise="1" from="620" to="320" ms="720" gain="0.36" wob="19:1900" soft="60" echo="0.3"><layer wave="sine" from="1760" to="1480" ms="620" gain="0.035" soft="140" wob="23:80" echo="0.8"/></sfx>
+  <sfx id="cry.toll" wave="sine" from="98" to="95" ms="2000" gain="0.30" echo="0.7"><layer wave="sine" from="271" to="266" ms="1500" gain="0.12" echo="0.8"/><layer wave="sawtooth" from="64" to="50" ms="1200" gain="0.16" soft="260" dull="260" wob="3:80"/></sfx>
+  <sfx id="cry.mirror" wave="sine" from="438" to="446" ms="700" gain="0.10" soft="460" echo="0.9"><layer wave="sine" from="470" to="458" ms="700" gain="0.10" soft="500" echo="0.9"/></sfx>
+  <sfx id="cry.hollow" wave="sawtooth" from="37" to="29" ms="2400" gain="0.42" soft="260" wob="3:220" dull="280" echo="0.6"><layer wave="sawtooth" from="147" to="131" ms="2200" gain="0.08" soft="420" dull="560" wob="4:40" echo="1"/><layer wave="sawtooth" from="156" to="123" ms="2200" gain="0.08" soft="420" dull="560" wob="5:40" echo="1"/><layer noise="1" from="240" to="1100" ms="1900" gain="0.16" soft="900" echo="0.6"/></sfx>
+  <sfx id="unmask" wave="sawtooth" from="277" to="262" ms="1300" gain="0.10" dull="1500" echo="0.8"><layer wave="sawtooth" from="392" to="370" ms="1300" gain="0.10" dull="1500" echo="0.8"/><layer noise="1" band="10" from="6200" to="2400" ms="420" gain="0.26"/><layer wave="sine" from="70" to="38" ms="900" gain="0.34"/></sfx>
+  <sfx id="tide" noise="1" from="260" to="900" ms="2100" gain="0.22" soft="900" echo="0.3"/><sfx id="dawn" wave="sine" from="440" to="442" ms="1900" gain="0.10" soft="300" echo="0.8"><layer wave="sine" from="554" to="556" ms="1900" gain="0.09" soft="500" echo="0.8"/><layer wave="sine" from="659" to="661" ms="1900" gain="0.09" soft="700" echo="0.8"/></sfx>
 </ui>

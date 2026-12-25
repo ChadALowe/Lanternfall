@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All music. One token per step: c4 = play (s after the letter = sharp, + joins a chord), . = keep holding, - = silence.
+     | is only there to mark bars. div = steps per beat. bar = length of a bar in half beats. order repeats patterns. Shorter parts loop under longer ones. -->
+<music>
+  <key name="music.look" value="0.06"/><key name="music.lookMs" value="90"/><key name="music.ahead" value="0.42"/><key name="music.fade" value="0.7"/><key name="music.cut" value="0.16"/>
+  <key name="music.gain" value="0.62"/><key name="sfx.gain" value="1"/><key name="reverb.seconds" value="2.6"/><key name="reverb.decay" value="2.8"/><key name="reverb.gain" value="0.55"/><key name="wave.partials" value="24"/>
+
+  <!-- wave: sine triangle sawtooth or pulse (duty). a d r in seconds, s = held level. cut/open = low-pass filter in Hz, from open down to cut over d.
+       fm = ratio:depth for bell tones. two = second voice this many cents apart. vib = Hz:cents. rev = echo amount. -->
+  <inst id="lute" wave="pulse" duty="0.25" a="0.004" d="0.55" s="0.04" r="0.18" gain="0.15" open="3200" cut="700" rev="0.25"/>
+  <inst id="harp" wave="triangle" a="0.004" d="0.9" s="0.03" r="0.4" gain="0.26" rev="0.4"/>
+  <inst id="pipe" wave="pulse" duty="0.5" a="0.03" d="0.2" s="0.7" r="0.12" gain="0.085" open="2400" cut="1700" vib="5.2:9" rev="0.3"/>
+  <inst id="flute" wave="triangle" a="0.05" d="0.25" s="0.8" r="0.2" gain="0.2" vib="5:11" rev="0.45"/>
+  <inst id="reed" wave="pulse" duty="0.125" a="0.05" d="0.3" s="0.75" r="0.12" gain="0.07" open="1900" cut="1300" two="9" rev="0.3"/>
+  <inst id="horn" wave="sawtooth" a="0.05" d="0.4" s="0.7" r="0.2" gain="0.085" open="1500" cut="820" two="7" rev="0.4"/>
+  <inst id="lead" wave="pulse" duty="0.25" a="0.008" d="0.18" s="0.65" r="0.08" gain="0.1" open="4200" cut="2400" vib="5.6:8" rev="0.15"/>
+  <inst id="stab" wave="pulse" duty="0.5" a="0.004" d="0.16" s="0.1" r="0.06" gain="0.06" open="2600" cut="900" rev="0.12"/>
+  <inst id="bass" wave="triangle" a="0.006" d="0.3" s="0.6" r="0.08" gain="0.34"/>
+  <inst id="growl" wave="sawtooth" a="0.006" d="0.2" s="0.4" r="0.05" gain="0.13" open="900" cut="260"/>
+  <inst id="pad" wave="sawtooth" a="0.9" d="0.6" s="0.8" r="1.2" gain="0.03" open="700" cut="560" two="14" rev="0.6"/>
+  <inst id="drone" wave="sawtooth" a="1.4" d="1" s="0.9" r="1.6" gain="0.055" open="320" cut="210" two="11" vib="0.13:14" rev="0.4"/>
+  <inst id="organ" wave="organ" a="0.05" d="0.2" s="0.9" r="0.22" gain="0.085" open="2600" cut="2200" two="5" rev="0.7"/>
+  <inst id="choir" wave="sawtooth" a="0.35" d="0.5" s="0.85" r="0.6" gain="0.045" open="980" cut="760" two="16" vib="4.6:16" rev="0.9"/>
+  <inst id="bell" wave="sine" a="0.002" d="2.6" s="0" r="1.2" gain="0.17" fm="2.76:2.4" rev="0.8"/>
+  <inst id="toll" wave="sine" a="0.004" d="4.2" s="0" r="1.8" gain="0.3" fm="1.41:3.2" rev="0.7"/>
+  <inst id="box" wave="sine" a="0.002" d="1.0" s="0" r="0.5" gain="0.17" fm="4.07:1.1" vib="0.7:16" rev="0.55"/>
+  <inst id="harpsi" wave="pulse" duty="0.125" a="0.003" d="0.7" s="0.02" r="0.12" gain="0.12" open="5200" cut="1500" two="4" rev="0.35"/>
+  <inst id="pluck" wave="triangle" a="0.003" d="0.16" s="0" r="0.05" gain="0.26" rev="0.35"/>
+  <inst id="flutter" wave="pulse" duty="0.25" a="0.01" d="0.07" s="0" r="0.03" gain="0.045" open="1500" cut="700" rev="0.5"/>
+  <inst id="sea" noise="1" a="1.7" d="1.5" s="0.12" r="1.6" gain="0.055" open="900" cut="260" rev="0.3"/>
+  <inst id="wind" noise="1" a="2.4" d="2" s="0.5" r="2.4" gain="0.03" open="620" cut="300" rev="0.5"/>
+  <inst id="k" wave="sine" drum="150:44" a="0.002" d="0.16" s="0" r="0.04" gain="0.5"/>
+  <inst id="t" wave="sine" drum="210:88" a="0.002" d="0.24" s="0" r="0.05" gain="0.34" rev="0.3"/>
+  <inst id="n" noise="1" a="0.002" d="0.13" s="0" r="0.04" gain="0.16" open="5200" cut="1300" rev="0.15"/>
+  <inst id="h" noise="1" a="0.001" d="0.035" s="0" r="0.02" gain="0.05" open="9000" cut="7000"/>
+  <inst id="c" noise="1" a="0.004" d="1.3" s="0" r="0.5" gain="0.12" open="9000" cut="2600" rev="0.4"/>
+
+  <track id="title" bpm="84" bar="6" gain="0.88">
+    <part inst="harp" div="2" order="A A B">
+      <pat id="A">a2 e3 a3 c4 e4 c4 | f2 c3 f3 a3 c4 a3 | c3 g3 c4 e4 g4 e4 | g2 d3 g3 b3 d4 b3 | a2 e3 a3 c4 e4 c4 | f2 c3 f3 a3 c4 a3 | e2 b2 e3 gs3 b3 gs3 | a2 e3 a3 c4 e4 .</pat>
+      <pat id="B">c3 g3 c4 e4 g4 e4 | g2 d3 g3 b3 d4 b3 | a2 e3 a3 c4 e4 c4 | f2 c3 f3 a3 c4 a3 | d3 a3 d4 f4 a4 f4 | c3 g3 c4 e4 g4 e4 | e2 b2 e3 gs3 b3 gs3 | a2 e3 a3 c4 e4 .</pat>
+    </part>
+    <part inst="flute" div="2" order="R A B">
+      <pat id="R">- - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - -</pat>
+      <pat id="A">a4 . . . e5 . | d5 . c5 . a4 . | g4 . . . c5 . | b4 . . . . . | a4 . . . e5 . | f5 . e5 . c5 . | b4 . . . gs4 . | a4 . . . . .</pat>
+      <pat id="B">c5 . . . g5 . | f5 . e5 . d5 . | e5 . . . c5 . | a4 . . . . . | f5 . . . a5 . | g5 . e5 . c5 . | b4 . . . e5 . | a4 . . . . -</pat>
+    </part>
+    <part inst="pad" div="1" order="A"><pat id="A">a3+c4+e4 . . | a3+c4+f4 . . | g3+c4+e4 . . | g3+b3+d4 . . | a3+c4+e4 . . | a3+c4+f4 . . | gs3+b3+e4 . . | a3+c4+e4 . .</pat></part>
+    <part inst="wind" div="1" order="A"><pat id="A">a4 . . | . . . | . . . | . . . | - - - | - - - | - - - | - - -</pat></part>
+  </track>
+
+  <track id="fen" bpm="102" bar="8" gain="0.66">
+    <part inst="bass" div="2" order="A A B">
+      <pat id="A">d2 . a2 . d3 . a2 . | c2 . g2 . c3 . g2 . | d2 . a2 . d3 . a2 . | a1 . e2 . a2 . e2 . | f2 . c3 . f3 . c3 . | c2 . g2 . c3 . g2 . | g2 . d3 . g3 . d3 . | d2 . a2 . d3 . a2 .</pat>
+      <pat id="B">d2 . a2 . d3 . a2 . | f2 . c3 . f3 . c3 . | as1 . f2 . as2 . f2 . | a1 . e2 . a2 . e2 . | d2 . a2 . d3 . a2 . | c2 . g2 . c3 . g2 . | g2 . d3 . g3 . b2 . | a1 . e2 . a2 . cs3 .</pat>
+    </part>
+    <part inst="lute" div="2" order="A A B">
+      <pat id="A">- - d4+f4 . - - d4+f4 a4 | - - e4+g4 . - - e4+g4 . | - - d4+f4 . - - d4+f4 a4 | - - c4+e4 . - - c4+e4 . | - - f4+a4 . - - f4+a4 c5 | - - e4+g4 . - - e4+g4 . | - - d4+g4 . - - b3+g4 . | - - d4+f4 . - - d4+f4 .</pat>
+      <pat id="B">- - d4+f4 . - - d4+f4 . | - - f4+a4 . - - f4+a4 . | - - d4+f4 . - - d4+f4 . | - - c4+e4 . - - c4+e4 . | - - d4+f4 . - - d4+f4 . | - - e4+g4 . - - e4+g4 . | - - d4+g4 . - - b3+g4 . | - - cs4+e4 . - - cs4+g4 .</pat>
+    </part>
+    <part inst="pipe" div="2" order="A C B">
+      <pat id="A">d4 . f4 g4 a4 . . . | g4 . e4 . c4 . . . | d4 . f4 g4 a4 . c5 . | a4 . . . - - e4 g4 | c5 . a4 . f4 . a4 . | g4 . e4 . g4 . c5 . | b4 . a4 g4 d4 . g4 . | a4 . . . d4 . . -</pat>
+      <pat id="C">d5 . . c5 a4 . . . | c5 . . a4 g4 . . . | f4 . g4 a4 c5 . a4 . | e5 . . . a4 . . . | f5 . e5 d5 c5 . a4 . | g4 . c5 . e5 . . . | d5 . c5 b4 g4 . b4 . | d5 . . . . . . -</pat>
+      <pat id="B">a4 . . . f4 . d4 . | c5 . . . a4 . f4 . | as4 . . a4 g4 . f4 . | e4 . . . a4 . . . | d5 . . . a4 . f4 . | e5 . . d5 c5 . g4 . | b4 . . a4 g4 . d5 . | cs5 . . . a4 . . -</pat>
+    </part>
+    <part inst="drums" div="2" order="A"><pat id="A">k - h - n - h h | k - h k n - h -</pat></part>
+  </track>
+
+  <track id="night" bpm="66" bar="8" gain="1.3">
+    <part inst="drone" div="1" order="A"><pat id="A">a1+e2 . . . | . . . . | f1+c2 . . . | e1+b1 . . . | a1+e2 . . . | . . . . | as1+f2 . . . | e1+b1 . . .</pat></part>
+    <part inst="bell" div="2" order="A"><pat id="A">a5 . . . . . . . | - - - - e5 . . . | - - f5 . . . . . | e5 . . . b4 . . . | - - - - a5 . . . | c6 . . . . . . . | - - as5 . . . f5 . | e5 . . . . . . .</pat></part>
+    <part inst="horn" div="2" order="R A" gain="0.7">
+      <pat id="R">- - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - -</pat>
+      <pat id="A">a2 . . . . . c3 . | b2 . . . . . . . | a2 . . . f2 . . . | e2 . . . . . . - | a2 . . . . . e3 . | d3 . . c3 a2 . . . | as2 . . . . . d3 . | b2 . . . . . . -</pat>
+    </part>
+    <part inst="drums" div="2" order="A" gain="0.5"><pat id="A">k - k - - - - - | - - - - - - - -</pat></part>
+    <part inst="wind" div="1" order="A"><pat id="A">a4 . . . | . . . . | . . . . | - - - -</pat></part>
+  </track>
+
+  <track id="chapel" bpm="68" bar="8" gain="0.68">
+    <part inst="organ" div="2" order="A B"><pat id="A">c5 . . . d5 . ds5 . | c5 . . . gs4 . . . | f4 . . . gs4 . c5 . | b4 . . . . . . . | c5 . . . g4 . ds5 . | cs5 . . . f5 . . . | d5 . . . b4 . g4 . | c5 . . . . . . -</pat>
+      <pat id="B">ds5 . . . f5 . g5 . | gs5 . . . ds5 . . . | cs5 . . . c5 . gs4 . | g4 . . . . . . . | - - g4 . c5 . ds5 . | fs5 . . . ds5 . c5 . | b4 . . . d5 . f5 . | ds5 . . . . . . -</pat></part>
+    <part inst="organ" div="1" order="A B" gain="0.62"><pat id="A">c4+ds4+g4 . . . | c4+ds4+gs4 . . . | c4+f4 . . . | b3+d4+g4 . . . | c4+ds4+g4 . . . | cs4+f4+gs4 . . . | b3+d4+f4 . . . | c4+ds4+g4 . . .</pat>
+      <pat id="B">c4+ds4+g4 . . . | c4+ds4+gs4 . . . | cs4+f4+gs4 . . . | b3+d4+g4 . . . | c4+ds4+g4 . . . | c4+ds4+fs4 . . . | b3+d4+f4 . . . | c4+g4 . . .</pat></part>
+    <part inst="organ" div="1" order="A B" gain="1.1"><pat id="A">c2 . . . | gs1 . . . | f2 . . . | g1 . . . | c2 . as1 . | cs2 . . . | g1 . . . | c2 . . .</pat><pat id="B">c2 . . . | gs1 . . . | cs2 . . . | g1 . f1 . | ds1 . . . | fs1 . . . | g1 . . . | c2 . . .</pat></part>
+    <part inst="choir" div="1" order="R A"><pat id="R">- - - - | - - - - | - - - - | - - - - | - - - - | - - - - | - - - - | - - - -</pat><pat id="A">g4+c5 . . . | gs4+c5 . . . | gs4+cs5 . . . | g4+b4 . . . | g4+ds5 . . . | fs4+c5 . . . | f4+b4 . . . | g4+c5 . . -</pat></part>
+    <part inst="pluck" div="4" order="A" gain="0.45"><pat id="A">- - - g6 - - - - - - - - - - - - | - - - - - - - - - - c6 - - - - - | - - - - - - - - - - - - - - - - | - - - - - - ds6 - - - - - - - - g5</pat></part>
+  </track>
+
+  <track id="village" bpm="112" bar="6" gain="1.27">
+    <part inst="box" div="2" order="A A B A"><pat id="A">e5 . g5 . b5 . | a5 . fs5 . ds5 . | e5 . g5 . c6 . | b5 . . . - - | c6 . a5 . e5 . | b5 . g5 . e5 . | fs5 . a5 . as5 . | b5 . . . ds5 .</pat>
+      <pat id="B">g5 . b5 . e6 . | d6 . b5 . gs5 . | a5 . c6 . e6 . | ds6 . . . - - | c6 . b5 . a5 . | g5 . fs5 . e5 . | f5 . . . e5 . | ds5 . . . - -</pat></part>
+    <part inst="pluck" div="2" order="A B" gain="0.8"><pat id="A">e3 - g3+b3 - g3+b3 - | b2 - fs3+a3 - fs3+a3 - | c3 - g3+e3 - g3+c4 - | b2 - ds3+fs3 - ds3+fs3 - | a2 - e3+c4 - e3+c4 - | e3 - g3+b3 - g3+b3 - | fs2 - e3+as3 - e3+as3 - | b2 - ds3+a3 - ds3+a3 -</pat>
+      <pat id="B">e3 - g3+b3 - g3+b3 - | gs2 - e3+b3 - e3+b3 - | a2 - e3+c4 - e3+c4 - | b2 - ds3+fs3 - ds3+a3 - | a2 - e3+c4 - e3+c4 - | e3 - g3+b3 - g3+b3 - | f2 - c3+a3 - c3+a3 - | b2 - ds3+a3 - ds3+a3 -</pat></part>
+    <part inst="drone" div="1" order="A"><pat id="A">e1+b1 . . | . . . | . . . | . . . | . . . | . . . | f1+b1 . . | . . .</pat></part>
+    <part inst="choir" div="1" order="R R A R" gain="0.7"><pat id="R">- - - | - - - | - - - | - - - | - - - | - - - | - - - | - - -</pat><pat id="A">b4 . . | gs4 . . | a4 . . | fs4 . . | e4 . . | g4 . . | f4 . . | ds4 . -</pat></part>
+    <part inst="drums" div="2" order="A" gain="0.45"><pat id="A">k - - - - - | - - - - - - | k - k - - - | - - - - - -</pat></part>
+  </track>
+
+  <track id="shore" bpm="58" bar="4" gain="0.82">
+    <part inst="reed" div="3" order="A A B"><pat id="A">d4 . e4 f4 . g4 | a4 . . d5 . c5 | as4 . a4 g4 . f4 | a4 . . . . - | f4 . g4 a4 . c5 | d5 . c5 a4 . f4 | g4 . f4 e4 . c4 | d4 . . . . -</pat>
+      <pat id="B">f5 . e5 d5 . a4 | c5 . . a4 . f4 | g4 . a4 as4 . d5 | cs5 . . . . - | d5 . f5 e5 . d5 | c5 . a4 as4 . g4 | a4 . g4 e4 . cs4 | d4 . . . . -</pat></part>
+    <part inst="lute" div="3" order="A" gain="0.85"><pat id="A">d3 a3 d4 f4 d4 a3 | d3 a3 d4 f4 d4 a3 | g2 d3 g3 as3 g3 d3 | a2 e3 a3 cs4 a3 e3 | f2 c3 f3 a3 f3 c3 | as2 f3 as3 d4 as3 f3 | c3 g3 c4 e4 c4 g3 | d3 a3 d4 f4 d4 a3</pat></part>
+    <part inst="bass" div="3" order="A" gain="0.8"><pat id="A">d2 . . a1 . . | d2 . . a1 . . | g1 . . d2 . . | a1 . . e2 . . | f1 . . c2 . . | as1 . . f2 . . | c2 . . g1 . . | d2 . . a1 . .</pat></part>
+    <part inst="sea" div="1" order="A"><pat id="A">a4 . | . - | a5 . | . -</pat></part>
+    <part inst="bell" div="1" order="A" gain="0.5"><pat id="A">- - | - - | - - | - a5 | - - | - - | - - | d5 -</pat></part>
+  </track>
+
+  <track id="orchard" bpm="90" bar="8" gain="0.8">
+    <part inst="pipe" div="2" order="A"><pat id="A">e4 . g4 . b4 . . - | - - - - - - - - | e4 . g4 . c5 . . - | - - - - - - - - | a4 . c5 . e5 . . - | - - - - - - - - | b4 . ds5 . fs5 . . - | - - - - e5 . . -</pat></part>
+    <part inst="reed" div="2" order="A" gain="1.15"><pat id="A">- - - - - - - - | b4 . g4 . e4 . . - | - - - - - - - - | c5 . a4 . ds4 . . - | - - - - - - - - | e5 . c5 . a4 . . - | - - - - - - - - | fs5 . ds5 . as4 . . -</pat></part>
+    <part inst="lute" div="4" order="A"><pat id="A">e3 b3 e4 g4 b4 g4 e4 b3 e3 b3 e4 g4 b4 g4 e4 b3 | e3 b3 e4 g4 b4 g4 e4 b3 e3 b3 e4 fs4 g4 fs4 e4 b3 | c3 g3 c4 e4 g4 e4 c4 g3 c3 g3 c4 e4 g4 e4 c4 g3 | c3 a3 c4 ds4 fs4 ds4 c4 a3 c3 a3 c4 ds4 fs4 ds4 c4 a3 | a2 e3 a3 c4 e4 c4 a3 e3 a2 e3 a3 c4 e4 c4 a3 e3 | a2 e3 a3 c4 e4 c4 a3 e3 a2 e3 a3 c4 e4 c4 a3 e3 | b2 fs3 b3 ds4 fs4 ds4 b3 fs3 b2 fs3 b3 ds4 fs4 ds4 b3 fs3 | b2 fs3 as3 ds4 fs4 ds4 as3 fs3 b2 fs3 b3 ds4 fs4 ds4 b3 fs3</pat></part>
+    <part inst="bass" div="1" order="A" gain="0.7"><pat id="A">e2 . . . | e2 . . . | c2 . . . | c2 . fs2 . | a1 . . . | a1 . . . | b1 . . . | b1 . . .</pat></part>
+    <part inst="bell" div="1" order="A" gain="0.55"><pat id="A">- - - - | - - - e5 | - - - - | - - - ds5 | - - - - | - - - a5 | - - - - | - - - as4</pat></part>
+    <part inst="wind" div="1" order="A"><pat id="A">a4 . . . | . . . . | - - - - | - - - -</pat></part>
+  </track>
+
+  <track id="mine" bpm="96" bar="8" gain="1.25">
+    <part inst="pluck" div="2" order="A B" gain="0.9"><pat id="A">a2 - e3 a2 - c3 - e3 | a2 - e3 a2 - f3 - e3 | a2 - e3 a2 - c3 - e3 | g2 - d3 g2 - as2 - d3 | f2 - c3 f2 - gs2 - c3 | f2 - c3 f2 - a2 - c3 | e2 - b2 e2 - gs2 - b2 | e2 - b2 e2 - f2 - e2</pat>
+      <pat id="B">d2 - a2 d2 - f2 - a2 | d2 - a2 d2 - as2 - a2 | a2 - e3 a2 - c3 - e3 | a2 - e3 a2 - c3 - e3 | b2 - f3 b2 - d3 - f3 | b2 - f3 b2 - d3 - f3 | e2 - b2 e2 - gs2 - b2 | e2 - b2 e2 - f2 - gs2</pat></part>
+    <part inst="flutter" div="8" order="A B"><pat id="A">a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 - - - - - - - - - - - - - - - - | - - - - - - - - - - - - - - - - e5 e5 e5 e5 e5 e5 e5 e5 e5 e5 e5 e5 - - - -</pat><pat id="B">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | f5 f5 f5 f5 f5 f5 f5 f5 e5 e5 e5 e5 e5 e5 e5 e5 - - - - - - - - - - - - - - - -</pat></part>
+    <part inst="flute" div="1" order="R A" gain="0.8"><pat id="R">- - - - | - - - - | - - - - | - - - - | - - - - | - - - - | - - - - | - - - -</pat><pat id="A">a4 . . . | as4 . a4 . | e5 . . . | c5 . . - | b4 . . . | d5 . f5 . | e5 . . . | gs4 . . -</pat></part>
+    <part inst="drone" div="1" order="A" gain="0.9"><pat id="A">a1 . . . | . . . . | . . . . | g1 . . . | f1 . . . | . . . . | e1 . . . | . . . .</pat></part>
+    <part inst="drums" div="2" order="A" gain="0.5"><pat id="A">k - - k - - - - | - - t - - - - t</pat></part>
+  </track>
+
+  <track id="hall" bpm="92" bar="4" gain="1.85">
+    <part inst="harpsi" div="2" order="A A B"><pat id="A">a4 . c5 d5 . . e5 . | . . a4 . . . g4 . | a4 . c5 d5 . . f5 . | e5 . . . b4 . . . | c5 . e5 f5 . . g5 . | . . c5 . . . b4 . | a4 . b4 c5 . . d5 . | b4 . . . gs4 . . .</pat>
+      <pat id="B">e5 . d5 c5 . . a4 . | f5 . e5 d5 . . b4 . | g5 . f5 e5 . . c5 . | e5 . . . . . . . | a5 . g5 e5 . . c5 . | f5 . e5 c5 . . a4 . | ds5 . . c5 . . a4 . | gs4 . . . b4 . . .</pat></part>
+    <part inst="harpsi" div="2" order="A" gain="0.75"><pat id="A">a2 . e3 . gs2 . e3 . | g2 . e3 . fs2 . d3 . | f2 . c3 . . . a2 . | e2 . b2 . . . gs2 . | a2 . e3 . gs2 . e3 . | g2 . e3 . fs2 . d3 . | f2 . a2 . . . ds2 . | e2 . . . e3 . . .</pat></part>
+    <part inst="pad" div="1" order="A"><pat id="A">a3+c4+e4 . b3+e4 . | c4+e4 . a3+d4 . | a3+c4+f4 . . . | gs3+b3+e4 . . . | a3+c4+e4 . b3+e4 . | c4+e4 . a3+d4 . | a3+c4+f4 . a3+c4+ds4 . | gs3+b3+e4 . . .</pat></part>
+    <part inst="drums" div="2" order="A" gain="0.9"><pat id="A">h - h - h - h -</pat></part>
+    <part inst="choir" div="1" order="R R A" gain="0.8"><pat id="R">- - - - | - - - - | - - - - | - - - - | - - - - | - - - - | - - - - | - - - -</pat><pat id="A">c4+e4 . . . | d4+f4 . . . | c4+e4 . . . | b3+e4 . . . | c4+e4 . . . | c4+f4 . . . | c4+ds4 . . . | b3+e4 . . -</pat></part>
+  </track>
+
+  <track id="crown" bpm="114" bar="8" gain="1.2">
+    <part inst="growl" div="2" order="A A B B"><pat id="A">a2 a2 e3 a2 a2 c3 a2 e3 | f2 f2 c3 f2 f2 a2 f2 c3 | c2 c2 g2 c2 c2 e2 c2 g2 | g2 g2 d3 g2 g2 b2 g2 d3 | a2 a2 e3 a2 a2 c3 a2 e3 | f2 f2 c3 f2 f2 a2 f2 c3 | d2 d2 a2 d2 d2 f2 d2 a2 | e2 e2 b2 e2 e2 gs2 e2 b2</pat>
+      <pat id="B">f2 f2 c3 f2 f2 a2 f2 c3 | g2 g2 d3 g2 g2 b2 g2 d3 | a2 a2 e3 a2 a2 c3 a2 e3 | a2 a2 e3 a2 a2 c3 a2 e3 | f2 f2 c3 f2 f2 a2 f2 c3 | g2 g2 d3 g2 g2 b2 g2 d3 | e2 e2 b2 e2 e2 gs2 e2 b2 | e2 e2 b2 e2 e2 gs2 b2 d3</pat></part>
+    <part inst="horn" div="2" order="R A B C"><pat id="R">- - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - - | - - - - - - - -</pat>
+      <pat id="A">a4 . . e5 . . d5 c5 | a4 . . . . . c5 . | g4 . . c5 . . e5 . | d5 . . . b4 . . . | a4 . . e5 . . f5 e5 | c5 . . . . . a4 . | f5 . . e5 . . d5 c5 | b4 . . . e5 . . -</pat>
+      <pat id="B">c5 . . f5 . . e5 d5 | b4 . . . d5 . g5 . | e5 . . . . . c5 . | a4 . . . . . . - | a4 . c5 . f5 . a5 . | g5 . . f5 d5 . b4 . | gs4 . . b4 . . e5 . | gs5 . . . e5 . . -</pat>
+      <pat id="C">a5 . . . f5 . c5 . | b5 . . . g5 . d5 . | c6 . . b5 a5 . e5 . | a5 . . . . . . . | f5 . . e5 f5 . a5 . | b5 . . a5 g5 . d5 . | e5 . . . b4 . . . | e5 . . . gs5 . b5 .</pat></part>
+    <part inst="choir" div="1" order="A A B B"><pat id="A">a3+c4+e4 . . . | a3+c4+f4 . . . | g3+c4+e4 . . . | g3+b3+d4 . . . | a3+c4+e4 . . . | a3+c4+f4 . . . | a3+d4+f4 . . . | gs3+b3+e4 . . .</pat><pat id="B">a3+c4+f4 . . . | b3+d4+g4 . . . | c4+e4+a4 . . . | . . . . | a3+c4+f4 . . . | b3+d4+g4 . . . | b3+e4+gs4 . . . | . . . .</pat></part>
+    <part inst="drums" div="2" order="A A A B"><pat id="A">k - t - k t t - | k - t - k - n -</pat><pat id="B">k - t - k t t - | k t n t n n n n</pat></part>
+    <part inst="toll" div="1" order="A" gain="0.55"><pat id="A">a3 . . . | . . . . | . . . . | . . . . | - - - - | - - - - | - - - - | - - - -</pat></part>
+  </track>
+
+  <track id="battle" bpm="156" bar="8" gain="1.45">
+    <part inst="growl" div="2" order="A A B"><pat id="A">e2 e2 e3 e2 g2 e2 b2 a2 | e2 e2 e3 e2 g2 e2 d3 b2 | c2 c2 c3 c2 e2 c2 g2 c2 | d2 d2 d3 d2 fs2 d2 a2 b2</pat><pat id="B">a2 a2 a3 a2 c3 a2 e3 a2 | b2 b2 b3 b2 ds3 b2 fs3 b2 | c3 c3 c4 c3 e3 c3 g3 e3 | b2 b2 b3 b2 ds3 fs3 a3 b3</pat></part>
+    <part inst="lead" div="2" order="A C B"><pat id="A">e5 . . d5 e5 . b4 . | g4 . a4 b4 d5 . b4 . | c5 . . b4 a4 . g4 . | fs4 . g4 a4 b4 . . -</pat><pat id="C">e5 . . fs5 g5 . e5 . | d5 . b4 d5 e5 . . . | g5 . . fs5 e5 . c5 . | d5 . e5 fs5 b4 . . -</pat><pat id="B">a5 . . g5 e5 . c5 . | fs5 . . e5 ds5 . b4 . | g5 . . fs5 e5 . g5 . | fs5 . ds5 . b4 . ds5 fs5</pat></part>
+    <part inst="stab" div="2" order="A A B"><pat id="A">- - e4+g4 - - e4+g4 - - | - - e4+g4 - - e4+b4 - - | - - e4+g4 - - e4+g4 - - | - - d4+fs4 - - d4+fs4 - -</pat><pat id="B">- - c4+e4 - - c4+e4 - - | - - ds4+fs4 - - ds4+fs4 - - | - - e4+g4 - - e4+g4 - - | - - ds4+a4 - ds4+a4 - ds4+a4 -</pat></part>
+    <part inst="drums" div="2" order="A A A B A B"><pat id="A">k h n h k k n h | k h n h k k n n</pat><pat id="B">k h n h k k n h | k n n k n n n n</pat></part>
+  </track>
+
+  <track id="boss" bpm="148" bar="8" gain="1.1">
+    <part inst="growl" div="2" order="A A B B"><pat id="A">d2 d2 ds2 d2 d2 f2 d2 ds2 | d2 d2 ds2 d2 gs2 g2 f2 ds2 | d2 d2 ds2 d2 d2 f2 d2 ds2 | as1 as1 c2 as1 cs2 cs2 e2 g2</pat><pat id="B">g2 g2 gs2 g2 g2 as2 g2 d3 | gs2 gs2 a2 gs2 gs2 c3 gs2 ds3 | d2 d2 ds2 d2 f2 d2 gs2 g2 | a1 a1 cs2 a1 e2 a1 g2 cs2</pat></part>
+    <part inst="horn" div="2" order="A A2 B B2" gain="1.25"><pat id="A">d4 . . a4 . . gs4 g4 | d4 . . . . . f4 . | d4 . . a4 . . as4 a4 | f4 . . . e4 . cs4 .</pat><pat id="A2">d5 . . a5 . . gs5 g5 | d5 . . . . . f5 . | d5 . . f5 . . a5 gs5 | g5 . . . e5 . cs5 .</pat><pat id="B">as4 . . a4 g4 . d5 . | c5 . . as4 gs4 . ds5 . | f5 . . e5 d5 . gs4 . | a4 . . . cs5 . . -</pat><pat id="B2">g5 . . f5 d5 . as4 . | gs5 . . fs5 ds5 . c5 . | a5 . . gs5 f5 . d5 . | cs5 . e5 . g5 . as5 .</pat></part>
+    <part inst="choir" div="1" order="A A B B" gain="0.9"><pat id="A">d4+f4 . . . | d4+gs4 . . . | d4+f4 . . . | d4+as4 . cs4+g4 .</pat><pat id="B">d4+g4 . . . | ds4+gs4 . . . | d4+f4 . . . | cs4+e4+g4 . . .</pat></part>
+    <part inst="toll" div="1" order="A" gain="0.8"><pat id="A">d3 . . . | . . . . | gs2 . . . | . . . .</pat></part>
+    <part inst="drums" div="2" order="A A A B"><pat id="A">k k n h k t n t | k k n h t t n k</pat><pat id="B">k k n h k t n t | k n k n t n n n</pat></part>
+  </track>
+
+  <track id="camp" bpm="82" bar="8" gain="0.7">
+    <part inst="harp" div="2" order="A B"><pat id="A">g2 d3 g3 b3 d4 b3 g3 d3 | d3 a3 d4 fs4 a4 fs4 d4 a3 | e3 b3 e4 g4 b4 g4 e4 b3 | b2 fs3 b3 d4 fs4 d4 b3 fs3 | c3 g3 c4 e4 g4 e4 c4 g3 | g2 d3 g3 b3 d4 b3 g3 d3 | d3 a3 d4 fs4 a4 fs4 d4 a3 | g2 d3 g3 b3 d4 . . .</pat>
+      <pat id="B">e3 b3 e4 g4 b4 g4 e4 b3 | c3 g3 c4 e4 g4 e4 c4 g3 | g2 d3 g3 b3 d4 b3 g3 d3 | d3 a3 d4 fs4 a4 fs4 d4 a3 | e3 b3 e4 g4 b4 g4 e4 b3 | c3 g3 c4 e4 g4 e4 c4 g3 | a2 e3 a3 c4 d3 a3 c4 fs4 | g2 d3 g3 b3 d4 . . .</pat></part>
+    <part inst="flute" div="2" order="A B"><pat id="A">g4 . . d5 . . c5 b4 | a4 . . . fs4 . . . | g4 . . b4 . . a4 g4 | fs4 . . . . . - - | e4 . g4 . c5 . b4 a4 | b4 . g4 . d4 . . . | a4 . . fs4 . . a4 c5 | b4 . . . g4 . . -</pat><pat id="B">b4 . . e5 . . d5 b4 | c5 . . . g4 . . . | b4 . a4 g4 d4 . g4 . | a4 . . . . . - - | g5 . fs5 e5 . . b4 . | e5 . d5 c5 . . g4 . | a4 . c5 . b4 . a4 . | g4 . . . . . . -</pat></part>
+    <part inst="bass" div="1" order="A B" gain="0.55"><pat id="A">g2 . d2 . | d2 . a2 . | e2 . b1 . | b1 . fs2 . | c2 . g2 . | g2 . d2 . | d2 . a2 . | g2 . . .</pat><pat id="B">e2 . b1 . | c2 . g2 . | g2 . d2 . | d2 . a2 . | e2 . b1 . | c2 . g2 . | a1 . d2 . | g2 . . .</pat></part>
+  </track>
+
+  <track id="win" bpm="120" bar="8" once="1">
+    <part inst="horn" div="2" order="A" gain="1.3"><pat id="A">a4 . . e5 . . d5 cs5 | e5 . . a5 . . . . | fs5 . gs5 . a5 . b5 . | a5 . . . . . . .</pat></part>
+    <part inst="harp" div="4" order="A"><pat id="A">a2 e3 a3 cs4 e4 a4 cs5 e5 a2 e3 a3 cs4 e4 a4 cs5 e5 | a2 e3 a3 cs4 e4 a4 cs5 e5 a2 e3 a3 cs4 e4 a4 cs5 e5 | d3 a3 d4 fs4 a4 d5 fs5 a5 e3 b3 e4 gs4 b4 e5 gs5 b5 | a2 e3 a3 cs4 e4 a4 cs5 e5 a5 . . . . . . .</pat></part>
+    <part inst="choir" div="1" order="A"><pat id="A">a3+cs4+e4 . . . | a3+cs4+e4 . . . | a3+d4+fs4 . b3+e4+gs4 . | a3+cs4+e4 . . .</pat></part>
+    <part inst="drums" div="2" order="A"><pat id="A">k - - k - - t t | c - - k - - t t | k - t - k t t t | c - - - - - - -</pat></part>
+  </track>
+  <track id="lose" bpm="72" bar="8" once="1">
+    <part inst="flute" div="2" order="A"><pat id="A">a4 . . e4 . . f4 e4 | c4 . . b3 . . . . | a3 . . . . . . .</pat></part>
+    <part inst="toll" div="1" order="A" gain="0.7"><pat id="A">a2 . . . | . . . . | e2 . . .</pat></part>
+    <part inst="drone" div="1" order="A"><pat id="A">a1+e2 . . . | f1+c2 . e1+b1 . | a1+e2 . . .</pat></part>
+  </track>
+  <track id="rise" bpm="126" bar="8" once="1">
+    <part inst="harp" div="4" order="A"><pat id="A">d3 a3 d4 fs4 a4 d5 fs5 a5 g3 d4 g4 b4 d5 g5 b5 d6 | a3 e4 a4 cs5 e5 a5 cs6 e6 a3 e4 a4 cs5 e5 a5 cs6 e6 | d3 a3 d4 fs4 a4 d5 fs5 a5 d6 . . . . . . .</pat></part>
+    <part inst="horn" div="2" order="A" gain="1.2"><pat id="A">d4 . a4 . b4 . g4 . | a4 . cs5 . e5 . a5 . | d5 . . . . . . .</pat></part>
+    <part inst="drums" div="2" order="A"><pat id="A">k - - - t - - - | k - t - t t t t | c - - - - - - -</pat></part>
+  </track>
+
+  <track id="ending" bpm="80" bar="6" gain="0.85">
+    <part inst="harp" div="2" order="A B"><pat id="A">a2 e3 a3 cs4 e4 cs4 | d3 a3 d4 fs4 a4 fs4 | a2 e3 a3 cs4 e4 cs4 | e2 b2 e3 gs3 b3 gs3 | fs2 cs3 fs3 a3 cs4 a3 | d3 a3 d4 fs4 a4 fs4 | e2 b2 e3 gs3 b3 gs3 | a2 e3 a3 cs4 e4 .</pat><pat id="B">fs2 cs3 fs3 a3 cs4 a3 | e2 b2 e3 gs3 b3 gs3 | d3 a3 d4 fs4 a4 fs4 | a2 e3 a3 cs4 e4 cs4 | b2 fs3 b3 d4 fs4 d4 | a2 e3 a3 cs4 e4 cs4 | e2 b2 e3 gs3 b3 gs3 | a2 e3 a3 cs4 e4 .</pat></part>
+    <part inst="flute" div="2" order="A B"><pat id="A">a4 . . . e5 . | d5 . cs5 . a4 . | cs5 . . . e5 . | b4 . . . . . | a4 . . . e5 . | fs5 . e5 . d5 . | b4 . . . gs4 . | a4 . . . . .</pat><pat id="B">cs5 . . . a5 . | gs5 . . . e5 . | fs5 . e5 . d5 . | e5 . . . . . | d5 . . . fs5 . | e5 . cs5 . a4 . | b4 . . . e5 . | a4 . . . . -</pat></part>
+    <part inst="pad" div="1" order="A B"><pat id="A">a3+cs4+e4 . . | a3+d4+fs4 . . | a3+cs4+e4 . . | gs3+b3+e4 . . | a3+cs4+fs4 . . | a3+d4+fs4 . . | gs3+b3+e4 . . | a3+cs4+e4 . .</pat><pat id="B">a3+cs4+fs4 . . | gs3+b3+e4 . . | a3+d4+fs4 . . | a3+cs4+e4 . . | b3+d4+fs4 . . | a3+cs4+e4 . . | gs3+b3+e4 . . | a3+cs4+e4 . .</pat></part>
+    <part inst="bell" div="1" order="A" gain="0.45"><pat id="A">a5 . . | - - - | - - - | - - - | cs6 . . | - - - | - - - | - - -</pat></part>
+  </track>
+</music>

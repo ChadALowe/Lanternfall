@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A village street at night. Nobody has to win here: they have to last. The guard lamp must never still be out when the heroes finish a turn.
+     fake lamps are monsters pretending: they unfold when a hero steps close, or on the turn in wakes. -->
+<chapter id="3" gift="kindled-wick" floor="4" name="Too Many Lamps" theme="village" music="village" tile="32" night="1" win="dawn" dawn="11" goal="Keep the hearth lamp burning until dawn" lose="Wren must not fall. The hearth lamp must not stay dark." reward="2200" coins="900" stock="kindled-wick comb-salve">
+  <row>gggwwwgggggppggggggggggg</row>
+  <row>gggwwwgggtgppggggggggggg</row>
+  <row>gggwwwgggggppgtggggggggg</row>
+  <row>gggwwwtggggppggggtgggggg</row>
+  <row>ttgwwwtggggppggggtgggggg</row>
+  <row>ttgwwwtggggppggggtgggttg</row>
+  <row>ttgwwwtggggpptgggggggttg</row>
+  <row>gggwwwgggggppgggggpppggg</row>
+  <row>gggwwwggppppppppggpppggg</row>
+  <row>gggwwwggppppppppggpppggg</row>
+  <row>pppbbbpppppppppppppppppp</row>
+  <row>pppbbbpppppppppppppppppp</row>
+  <row>gggwwwggppppppppgggggggg</row>
+  <row>gggwwwggppppppppgggggggg</row>
+  <row>gggwwwgggggppggggggggggg</row>
+  <row>gttwwwtgggtppggggttggggg</row>
+  <row>gttwwwtggggppggggttgtttg</row>
+  <row>gggwwwtggggppggggttgtttg</row>
+  <row>gggwwwtggggppggggggggggg</row>
+  <row>gggwwwgggggppggggggggggg</row>
+  <row>gggwwwgggtgppgtggggggggg</row>
+  <row>gggwwwgggggppggggggggggg</row>
+  <prop id="house" x="8" y="5" solid="7,4 8,4 9,4 7,5 8,5 9,5"/>
+  <prop id="house_dark" x="15" y="5" solid="14,4 15,4 16,4 14,5 15,5 16,5"/>
+  <prop id="bellhouse" x="19" y="6" solid="18,5 19,5 20,5 18,6 19,6 20,6"/>
+  <prop id="hut" x="20" y="14" solid="19,13 20,13 21,13 19,14 20,14 21,14"/>
+  <prop id="house_dark" x="8" y="17" solid="7,16 8,16 9,16 7,17 8,17 9,17"/>
+  <prop id="house" x="15" y="18" solid="14,17 15,17 16,17 14,18 15,18 16,18"/>
+  <prop id="jetty" x="4" y="10" flat="1"/>
+  <prop id="jetty" x="4" y="11" flat="1"/>
+  <prop id="well" at="9,12"/><prop id="oak" at="1,1 22,1 1,8 22,20 1,20 7,20 17,1"/><prop id="maple" at="7,1 0,13 22,13 18,20"/>
+  <decor id="leaves" at="7,7 16,7 2,3 13,14 21,8 10,19 6,8"/><decor id="puddle" at="10,3 12,15 14,10 19,10 1,11"/><decor id="crates" at="10,5 12,18"/><decor id="cabbages" at="6,14 18,13 17,6"/><decor id="papers" at="10,13 8,10 12,6"/>
+  <lamp x="11" y="10" lit="1" guard="1" sprite="hearth"/><lamp x="8" y="8" lit="1"/><lamp x="15" y="13" lit="1"/><lamp x="13" y="3" lit="0"/><lamp x="17" y="9" lit="0"/><lamp x="6" y="12" lit="0"/>
+  <lamp x="15" y="8" lit="1" fake="lampwight" wakes="5"/><lamp x="8" y="13" lit="1" fake="lampwight" wakes="7"/><lamp x="13" y="17" lit="1" fake="lampwight" wakes="4"/><lamp x="21" y="9" lit="1" fake="lampwight" wakes="9"/>
+  <chest x="22" y="3" item="pin-bow"/><chest x="1" y="3" item="kindled-wick"/><chest x="22" y="18" coins="800"/><chest x="1" y="18" item="tide-fork"/>
+  <visit x="8" y="6" item="whetstone" scene="granny"/><visit x="20" y="15" item="comb-salve" scene="nobody"/>
+  <shop items="honey-salve comb-salve flare-jar wick-knife needle hook-spear marsh-dart gate-pike felling-axe hatchet bell-maul marsh-bow long-bow chimes salve far-kettle hearth-kettle iron-draught heron-boots whetstone kindled-wick"/>
+
+  <ready id="wren" level="5" items="wick-knife ember-brand honey-salve"/><ready id="bramwell" level="6" items="hook-spear gate-pike marsh-dart honey-salve" tier="1"/><ready id="isk" level="5" items="marsh-bow long-bow honey-salve"/><ready id="oda" level="4" items="salve far-kettle honey-salve"/><ready id="corvin" level="6" items="felling-axe bell-maul hatchet honey-salve"/>
+
+  <deploy at="12,11 10,9 12,9 10,11 13,10 12,12 14,11 10,12"/>
+  <unit id="dripling" x="11" y="2" ai="charge" level="5"/><unit id="dripling" x="12" y="1" ai="charge" level="5"/>
+  <unit id="snuffer" x="21" y="11" ai="snuff" level="5"/><unit id="wickshot" x="1" y="10" ai="charge" level="5" drop="honey-salve"/>
+
+  <event turn="2" scene="pell"><unit id="pell" x="19" y="7"/><unit id="dripling" x="22" y="10" ai="charge" level="5"/></event>
+  <event turn="4" scene="south"><unit id="snuffer" x="11" y="21" ai="snuff" level="5"/><unit id="dripling" x="12" y="21" ai="charge" level="5"/></event>
+  <event turn="6"><unit id="sexton" x="0" y="10" ai="charge" level="6" drop="broth"/><unit id="wickshot" x="0" y="11" ai="charge" level="6"/><unit id="snuffer" x="12" y="0" ai="snuff" level="6"/></event>
+  <event turn="7" scene="face"><unit id="facewearer" x="11" y="0" ai="charge" drop="ember-brand"/></event>
+  <event turn="9"><unit id="lampwight" x="11" y="21" ai="charge" level="7"/><unit id="dripling" x="23" y="10" ai="charge" level="6"/><unit id="snuffer" x="23" y="11" ai="snuff" level="6"/></event>
+
+  <scene id="intro">
+    <line who="oda">Lowmarrow. I had soup here once. Look at it, every lamp in the street is burning.</line>
+    <line who="isk">And nobody at the windows. No dogs. No smoke. Who's lighting them?</line>
+    <line who="wren">Marl's old map shows six lamps in this village. I count ten.</line>
+    <line who="bramwell">Then four of them are something else. Nobody goes near one until Wren's looked it over.</line>
+    <line who="wren">The big one in the square is real. I can feel the heat from here. We keep that burning until sunrise, whatever comes.</line>
+  </scene>
+  <scene id="pell">
+    <line who="pell">Don't shoot! I'm not one of them! I've been in the bell-house for six days with my coat round the clapper.</line>
+    <line who="wren">You muffled the third bell? With a coat?</line>
+    <line who="pell">It's a very good coat. I'm Pell. I was meant to be learning to ring it. Turns out I'm better at making it stop.</line>
+    <line who="pell">The lamps that hum are the bad ones. Real ones don't hum.</line>
+  </scene>
+  <scene id="south">
+    <line who="corvin">South road's moving. They want the big lamp. If it goes dark, we get one turn to light it again. No more.</line>
+  </scene>
+  <scene id="face">
+    <line who="facewearer">Wren. There you are. You kept your lantern trimmed. I am so proud of you.</line>
+    <line who="wren">That's Marl's voice.</line>
+    <line who="oda">Marl walked off three winters ago, love. That is not Marl.</line>
+    <line who="facewearer">Come and look closer. I have kept a face for you as well.</line>
+  </scene>
+  <scene id="boss">
+    <line who="wren">Give that voice back.</line>
+    <line who="facewearer">It was not taken, little keeper. It was put down. I only picked it up.</line>
+  </scene>
+  <scene id="bossdown">
+    <line who="pell">It's folding up! It's just... it's just a post. With a face in it. I'm not going to sleep ever again.</line>
+  </scene>
+  <scene id="granny">
+    <line who="nib">Shh! It's me. I'm hiding. The lady who lives here is under the bed and she'd like you to have this.</line>
+  </scene>
+  <scene id="nobody">
+    <line who="wren">The door's open. There's supper on the table, still warm, and five chairs pushed back.</line>
+    <line who="wren">Someone's left a jar and a note. "For whoever stays up."</line>
+  </scene>
+  <scene id="unmask">
+    <line who="isk">That lamp just turned its head.</line>
+  </scene>
+  <scene id="win">
+    <line who="pell">Sun! That's the sun! I'd forgotten it did that!</line>
+    <line who="bramwell">Look at the street. Four posts lying down, and not a wick between them.</line>
+    <line who="pell">Your friend Marl came through here, years back. Asked my teacher the way to the Hollow Lamp. Then asked how you cast a bell.</line>
+    <line who="wren">Why would a lamp keeper want to know how to cast a bell?</line>
+  </scene>
+  <scene id="lose">
+    <line who="facewearer">There. Now you are a lamp too.</line>
+  </scene>
+  <scene id="camp">
+    <line who="nib">You've picked up a singer! Good. I've got a shelf of songbooks nobody can use without weeping.</line>
+    <line who="pell">Is it always like this? The faces and the humming?</line>
+    <line who="corvin">No. Sometimes it rains.</line>
+  </scene>
+</chapter>

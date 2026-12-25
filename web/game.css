@@ -100,6 +100,8 @@ button.item.on{border-image:var(--f-card_on);color:var(--accentInk)}.item.on em,
 .sheet{margin:auto;display:grid;gap:10px;width:min(460px,100%)}.sheet ol{padding-inline-start:24px;display:grid;gap:7px}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;border-bottom:var(--u) solid var(--pen)}.top .who{padding-bottom:10px}.top em{color:var(--penSoft)}.top .bust{margin-bottom:8px}
 .status .item{min-height:0;padding-block:2px}.status .what small{line-height:1.05}
+#modal.chapters .item{min-height:calc(34*var(--u));padding-inline:10px}#modal.chapters .item+.item{margin-top:2px}.chapters .num{font-size:30px;min-width:22px;color:var(--accent)}.chapters .what small{line-height:1.05}
+.ending .parade{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px 6px;margin-block:8px}.parade div{display:grid;justify-items:center;text-align:center}.parade b{font-size:22px}.parade small{color:var(--penSoft);font-size:17px;line-height:1.05}
 .pick{display:grid;gap:2px;text-align:start;padding:6px 12px 8px;border-image:var(--f-card);color:var(--pen)}.pick b{font-size:28px}.pick small{color:var(--penSoft);font-size:20px}
 .level .stats{grid-template-columns:repeat(2,1fr)}.level .stats dd{font-size:27px}
 #err{position:fixed;inset:auto 16px 16px;background:var(--ground,#10272d);padding:12px}

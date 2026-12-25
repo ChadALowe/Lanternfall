@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The top of the lighthouse. ward: the last boss is armoured by every beacon that is out. toll: a bell puts one out every so many turns. -->
+<chapter id="8" floor="12" name="The Hollow Lamp" theme="crown" music="crown" tile="32" night="1" win="boss" toll="4" goal="Reach Marl. Light the beacons." goalLate="Light the beacons to soften the Hollow Lamp, then break it" lose="Wren must not fall" reward="0" coins="1800" stock="kindled-wick comb-salve">
+  <row>oooooooooooooooooooo</row>
+  <row>ooooooooffffoooooooo</row>
+  <row>oooooffffffffffooooo</row>
+  <row>ooooffffiiiiffffoooo</row>
+  <row>ooofffuiffffiufffooo</row>
+  <row>oofffiffffffffifffoo</row>
+  <row>ooffiffffffffffiffoo</row>
+  <row>offiffffiiiiffffiffo</row>
+  <row>offufffiffffifffuffo</row>
+  <row>offifffiffffifffiffo</row>
+  <row>offiffiffffffiffiffo</row>
+  <row>offifffiffffifffiffo</row>
+  <row>offifffiffffifffiffo</row>
+  <row>offiufffiiiifffuiffo</row>
+  <row>ooffiffffiiffffiffoo</row>
+  <row>oofffifufiifufifffoo</row>
+  <row>ooofffiifiifiifffooo</row>
+  <row>ooooffffiiiiffffoooo</row>
+  <row>oooooffffiiffffooooo</row>
+  <row>oooooooffiiffooooooo</row>
+  <row>oooooo#fuiiff#oooooo</row>
+  <row>oooooo#ffiiuf#oooooo</row>
+  <row>oooooo#ffiiff#oooooo</row>
+  <row>oooooo#ffiiff#oooooo</row>
+  <prop id="greatlamp" x="9.5" y="4" solid="8,3 9,3 10,3 11,3 8,4 9,4 10,4 11,4"/>
+  <prop id="statue" at="2,10 17,10 5,16 14,16"/>
+  <decor id="feathers" at="4,10 15,9 8,17 11,6"/><decor id="chains" at="7,5 12,6 5,7 14,14"/><decor id="oilstain" at="6,11 13,11 9,16 10,19"/><decor id="cracks" at="8,8 12,12 3,12 16,12 7,18"/><decor id="lenses" at="11,5 5,14 14,7 9,20"/>
+  <lamp x="4" y="6" lit="0"/><lamp x="15" y="6" lit="0"/><lamp x="2" y="12" lit="0"/><lamp x="17" y="12" lit="0"/><lamp x="6" y="17" lit="1"/><lamp x="13" y="17" lit="1"/>
+  <chest x="1" y="9" item="broth"/><chest x="18" y="9" item="comb-salve"/><chest x="3" y="14" item="flare-jar"/><chest x="16" y="14" item="iron-draught"/>
+  <shop items="comb-salve"/>
+
+  <ready id="wren" level="13" items="keeper-sabre ember-brand comb-salve" tier="1"/><ready id="bramwell" level="13" items="tide-fork gate-pike marsh-dart comb-salve" tier="1"/><ready id="isk" level="13" items="pin-bow long-bow comb-salve" tier="1"/><ready id="oda" level="12" items="hearth-kettle hearth-kettle far-kettle comb-salve" tier="1"/><ready id="corvin" level="13" items="storm-axe storm-axe hatchet comb-salve" tier="1"/><ready id="pell" level="13" items="carol carol chimes comb-salve" tier="1"/><ready id="dollop" level="12" items="warm-post storm-axe comb-salve" tier="1"/>
+
+  <deploy at="9,21 10,21 8,21 11,22 9,22 10,22 8,23 11,23"/>
+  <unit id="lampwight" x="7" y="14" ai="wait" level="15"/><unit id="lampwight" x="12" y="14" ai="wait" level="15"/>
+  <unit id="gloamoth" x="3" y="10" ai="snuff" level="14"/><unit id="gloamoth" x="16" y="10" ai="snuff" level="14"/>
+  <unit id="grafter" x="6" y="10" ai="wait" level="15" drop="comb-salve"/><unit id="sexton" x="13" y="10" ai="wait" level="16"/>
+  <unit id="chorister" x="7" y="7" ai="wait" level="16"/><unit id="chorister" x="12" y="7" ai="wait" level="16"/>
+  <unit id="marl" x="9" y="7" ai="wait" drop="kindled-wick"/>
+
+  <event turn="4" scene="tolling"><unit id="snuffer" x="1" y="10" ai="snuff" level="14"/><unit id="snuffer" x="18" y="10" ai="snuff" level="14"/></event>
+  <event turn="8"><unit id="gloamoth" x="0" y="8" ai="snuff" level="15"/><unit id="gloamoth" x="19" y="8" ai="snuff" level="15"/><unit id="lampwight" x="9" y="18" ai="charge" level="15"/></event>
+
+  <scene id="intro">
+    <line who="isk">Four hundred and twelve steps. I'm never stealing anything from up here.</line>
+    <line who="oda">There's somebody at the bell. Grey hair. Keeper's coat. Oh, Wren.</line>
+    <line who="wren">I know. I'd know that coat anywhere. I sewed the elbow.</line>
+    <line who="bramwell">Say the word and we'll go first. Say the other word and we'll stand right behind you.</line>
+  </scene>
+  <scene id="tolling">
+    <line who="pell">That bell kills a beacon every fourth turn. I can hear it winding up.</line>
+  </scene>
+  <scene id="boss">
+    <line who="marl">You lit them all again. Every one I put out. I heard them come back on, one by one, all the way up the road.</line>
+    <line who="wren">You taught me to.</line>
+    <line who="marl">I taught you wrong. It isn't a lamp up here, Wren. It's a mouth. Every light we keep, it eats. I made the bells to starve it.</line>
+    <line who="wren">You put out the whole world so it would go hungry?</line>
+    <line who="marl">I was so tired. And it was so big.</line>
+  </scene>
+  <scene id="change">
+    <line who="marl">Oh. Oh, you were always better at this than me.</line>
+    <line who="marl">It's awake. Listen to me, one last lesson. It can swallow one lamp. It can't swallow six at once.</line>
+    <line who="hollow">NINE BELLS I STARVED. THEN YOU CAME WALKING, LITTLE KEEPER, AND SET MY TABLE.</line>
+    <line who="wren">Everybody! Light the beacons! Every one that burns, it gets softer!</line>
+  </scene>
+  <scene id="win">
+    <line who="hollow">too... bright...</line>
+    <line who="dollop">Big lamp asleep now.</line>
+    <line who="pell">It isn't asleep. It's empty. It's just a lamp. It's only a great big lamp with nothing in it.</line>
+    <line who="wren">Then somebody had better light it properly.</line>
+  </scene>
+  <scene id="lose">
+    <line who="hollow">MORE.</line>
+  </scene>
+  <scene id="epilogue">
+    <line who="marl">I'm still here. I didn't expect to be. What do I do now?</line>
+    <line who="wren">There are ninety lamps between here and the fen, and all of them need their wicks trimmed. You could start with one.</line>
+    <line who="bramwell">I'm putting my door back on its hinges. If anybody wants me, knock.</line>
+    <line who="isk">I'm going to plant an apple tree. Then I'm going to steal from it.</line>
+    <line who="oda">Kitchen's open in Lowmarrow. Five chairs at every table, and somebody in each one.</line>
+    <line who="corvin">I might stop somewhere. I've never tried it.</line>
+    <line who="pell">They want me to ring the bell for mornings. Just mornings. I said yes before they finished asking.</line>
+    <line who="nib">Full price, I said. I keep my word. It has nearly ruined me.</line>
+    <line who="dollop">Dollop stand on corner. Dollop is lamp. Children wave.</line>
+    <line who="wren">Third lamp lit since sundown. Oil's full. Wick's good. And it stays lit.</line>
+  </scene>
+</chapter>

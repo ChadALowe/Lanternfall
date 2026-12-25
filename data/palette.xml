@@ -37,4 +37,16 @@
   <ramp name="tile"    colors="331a30 5f2c42 8f4648 bb6d54 e0a47a"/>
   <ramp name="roof"    colors="26203c 3b3a5c 57607f 7f8fa2 b4c4c4"/>
 
+  <!-- chapters 3 to 8 -->
+  <ramp name="sand"    colors="4a3a4a 7c6560 b09a7c d8c79c f2e6c4"/>
+  <ramp name="kelp"    colors="14262c 223f38 3e6244 6d8a50 a8b26c"/>
+  <ramp name="brine"   colors="12263a 1f4756 3a7478 72a8a0 b9dccb"/>
+  <ramp name="ash"     colors="3c3a50 686478 9a97a0 c6c5bf ecebdc"/>
+  <ramp name="bone"    colors="4b3b46 84716c b8a68f dccdab f7efd2"/>
+  <ramp name="rust"    colors="2c1a24 57302e 8c4a35 bb7346 e0a566"/>
+  <ramp name="plum"    colors="1e1230 3d2150 6b3168 a04d7c d98a9c"/>
+  <ramp name="umbra"   colors="171a30 272d48 3e4865 5f6c88 93a0b2"/>
+  <ramp name="dawn"    colors="3c3a68 7a5a88 c47f8c f0ad86 fde3ae" glow="1"/>
+  <ramp name="void"    colors="0b0a1a 151430 232250 3b3c78 6a70b0" glow="1"/>
+  <ramp name="blackfire" colors="0d0616 2a0f3e 5a1f6e b04aa0 ffb8e6" glow="1"/>
 </palette>

@@ -1,6 +1,6 @@
 /* Windows, bars and lists. Frames and icons are pixel art; every word and number comes from data/*.xml. */
-import { S, N, T, img, sheets, skins, texts, anims } from './data.js';
-import { still, layer } from './view.js';
+import { S, N, T, img, sheets, skins, texts, anims, rules } from './data.js';
+import { still, layer, shadeOf } from './view.js';
 import { play } from './sound.js';
 import { wait } from './clock.js';
 import { STATS } from './rules.js';
@@ -22,7 +22,7 @@ export const face = (who, zoom) => { const p = sheets.portrait, [c, g] = canvasO
 /* a small framed likeness: a painted face for people, the map figure for everything else */
 export const bust = (who, look = who) => {
   const { k, dpr } = applySkin, im = img[`${who}_portrait`], b = im ? sheets.bust : sheets.token, [c, g] = canvasOf(b.w, b.h, Math.max(1, im ? Math.floor(k / 2) : k) / dpr, 'bust'), id = `${look}_map_idle`;
-  if (im) g.drawImage(im, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h); else g.drawImage(img[id], b.x, b.y + anims[id].h, b.w, b.h, 0, 0, b.w, b.h); return c;
+  if (im) g.drawImage(im, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h); else g.drawImage(rules.units[who]?.of ? shadeOf(id) : img[id], b.x, b.y + anims[id].h, b.w, b.h, 0, 0, b.w, b.h); return c;
 };
 const speaker = (G, who) => ({ name: G.rules.units[who] ? G.rules.units[who].name : T(`who.${who}`), side: G.rules.units[who] ? G.rules.units[who].side : 'ally' });
 
@@ -42,7 +42,7 @@ export class UI {
   }
   stats(P, u, up) { return el('dl', { class: 'stats' }, [...STATS, 'move'].map((k, i) => el('div', { class: up && up[i] ? 'up' : '' }, el('dt', {}, T(`stat.${k}`)), el('dd', {}, String(k === 'hp' ? u.max : u[k]), up && up[i] ? [pip('up'), el('em', {}, `+${up[i]}`)] : null)))); }
   facts(P, d) {
-    if (d.kind !== 'weapon') return T('item.one', { text: d.text }); if (d.heals) return T('item.staff', { text: d.text, max: d.max });
+    if (d.kind !== 'weapon') return T('item.one', { text: d.text.replace('{level}', P.n('promote.level')) }); if (d.heals) return T('item.staff', { text: d.text, max: d.max });
     return `${d.text} ${T('item.weapon', { might: d.might, hit: `${d.hit >= 0 ? '+' : ''}${d.hit}`, crit: d.crit, range: d.min === d.max ? d.min : `${d.min}–${d.max}` })}`;
   }
   row(P, it, { on, picked, tag, price, id }) { const d = P.def(it.id); return button([icon(d.icon), el('span', { class: 'what' }, el('b', {}, d.name), tag ? el('em', {}, tag) : null), price !== undefined ? el('span', { class: 'price' }, icon('coins'), String(price)) : null, this.uses(it, d)], on, `item${picked ? ' on' : ''}`, id); }
@@ -56,15 +56,20 @@ export class UI {
       return el('div', { class: `side ${u.side}` }, el('div', { class: 'name' }, bust(u.id, G.look(u)), el('b', {}, G.base(u).name)), this.hp(u, after), el('div', { class: 'held' }, w ? [icon(w.icon), el('span', {}, w.name), q.edge ? pip(q.edge > 0 ? 'up' : 'down') : null] : el('span', {}, T(G.weapon(u) ? 'stat.nocounter' : 'unarmed'))),
         q ? el('dl', {}, line('damage', q.times > 1 ? `${q.damage} × ${q.times}` : String(q.damage), q.bane ? 'bane' : ''), line('hit', `${q.hit}%`), line('crit', `${q.crit}%`)) : null, p);
     };
-    const notes = [f.a.bane && T('note.bane'), f.a.edge > 0 && T('edge.good'), f.a.edge < 0 && T('edge.bad'), f.a.left <= f.a.times && T('note.breaks', { name: G.def(f.a.weapon).name })].filter(Boolean);
+    const notes = [f.a.bane && T(G.base(d).of ? 'note.echo' : 'note.bane'), f.a.ward > 0 && T('note.ward', { n: f.a.ward }), G.base(d).lured && !G.litFor(a, a) && T('note.unseen'), f.a.edge > 0 && T('edge.good'), f.a.edge < 0 && T('edge.bad'), f.a.left <= f.a.times && T('note.breaks', { name: G.def(f.a.weapon).name })].filter(Boolean);
     this.panel('paper versus', el('div', { class: 'cols' }, col(a, f.a, f.d), col(d, f.d, f.a)), arms.length > 1 ? el('div', { class: 'arms' }, arms.map((w, i) => { const b = button([icon(w.icon), this.uses({ uses: w.left }, w)], () => choose(i), i === pick ? 'chip on' : 'chip', `arm-${i}`); b.setAttribute('aria-label', w.name); b.setAttribute('aria-pressed', i === pick); return b; })) : null, notes.length ? el('p', { class: 'note' }, notes.join('. ')) : null, el('div', { class: 'row' }, buttons));
   }
-  hud(G) { $('turn').textContent = T('turn', { turn: G.s.turn }); const n = G.tollIn(), lit = G.s.lamps.filter(l => l.lit).length; $('lamps').replaceChildren(...G.s.lamps.map(l => pip(l.lit ? 'lit' : 'out')), ...(n ? [el('span', { class: 'toll' }, icon('bell'), String(n))] : [])); $('lamps').setAttribute('aria-label', T('lamps', { lit, all: G.s.lamps.length }) + (n ? `. ${T('toll.in', { n })}` : '')); }
+  /* turn, lamps, and whatever this chapter is counting down to */
+  hud(G) {
+    $('turn').textContent = T('turn', { turn: G.s.turn }); const lit = G.s.lamps.filter(l => l.lit).length, clocks = [['toll', 'bell', G.tollIn()], [G.high ? 'tide.out' : 'tide.in', 'tide', G.tideIn()], ['dawn', 'sunrise', G.dawnIn()], ['twin', 'twin', G.riseIn()], ['ward', 'ward', Math.max(0, ...G.side('foe').map(f => G.ward(f)))]].filter(c => c[2]);
+    $('lamps').replaceChildren(...G.s.lamps.map(l => pip(l.lit ? 'lit' : 'out')), ...clocks.map(([, pic, n]) => el('span', { class: 'toll' }, icon(pic), String(n)))); $('lamps').setAttribute('aria-label', [T('lamps', { lit, all: G.s.lamps.length }), ...clocks.map(([id, , n]) => T(`${id}.in`, { n }))].join('. '));
+  }
   async banner(text, side, sub) { const b = $('banner'); b.replaceChildren(el('b', {}, text), ...(sub ? [el('span', {}, sub)] : [])); b.className = side; b.hidden = false; await wait(N(sub ? 'title.ms' : 'banner.ms')); b.hidden = true; }
   async toast(text, pic) { const b = $('toast'); b.replaceChildren(...(pic ? [icon(pic)] : []), el('span', {}, text)); b.hidden = false; const mine = this.toasting = Symbol('toast'); await wait(N('toast.ms')); if (this.toasting === mine) b.hidden = true; }
 
   /* Dialogue: tap once to finish the line, again for the next */
-  talk(G, lines, spot) {
+  talk(G, all, spot) {
+    const lost = new Set(G.lost ? G.lost() : []), lines = all.filter(l => !lost.has(l.who)); if (!lines.length) return Promise.resolve();
     return new Promise(done => {
       const box = $('talk'), zoom = applySkin.u; let i = -1, shown = 0, last = 0, raf = 0, text = '', cv = null, who = ''; box.hidden = false; document.body.classList.add('talking');
       const body = el('span', { class: 'line' }), name = el('b', { class: 'plate' }), next = el('button', { type: 'button', id: 'say', class: 'say paper' }, body, pip('moth')), holder = el('div', { class: 'holder' }), skip = button(T('talk.skip'), () => finish(), '', 'skip'); box.replaceChildren(el('div', { class: 'stand' }, holder, skip), name, next);
@@ -91,6 +96,6 @@ export class UI {
     for (const c of cells) if (up[c.i]) { if (!quick) await wait(N('level.tickMs')); play('tick'); c.dd.replaceChildren(String(now[c.i]), pip('up'), el('em', {}, `+${up[c.i]}`)); c.box.className = 'up'; } quick = true; await ok;
   }
   levelUp(G, u, up) { play('level'); return this.grow(G, u, up, T('levelup', { level: u.level })); }
-  how(back) { const list = Object.keys(texts).filter(k => k.startsWith('how.') && k !== 'how.title'); this.modal('how', el('h2', {}, T('how.title')), el('ol', {}, ...list.map(k => el('li', {}, T(k)))), button(T('act.close'), back, 'go', 'howok')); }
+  how(back) { const list = Object.keys(texts).filter(k => k.startsWith('how.') && k !== 'how.title'); this.modal('how', el('h2', {}, T('how.title')), el('ol', {}, ...list.map(k => el('li', {}, T(k, { level: rules.keys['promote.level'] })))), button(T('act.close'), back, 'go', 'howok')); }
   static gold() { return S('css.gold'); }
 }

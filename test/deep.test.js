@@ -1,0 +1,37 @@
+/* What is new in chapters 3 to 8: false lamps, tides, twins, moths, echoes and the last lamp. */
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Game, dist, readyParty } from '../web/js/rules.js'; import { rules, chapters } from './load.js';
+const N = k => Number(rules.keys[k]), open = (n, mode = 'gentle') => new Game(rules, chapters[n - 1], null, 7, { ...readyParty(rules, chapters[n - 1].ready, mode), coins: 0 }), who = (g, id) => g.s.units.find(u => u.id === id), turn = g => { const a = g.begin('foe'); return [a, g.begin('ally')]; };
+const beside = (g, u, t) => { const s = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [t.x + a, t.y + b]).find(([x, y]) => g.open(x, y) && (!g.unitAt(x, y) || g.unitAt(x, y) === u)); [u.x, u.y] = s; };
+test('a false lamp gives no light, can\'t be used, and unfolds when a hero is close or its time comes', () => {
+  const g = open(3), l = g.s.lamps.find(o => o.fake), w = who(g, 'bramwell'), n = g.s.lamps.length; g.s.units.filter(u => u !== w).forEach(u => { u.x = 0; u.y = 0; }); assert.ok(!g.lit(l.x, l.y) || g.s.lamps.some(o => o.lit && !o.fake && Math.hypot(o.x - l.x, o.y - l.y) < 5)); beside(g, w, l); assert.equal(g.lampsNear(w, true).filter(o => o.fake).length, 0);
+  const f = g.unmask(w); assert.equal(f.id, 'lampwight'); assert.deepEqual([f.x, f.y], [l.x, l.y]); assert.equal(g.s.lamps.length, n - 1); w.x = 0; w.y = 12; for (let i = 0; i < 9; i++) turn(g); assert.ok(!g.s.lamps.some(o => o.fake)); assert.equal(g.s.units.filter(u => u.id === 'lampwight').length, 5);
+});
+test('chapter 3: the hearth lamp must be lit when your turn ends, and dawn wins', () => {
+  const g = open(3), h = g.s.lamps.find(l => g.ch.lamps[l.id].guard); h.lit = false; assert.equal(g.result(), null); g.setLamp(who(g, 'wren'), h, true); g.begin('foe'); assert.equal(g.result(), null); h.lit = false; g.begin('ally'); assert.equal(g.result(), null); g.begin('foe'); assert.equal(g.result(), 'lose');
+  const d = open(3); assert.equal(d.dawnIn(), 10); while (!d.result()) turn(d); assert.equal(d.s.turn, d.ch.dawn); assert.equal(d.result(), 'win'); const b = open(3); b.remove(b.spawn({ id: 'facewearer', x: 11, y: 1 })); assert.equal(b.result(), null, 'the boss falling is not the goal here');
+});
+test('the tide turns mud to water on time, hurts waders but never kills, and the drowned swim', () => {
+  const g = open(4), [x, y] = [8, 21], w = who(g, 'bramwell'), d = who(g, 'drownling'); [w.x, w.y] = [x, y]; assert.equal(g.terrain(x, y).name, 'Mudflat'); assert.equal(g.tideIn(), 3); const hp = w.hp, tides = []; for (let i = 0; i < 6; i++) { const [, e] = turn(g); if (e.tide) tides.push([g.s.turn, e.tide]); if (e.tide === 'in') { assert.equal(g.terrain(x, y).name, 'Rising water'); assert.equal(w.hp, hp - N('tide.hurt')); assert.equal(g.cost(x, y, w), 3); assert.equal(g.cost(x, y, d), 1); assert.ok(e.soaked.some(s => s.uid === w.uid) && !e.soaked.some(s => s.uid === d.uid)); } }
+  assert.deepEqual(tides, [[4, 'in'], [7, 'out']]); w.hp = 2; [w.x, w.y] = [x, y]; for (let i = 0; i < 4; i++) turn(g); assert.ok(g.high); assert.equal(w.hp, 1); assert.ok(g.reach(d).size > g.reach(w).size);
+});
+test('twins: one down gets up at half strength, both down wins', () => {
+  const g = open(5), aye = who(g, 'aye'), nay = who(g, 'nay'); aye.hp = 0; g.remove(aye); assert.equal(g.result(), null); assert.equal(g.riseIn(), 3); assert.deepEqual([turn(g)[0].risen.length, g.riseIn()], [0, 2]); turn(g); const [f] = turn(g); assert.equal(f.risen.length, 1); assert.equal(f.risen[0].id, 'aye'); assert.equal(f.risen[0].hp, Math.round(f.risen[0].max * N('twin.back'))); g.remove(nay); assert.equal(g.result(), null); g.remove(who(g, 'aye')); assert.equal(g.result(), 'win'); assert.equal(g.s.risers.length, 0);
+});
+test('moths fly over drops, make for lamps, and only see what stands in the light', () => {
+  const g = open(6), m = who(g, 'gloamoth'), b = who(g, 'bramwell'); g.s.units = [m, b, who(g, 'wren')]; g.s.lamps.forEach(l => { l.lit = false; }); const w = who(g, 'wren'); [w.x, w.y] = [10, 24]; [b.x, b.y] = [10, 17]; [m.x, m.y] = [9, 17]; assert.ok(!g.litFor(b, b)); assert.equal(g.targets(m).length, 0); g.s.flares.push({ x: 10, y: 17, r: 2, turns: 3 }); assert.equal(g.targets(m).length, 1); assert.ok(g.open(5, 12, m) && !g.open(5, 12, b)); assert.ok(!g.open(0, 0, m)); assert.equal(g.cover(m, { x: 10, y: 13 }).avoid, 0);
+});
+test('an echo has its hero\'s weapon and nearly their strength, and dreads that hero', () => {
+  const g = open(7), h = who(g, 'bramwell'), e = who(g, 'echo-bramwell'); assert.equal(e.side, 'foe'); assert.equal(e.power, h.power - N('echo.weaker')); assert.equal(e.max, h.max); assert.equal(e.items[0].id, g.weapon(h).id); assert.equal(g.look(e), g.look(h)); assert.equal(g.role(e), 'Reflection'); beside(g, h, e); const own = g.forecast(h, e).a; assert.ok(own.bane); assert.ok(!g.forecast(who(g, 'corvin'), e, { x: e.x + 1, y: e.y }).a.bane); assert.ok(!g.perk(e, 'shelter')); assert.ok(!g.litFor(e, e) || g.lit(e.x, e.y));
+  const again = new Game(rules, chapters[6], JSON.parse(JSON.stringify(g.s)), 1); assert.equal(again.look(who(again, 'echo-bramwell')), g.look(h));
+});
+test('Marl gives way to the Hollow Lamp, whose armour melts beacon by beacon', () => {
+  const g = open(8), m = who(g, 'marl'), w = who(g, 'wren'); beside(g, w, m); m.hp = 1; m.speed = -90; w.skill = 90; const r = g.fight(w, m); assert.equal(r.born.id, 'hollow'); assert.equal(r.born.ai, 'hold'); assert.equal(g.result(), null); const h = r.born, dark = () => g.s.lamps.filter(l => !l.lit).length, d0 = g.forecast(w, h).a.damage, w0 = g.ward(h); assert.equal(w0, dark() * 4); g.s.lamps.filter(l => !l.lit).forEach(l => { l.lit = true; }); assert.equal(g.ward(h), 0); assert.ok(g.forecast(w, h).a.damage > d0); g.remove(h); assert.equal(g.result(), 'win');
+  const t = open(8); t.begin('foe'); for (let i = 0; i < 3; i++) t.begin('ally'); assert.equal(t.s.turn, 4); assert.equal(t.s.lamps.filter(l => l.lit).length, 1);
+});
+test('Pell\'s chorus and Dollop\'s candles', () => {
+  const g = open(7), p = who(g, 'pell'), c = who(g, 'corvin'), e = who(g, 'sexton'), d = who(g, 'dollop'); [c.x, c.y] = [10, 15]; [e.x, e.y] = [11, 15]; [p.x, p.y] = [3, 15]; const a = g.forecast(c, e).a.damage; [p.x, p.y] = [9, 15]; assert.equal(g.forecast(c, e).a.damage, a + N('perk.chorus')); const r = () => g.lights().find(l => l.uid === d.uid).r; d.tier = 0; const small = r(); d.tier = 1; assert.equal(r(), small + N('perk.flame')); assert.ok(g.litFor(d, d));
+});
+test('in classic, heroes who are gone stay quiet for good', () => { const g = open(4, 'classic'); g.remove(who(g, 'oda')); assert.deepEqual(g.lost(), ['oda']); const p = g.carry(); assert.ok(!p.roster.some(u => u.id === 'oda')); const n = new Game(rules, chapters[4], null, 1, p); assert.deepEqual(n.lost(), ['oda']); assert.deepEqual(n.carry().gone, ['oda']); assert.deepEqual(open(4).lost(), []); });
+test('better kettles heal more', () => { const g = open(6), o = who(g, 'oda'), b = who(g, 'bramwell'); beside(g, o, b); b.hp = 1; b.max = 90; const i = o.items.findIndex(t => t.id === 'hearth-kettle'); assert.equal(g.heal(o, b, i).amount, N('heal.base') + o.power + rules.items['hearth-kettle'].bonus); });
+test('nobody holds a weapon their kind can\'t use', () => { Object.values(rules.units).filter(u => !u.of).forEach(u => { const g = open(8), s = g.spawn({ id: u.id, x: 9, y: 12 }); assert.ok(g.weapon(s) || g.staves(s).length, u.id); }); assert.ok(dist({ x: 0, y: 0 }, { x: 1, y: 1 }) === 2); });

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An old mine full of cocoons. Moths fly over the drops, go for lit lamps, and can only see heroes who stand in the light. -->
+<chapter id="6" gift="kindled-wick" floor="8" name="What the Moths Want" theme="mine" music="mine" tile="32" night="1" win="boss" goal="Defeat the Patient One. Moths can't see you in the dark." lose="Wren must not fall" reward="3000" coins="1200" stock="kindled-wick comb-salve">
+  <row>####################</row>
+  <row>#######kkkkkk#######</row>
+  <row>#######kkkkkk#######</row>
+  <row>####kkkkkaakkkkk####</row>
+  <row>####kukkkaakkkuk####</row>
+  <row>####kkookaakookk####</row>
+  <row>####kkookaakookk####</row>
+  <row>####kkookaakookk####</row>
+  <row>##kkkkkkuaaukkkkkk##</row>
+  <row>##kuukkkkaakkkkuuk##</row>
+  <row>##kkkkkkkaakkkkkkk##</row>
+  <row>##kkkoookaakoookku##</row>
+  <row>##ukkoookaakoookkk##</row>
+  <row>##kukoookaakoookuk##</row>
+  <row>##kkkoookaakoookkk##</row>
+  <row>##kkkkkkkaakkkkkkk##</row>
+  <row>###kkkkukaakukkkk###</row>
+  <row>###kookkkaakkkook###</row>
+  <row>###kookkuaakkkook###</row>
+  <row>###kkkkkkaaukkkkk###</row>
+  <row>###kkkkkkaakkkkkk###</row>
+  <row>#######kuaakkk######</row>
+  <row>#######kkaakuk######</row>
+  <row>#######kkaakkk######</row>
+  <row>#######kkaakkk######</row>
+  <row>#######kkkkkkk######</row>
+  <prop id="winch" x="5" y="10" solid="4,9 5,9 6,9 4,10 5,10 6,10"/>
+  <prop id="cocoon" at="3,11 16,11 8,4 11,4 6,16 13,16 4,6"/><prop id="stalagmite" at="7,9 12,9 3,19 16,19 7,23 13,21 15,6 2,14"/>
+  <decor id="moths" at="8,10 11,15 5,15 14,8 9,2 10,22"/><decor id="cocoons" at="4,8 15,8 2,9 17,14 13,3 6,3"/><decor id="rails" at="6,19 7,19 8,19 12,20"/><decor id="lantern_bits" at="8,24 12,18 4,20 14,15"/><decor id="dust" at="10,5 9,8 5,20 15,16 11,12"/>
+  <lamp x="8" y="22" lit="1"/><lamp x="6" y="18" lit="0"/><lamp x="13" y="18" lit="0"/><lamp x="4" y="14" lit="0"/><lamp x="15" y="15" lit="0"/><lamp x="8" y="6" lit="0"/><lamp x="11" y="6" lit="0"/>
+  <chest x="2" y="8" item="keeper-sabre"/><chest x="17" y="8" item="kindled-wick"/><chest x="16" y="16" item="heron-boots"/><chest x="3" y="16" coins="1200"/><chest x="4" y="4" item="long-bow"/>
+  <shop items="honey-salve comb-salve flare-jar keeper-sabre needle tide-fork gate-pike marsh-dart storm-axe hatchet bell-maul pin-bow long-bow chimes carol hearth-kettle far-kettle broth whetstone spyglass iron-draught heron-boots kindled-wick"/>
+
+  <ready id="wren" level="9" items="keeper-sabre ember-brand comb-salve" tier="1"/><ready id="bramwell" level="10" items="tide-fork gate-pike marsh-dart comb-salve" tier="1"/><ready id="isk" level="9" items="pin-bow pin-bow long-bow honey-salve" tier="1"/><ready id="oda" level="9" items="hearth-kettle far-kettle honey-salve" tier="1"/><ready id="corvin" level="10" items="storm-axe bell-maul hatchet comb-salve" tier="1"/><ready id="pell" level="9" items="carol chimes honey-salve" tier="1"/><ready id="dollop" level="9" items="warm-post comb-salve"/>
+
+  <deploy at="9,24 10,24 9,23 10,23 11,23 8,25 11,25 10,25"/>
+  <unit id="gloamoth" x="5" y="17" ai="snuff"/><unit id="gloamoth" x="14" y="17" ai="snuff"/><unit id="gloamoth" x="6" y="12" ai="snuff"/>
+  <unit id="sexton" x="10" y="17" ai="wait" level="11"/><unit id="grafter" x="9" y="13" ai="wait" level="11" drop="comb-salve"/>
+  <unit id="gloamoth" x="13" y="12" ai="snuff"/><unit id="lampwight" x="4" y="12" ai="wait" level="11"/><unit id="lampwight" x="14" y="10" ai="wait" level="11" drop="whetstone"/>
+  <unit id="chorister" x="10" y="8" ai="wait" level="12"/><unit id="gloamoth" x="7" y="6" ai="snuff"/><unit id="gloamoth" x="12" y="6" ai="snuff"/>
+  <unit id="patient" x="10" y="2" ai="hold" drop="broth"/>
+
+  <event turn="4" scene="hatch"><unit id="gloamoth" x="3" y="12" ai="snuff"/><unit id="gloamoth" x="16" y="12" ai="snuff"/></event>
+  <event turn="8"><unit id="gloamoth" x="5" y="13" ai="snuff"/><unit id="gloamoth" x="14" y="13" ai="snuff"/></event>
+
+  <scene id="intro">
+    <line who="corvin">The hoods wouldn't come down here. Even Vesk wouldn't, and Vesk eats gravel.</line>
+    <line who="isk">Moths. Big as people. They go for anything bright, and they're blind to anything that isn't.</line>
+    <line who="wren">So for once, the dark's on our side. Light a lamp and they'll go to the lamp. Stand out of it, and they can't find you.</line>
+    <line who="dollop">Dollop is bright.</line>
+    <line who="oda">Yes, pet. You and Wren both. The rest of us will stand somewhere else.</line>
+  </scene>
+  <scene id="hatch">
+    <line who="pell">The cocoons are opening. They've got people's faces on. On their wings, I mean. Why have they got faces?</line>
+  </scene>
+  <scene id="boss">
+    <line who="patient">Do not hurry. Nobody who comes here is in a hurry, after a while.</line>
+    <line who="wren">We've got two more bells to stop and a long way to walk.</line>
+    <line who="patient">I shall wait for you to finish the sentence. And the next one. And the one after that.</line>
+  </scene>
+  <scene id="win">
+    <line who="isk">They're flying up the shaft. All of them. There's moonlight up there.</line>
+    <line who="wren">There's writing on the wall, by the bell. It's Marl's hand. "Every lamp we light, it grows. I have seen it. Forgive me."</line>
+    <line who="bramwell">What grows?</line>
+  </scene>
+  <scene id="lose">
+    <line who="patient">You see? No hurry at all.</line>
+  </scene>
+  <scene id="camp">
+    <line who="corvin">Next is the House of Keepers. That's where the hoods are made. That's where I got mine.</line>
+    <line who="wren">Made from what?</line>
+    <line who="corvin">From people like you.</line>
+  </scene>
+</chapter>

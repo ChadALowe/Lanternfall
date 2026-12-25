@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An orchard that grows candles. aye and nay are twins: whichever falls first gets back up unless the other falls soon after. -->
+<chapter id="5" gift="kindled-wick" floor="7" name="Aye and Nay" theme="orchard" music="orchard" tile="32" night="3" win="boss" goal="Drop Aye and Nay within 2 turns of each other" lose="Wren must not fall" reward="2800" coins="900" stock="kindled-wick comb-salve">
+  <row>ggggggggggppgggggggggg</row>
+  <row>ggggggttggppggttgggggg</row>
+  <row>ggggggggggppgggggggggg</row>
+  <row>gggppppppppppppppppggg</row>
+  <row>gggppppppppppppppppggg</row>
+  <row>gggppgggggppgggggppggg</row>
+  <row>gggpp####gppg####ppggg</row>
+  <row>###ppgggggppgggggpp###</row>
+  <row>gggppgwwwgppgwwwgppggg</row>
+  <row>gggppgwwwgppgwwwgppggg</row>
+  <row>gttppgggggppgggggppttg</row>
+  <row>gggppgttggppggttgppggg</row>
+  <row>gggppppppppppppppppggg</row>
+  <row>gggppppppppppppppppggg</row>
+  <row>ggggggggggppgggggggggg</row>
+  <row>######ggggppgggg######</row>
+  <row>ggggggwwggppgggggggggg</row>
+  <row>ggggggwwggppttgggggggg</row>
+  <row>ggttggggttppggggggttgg</row>
+  <row>ggggggggggppggwwwggggg</row>
+  <row>gggggtggggppggwwwggggg</row>
+  <row>ggtgggggggppgggggggtgg</row>
+  <row>ggggggggggppgggggggggg</row>
+  <row>ggggggggggppgggggggggg</row>
+  <prop id="waxtree" at="1,2 6,2 13,2 20,2 6,14 13,14 1,13 5,18 8,20 17,18 2,20 8,11 1,17"/><prop id="waxtree2" at="1,5 8,2 15,2 20,5 8,14 15,14 20,13 5,22 13,22 17,22 20,20 13,11 20,17"/>
+  <prop id="press" x="4" y="10" solid="3,9 4,9 5,9 3,10 4,10 5,10"/>
+  <prop id="hive" at="12,15 9,7 19,12 2,12"/>
+  <decor id="petals" at="9,1 12,2 5,5 16,5 9,16 12,20 7,19 14,16 2,9 19,9"/><decor id="windfalls" at="7,21 14,17 9,21 12,10 6,15 18,20"/><decor id="waxdrips" at="10,6 11,9 10,17 11,20 4,6 17,10"/><decor id="roots" at="7,3 14,3 2,2 19,3"/><decor id="stumps" at="9,10 3,16 18,16 12,7"/>
+  <lamp x="9" y="22" lit="1"/><lamp x="12" y="16" lit="1"/><lamp x="9" y="14" lit="0"/><lamp x="2" y="11" lit="0"/><lamp x="19" y="11" lit="0"/><lamp x="9" y="5" lit="0"/><lamp x="12" y="5" lit="0"/>
+  <chest x="1" y="8" item="kindled-wick"/><chest x="20" y="8" item="carol"/><chest x="1" y="19" item="iron-draught"/><chest x="20" y="19" coins="1000"/>
+  <visit x="4" y="11" item="comb-salve" scene="press"/>
+  <shop items="honey-salve comb-salve flare-jar keeper-sabre needle tide-fork hook-spear marsh-dart storm-axe felling-axe hatchet bell-maul pin-bow marsh-bow long-bow chimes carol hearth-kettle far-kettle broth whetstone spyglass iron-draught heron-boots kindled-wick"/>
+
+  <ready id="wren" level="8" items="keeper-sabre ember-brand honey-salve" tier="1"/><ready id="bramwell" level="9" items="hook-spear gate-pike marsh-dart comb-salve" tier="1"/><ready id="isk" level="8" items="long-bow pin-bow honey-salve" tier="1"/><ready id="oda" level="8" items="hearth-kettle far-kettle honey-salve" tier="1"/><ready id="corvin" level="9" items="storm-axe bell-maul hatchet honey-salve" tier="1"/><ready id="pell" level="8" items="chimes chimes honey-salve"/>
+
+  <deploy at="10,21 11,21 9,21 12,21 10,22 11,23 10,20 11,20"/>
+  <unit id="grafter" x="7" y="18" ai="wait"/><unit id="grafter" x="15" y="17" ai="wait" drop="comb-salve"/>
+  <unit id="hulk" x="10" y="12" ai="wait" level="10"/><unit id="wickshot" x="5" y="13" ai="wait" level="9"/><unit id="wickshot" x="16" y="12" ai="wait" level="9"/>
+  <unit id="snuffer" x="18" y="9" ai="wait" level="10" drop="broth"/><unit id="grafter" x="4" y="7" ai="wait" level="9"/><unit id="chorister" x="10" y="8" ai="wait" level="10"/>
+  <unit id="grafter" x="17" y="6" ai="wait" level="9"/>
+  <unit id="aye" x="5" y="3" ai="wait" drop="spyglass"/><unit id="nay" x="16" y="3" ai="wait" drop="whetstone"/>
+
+  <event turn="3" scene="dollop"><unit id="dollop" x="11" y="18"/></event>
+  <event turn="6" scene="bloom"><unit id="grafter" x="2" y="22" ai="charge" level="9"/><unit id="grafter" x="19" y="22" ai="charge" level="9"/></event>
+
+  <scene id="intro">
+    <line who="isk">I know this orchard. I've stolen from this orchard. The apples used to be red.</line>
+    <line who="bramwell">Those aren't apples. Those are candles. The trees are growing candles.</line>
+    <line who="pell">I can hear two bells. One keeps saying yes and the other keeps saying no.</line>
+    <line who="wren">Two ringers, then. Whatever they are, we don't split up to look for them.</line>
+  </scene>
+  <scene id="dollop">
+    <line who="corvin">Big one behind us! Hulk, coming up fast! Hold, hold...</line>
+    <line who="dollop">NO CHOP. Dollop good. Dollop lit!</line>
+    <line who="oda">It's got a scarf on. Somebody knitted that thing a scarf.</line>
+    <line who="dollop">Lady knit. Lady gone now. Dollop keep her lamp warm. Dollop come with you?</line>
+    <line who="wren">You've kept a lamp burning on your own, out here, all this time? Then you're a keeper. Come on.</line>
+  </scene>
+  <scene id="bloom">
+    <line who="isk">The scarecrows on the south wall have climbed down.</line>
+    <line who="dollop">Snip men. Dollop not like snip men.</line>
+  </scene>
+  <scene id="press">
+    <line who="wren">A cider press. There's a bed behind it, and knitting. Red wool, half a sleeve. It would fit a barn door.</line>
+  </scene>
+  <scene id="boss">
+    <line who="aye">Is it late? Aye. Are you tired? Aye. Would you like to lie down?</line>
+    <line who="nay">Will you leave? Nay. Will it hurt? Nay. Will you be missed? Nay.</line>
+    <line who="bramwell">Hit them together. When one drops, the other rings it back up. I've known marriages like it.</line>
+  </scene>
+  <scene id="win">
+    <line who="pell">Both of them at once. Listen. No yes. No no.</line>
+    <line who="dollop">Trees dripping. Trees sad. Morning fix?</line>
+    <line who="oda">Morning fixes a fair bit, pet. Mind your head on that branch.</line>
+  </scene>
+  <scene id="lose">
+    <line who="aye">Is it over? Aye.</line>
+  </scene>
+  <scene id="camp">
+    <line who="nib">So we've got a giant now. Does it eat? Does it buy things?</line>
+    <line who="dollop">Dollop have one button.</line>
+    <line who="nib">Sold. Welcome aboard.</line>
+  </scene>
+</chapter>

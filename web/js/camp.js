@@ -10,7 +10,7 @@ export class Camp {
   open(party, chapter, theme, save) {
     this.party = party; this.ch = chapter; this.theme = theme; this.save = save; this.P = new Party(rules); this.P.s = party; this.tab = 'heroes'; this.hero = null; this.pick = null; this.sell = false; this.on = true; $('camp').hidden = false; applySkin(); this.draw(); return new Promise(done => { this.done = done; });
   }
-  close() { this.on = false; $('camp').hidden = true; this.done(); }
+  close() { this.P.lend(this.party); this.save(); this.on = false; $('camp').hidden = true; this.done(); }
   looks() { return this.party.roster.map(u => this.P.look(u)); }
   room(u) { return `${u.items.length}/${this.P.n('bag.size')}`; }
   go(tab) { Object.assign(this, { tab, hero: null, pick: null, sure: false }); this.draw(true); }
@@ -50,7 +50,7 @@ export class Camp {
     const id = this.pick === null ? null : this.ch.shop[this.pick], d = id && P.def(id), short = d && d.price > this.party.coins;
     return [nib, seg, el('div', { class: 'list' }, this.ch.shop.map((s, i) => { const b = this.ui.row(P, P.fresh(s), { on: () => { this.pick = this.pick === i ? null : i; this.draw(); }, picked: this.pick === i, price: P.def(s).price, id: `buy-${i}` }); if (P.def(s).price > this.party.coins) b.classList.add('dear'); return b; })), d ? el('div', { class: 'deal' }, el('p', { class: 'note' }, this.ui.facts(P, d)), short ? el('p', { class: 'note bad' }, T('shop.short', { n: d.price - this.party.coins })) : this.hands(id, 'to', u => { this.party.coins -= d.price; (u ? u.items : this.party.stock).push(P.fresh(id)); play('coin'); this.ui.toast(T('shop.bought', { item: d.name, name: u ? P.base(u).name : T('camp.wagon') }), d.icon); this.changed(); }, true)) : null];
   }
-  march() { const bare = this.party.roster.filter(u => !this.P.weapon(u) && !this.P.staves(u).length); return [el('h2', {}, T('chapter.title', { n: this.next.id, name: this.next.name })), el('p', {}, this.next.goal), bare.length ? el('p', { class: 'note bad' }, T('camp.bare', { names: bare.map(u => this.P.base(u).name).join(', ') })) : null, el('p', { class: 'note' }, T('camp.healed')), button(T('camp.go'), () => this.close(), 'go', 'marchgo')]; }
+  march() { const bare = this.party.roster.filter(u => !this.P.weapon(u) && !this.P.staves(u).length); return [el('h2', {}, T('chapter.title', { n: this.next.id, name: this.next.name })), el('p', {}, this.next.goal), bare.length ? el('p', { class: 'note bad' }, T('camp.bare', { names: bare.map(u => this.P.base(u).name).join(', ') })) : null, bare.length ? el('p', { class: 'note' }, T('camp.lend')) : null, el('p', { class: 'note' }, T('camp.healed')), button(T('camp.go'), () => this.close(), 'go', 'marchgo')]; }
   tick(now) { this.battle.camp(now, this.looks(), this.theme); }
   static height() { return N('camp.height'); }
 }

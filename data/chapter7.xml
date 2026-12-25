@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A long house of mirrors. echo = a copy of one of your own heroes, with their strength and weapon. The hero it copies hits it for double might. -->
+<chapter id="7" gift="kindled-wick" floor="10" name="The House of Keepers" theme="hall" music="hall" tile="32" night="1" win="boss" goal="Defeat Marshal Vesk. Echoes fear the hero they copy." lose="Wren must not fall" reward="3400" coins="1500" stock="kindled-wick comb-salve">
+  <row>######################</row>
+  <row>######################</row>
+  <row>#####jjjjjccjjjjj#####</row>
+  <row>#####jjjjjccjjjjj#####</row>
+  <row>#####jjjjjccjjjjj#####</row>
+  <row>#####jjxjjccjjjjj#####</row>
+  <row>#####jjjjjccjjxjj#####</row>
+  <row>##jjjjjjjjccjjjjjjjj##</row>
+  <row>##jjcjjj##cc##jjjcjj##</row>
+  <row>##jjcjjjjjccjjjxjcjj##</row>
+  <row>##jxcjjjwwccwwjjjcjj##</row>
+  <row>##jjcjjjwwccwwjjjcxj##</row>
+  <row>##jjcjxjjjccjjjjjcjj##</row>
+  <row>##jjcjjj##cc##jjjcjj##</row>
+  <row>##jjcjjjjjccjjjjjcjj##</row>
+  <row>##jjcjjjjjccjjjjjcjj##</row>
+  <row>##jjccccccccccccccjj##</row>
+  <row>##jjccccccccccccccjj##</row>
+  <row>##jjjjxjjjccjjjxjjjj##</row>
+  <row>##jjjjjjjjccxjjjjjjj##</row>
+  <row>########jxccjj########</row>
+  <row>########jjccjj########</row>
+  <row>########jjccjj########</row>
+  <row>########jjccjj########</row>
+  <prop id="table" x="7" y="14" solid="6,14 7,14 8,14"/><prop id="table" x="14" y="14" solid="13,14 14,14 15,14"/><prop id="shelf" x="7" y="3" solid="6,3 7,3 8,3"/><prop id="shelf" x="14" y="3" solid="13,3 14,3 15,3"/>
+  <prop id="mirror" at="2,9 2,13 19,9 19,13 6,7 15,7 2,17 19,17 9,3 12,3"/>
+  <decor id="shards" at="3,9 18,9 3,13 18,14 5,17 16,16"/><decor id="books" at="6,4 15,4 8,5 13,9"/><decor id="candles" at="8,21 13,21 7,10 14,12 5,7"/><decor id="letters" at="9,15 12,18 6,9 11,6"/><decor id="footprints" at="10,14 11,12 10,8 11,20"/>
+  <lamp x="8" y="22" lit="1"/><lamp x="13" y="22" lit="1"/><lamp x="7" y="18" lit="1"/><lamp x="14" y="18" lit="0"/><lamp x="3" y="14" lit="0"/><lamp x="18" y="13" lit="0"/><lamp x="9" y="9" lit="0"/><lamp x="12" y="9" lit="0"/><lamp x="6" y="6" lit="1"/><lamp x="15" y="5" lit="1"/>
+  <chest x="2" y="7" item="storm-axe"/><chest x="19" y="7" item="broth"/><chest x="2" y="19" item="carol"/><chest x="19" y="19" coins="1500"/><chest x="16" y="2" item="kindled-wick"/>
+  <shop items="comb-salve honey-salve flare-jar keeper-sabre needle tide-fork gate-pike marsh-dart storm-axe hatchet bell-maul pin-bow long-bow chimes carol hearth-kettle far-kettle broth whetstone spyglass iron-draught heron-boots kindled-wick"/>
+
+  <ready id="wren" level="11" items="keeper-sabre ember-brand comb-salve" tier="1"/><ready id="bramwell" level="12" items="tide-fork gate-pike marsh-dart comb-salve" tier="1"/><ready id="isk" level="11" items="pin-bow long-bow comb-salve" tier="1"/><ready id="oda" level="10" items="hearth-kettle far-kettle comb-salve" tier="1"/><ready id="corvin" level="12" items="storm-axe bell-maul hatchet comb-salve" tier="1"/><ready id="pell" level="11" items="carol chimes comb-salve" tier="1"/><ready id="dollop" level="11" items="warm-post storm-axe comb-salve" tier="1"/>
+
+  <deploy at="10,21 11,21 9,21 12,21 10,22 11,22 9,22 12,22"/>
+  <echo of="bramwell" x="10" y="16" ai="wait"/><echo of="isk" x="16" y="17" ai="wait"/><echo of="corvin" x="5" y="16" ai="wait"/>
+  <unit id="chorister" x="7" y="12" ai="wait" level="14"/><unit id="sexton" x="14" y="10" ai="wait" level="14" drop="comb-salve"/><unit id="snuffer" x="4" y="10" ai="snuff" level="14"/><unit id="snuffer" x="17" y="10" ai="snuff" level="14"/>
+  <unit id="sexton" x="10" y="9" ai="wait" level="15"/><unit id="wickshot" x="7" y="6" ai="wait" level="14"/><unit id="wickshot" x="14" y="5" ai="wait" level="14" drop="iron-draught"/>
+  <unit id="vesk" x="10" y="3" ai="wait" drop="whetstone"/>
+
+  <event turn="3" scene="mirrors"/>
+  <event turn="5" scene="wrenecho"><echo of="wren" x="2" y="16"/><echo of="pell" x="19" y="16"/></event>
+  <event turn="8"><echo of="dollop" x="10" y="19"/></event>
+
+  <scene id="intro">
+    <line who="wren">Every keeper there ever was has a portrait in here. Marl told me about it. I thought it was a kind story.</line>
+    <line who="oda">The faces have all been scratched out.</line>
+    <line who="corvin">That's how it starts. You stand in front of the mirror until you can't say which one's you. Then they hand you a hood.</line>
+    <line who="pell">Something in that mirror just waved, and I didn't.</line>
+  </scene>
+  <scene id="mirrors">
+    <line who="bramwell">That's my door. That's my beard! It's standing better than I do.</line>
+    <line who="corvin">Fight your own if you can. Nobody knows your bad habits like you. You'll hit it twice as hard.</line>
+  </scene>
+  <scene id="wrenecho">
+    <line who="wren">It's carrying my lantern. There's nothing in it.</line>
+  </scene>
+  <scene id="boss">
+    <line who="vesk">Corvin. You are eleven days late for roll call.</line>
+    <line who="corvin">I resigned. You might have missed it. I was running.</line>
+    <line who="vesk">Every keeper who came through that door gave up their light, and thanked me. It is heavy, and I am kind. Hand it over.</line>
+    <line who="wren">No, thank you.</line>
+  </scene>
+  <scene id="win">
+    <line who="corvin">Vesk's portrait is up there too. Third row. Vesk was a keeper, once.</line>
+    <line who="pell">There's a new one at the end. The paint's still wet. Wren, it's you.</line>
+    <line who="wren">Then I'd better go and give it a different ending. Eight down. Marl's ringing the ninth.</line>
+  </scene>
+  <scene id="lose">
+    <line who="vesk">There. Isn't that lighter?</line>
+  </scene>
+  <scene id="camp">
+    <line who="nib">This is as far as the wagon goes. The stairs start here. I counted four hundred, then I sat down.</line>
+    <line who="nib">Buy whatever you want. If you come back down, I'll buy it off you at full price. Don't tell anyone I said that.</line>
+    <line who="dollop">Dollop carry Nib?</line>
+    <line who="nib">Dollop can carry Nib on the way home.</line>
+  </scene>
+</chapter>

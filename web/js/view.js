@@ -5,12 +5,16 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const layer = (w, h, read = false) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: read }); g.imageSmoothingEnabled = false; return g; };
 export const frameAt = (a, t) => { let k = t % a.total; for (let i = 0; i < a.frames.length; i++) { if (k < a.frames[i].ms) return i; k -= a.frames[i].ms; } return 0; };
 export const drawAnim = (g, sheet, id, i, row, x, y) => { const a = anims[id]; g.drawImage(sheet, i * a.w, row * a.h, a.w, a.h, Math.round(x) - a.ox, Math.round(y) - a.oy, a.w, a.h); };
+/* a hero seen in a black mirror */
+const shades = new Map();
+export const shadeOf = name => { if (!shades.has(name)) { const s = img[name], g = layer(s.width, s.height); g.drawImage(s, 0, 0); g.globalCompositeOperation = 'saturation'; g.fillStyle = S('echo.gray'); g.globalAlpha = N('echo.drain'); g.fillRect(0, 0, s.width, s.height); g.globalAlpha = 1; g.globalCompositeOperation = 'multiply'; g.fillStyle = S('echo.dark'); g.fillRect(0, 0, s.width, s.height); g.globalCompositeOperation = 'lighten'; g.fillStyle = S('echo.floor'); g.fillRect(0, 0, s.width, s.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(s, 0, 0); shades.set(name, g.canvas); } return shades.get(name); };
+const frac = v => v - Math.floor(v);
 const CORNERS = [[0, 0], [1, 0], [0, 1], [1, 1]];
 const rgb = hex => hex.slice(1).match(/../g).map(h => parseInt(h, 16));
 
 export class View {
   constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d'); this.cam = { x: 0, y: 0 }; this.aim = null; this.vis = new Map(); this.floats = []; this.zoom = null; this.dark = 0; this.halos = new Map(); this.gray = new Map(); this.marks = {}; this.inset = { r: 0, b: 0 }; }
-  setGame(game) { this.game = game; this.theme = themes[game.ch.theme]; this.danger = null; this.tile = game.ch.tile; this.buildGround(); this.vis.clear(); this.sync(); this.dark = game.night ? 1 : 0; }
+  setGame(game) { this.game = game; this.theme = themes[game.ch.theme]; this.danger = null; this.tile = game.ch.tile; this.low = this.buildGround(false); this.flood = game.ch.tide ? this.buildGround(true) : null; this.swell = game.high ? 1 : 0; this.sun = 0; this.gray.clear(); this.vis.clear(); this.sync(); this.dark = game.night ? 1 : 0; }
   resize() {
     document.body.classList.toggle('dock', innerHeight <= N('dock.height') || innerWidth >= N('dock.width')); document.body.classList.toggle('short', innerHeight <= N('dock.height'));
     const dpr = devicePixelRatio || 1, w = this.cv.clientWidth, h = this.cv.clientHeight, auto = N(Math.min(w, h) < N('zoom.breakpoint') ? 'zoom.small' : 'zoom.large');
@@ -28,17 +32,17 @@ export class View {
   onScreen(x, y) { const m = N('view.edge') / 2 * this.tile, X = (x + 1 / 2) * this.tile - this.cam.x, Y = (y + 1 / 2) * this.tile - this.cam.y; return X > m && Y > m && X < this.cv.width - m - this.inset.r / this.px && Y < this.cv.height - m - this.inset.b / this.px; }
   ensure(x, y) { if (!this.onScreen(x, y)) this.focus(x, y); }
 
-  buildGround() {
+  buildGround(high) {
     const G = this.game, TL = this.tile, HALF = TL / 2, rows = G.ch.rows, decor = this.theme.decorOrder.split(' '), art = img[this.theme.tiles], LAYERS = [['tall', () => [atlas.tall, atlas.tall]], ['path', () => [atlas.path, atlas.pathFull]], ['water', t => [atlas.water + t, atlas.waterFull + t]], ['top', () => [atlas.wallTop, atlas.wallTop]]], FULL = atlas.variants - 1;
-    const raw = (x, y) => G.rules.terrain[rows[Math.min(Math.max(y, 0), G.h - 1)][Math.min(Math.max(x, 0), G.w - 1)]].layer, face = (x, y) => raw(x, y) === 'wall' && raw(x, y + 1) !== 'wall', tileOf = (x, y) => (raw(x, y) === 'wall' && !face(x, y) ? 'top' : raw(x, y));
+    const kind = c => { const q = G.rules.terrain[c]; return high && q.high ? G.rules.terrain[q.high] : q; }, raw = (x, y) => kind(rows[Math.min(Math.max(y, 0), G.h - 1)][Math.min(Math.max(x, 0), G.w - 1)]).layer, face = (x, y) => raw(x, y) === 'wall' && raw(x, y + 1) !== 'wall', tileOf = (x, y) => (raw(x, y) === 'wall' && !face(x, y) ? 'top' : raw(x, y));
     const pick = (x, y) => { const s = Math.sin(x * Math.E + y * Math.PI * Math.E) * atlas.variants * TL; return Math.floor((s - Math.floor(s)) * atlas.variants); };
-    this.ground = Array.from({ length: atlas.waterFrames }, (_, t) => {
+    return Array.from({ length: atlas.waterFrames }, (_, t) => {
       const g = layer(G.w * TL, G.h * TL), put = (c, r, x, y) => g.drawImage(art, c * TL, r * TL, TL, TL, x, y, TL, TL);
       for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) put(pick(x, y), atlas.grass, x * TL, y * TL);
       for (const [ch, rowsOf] of LAYERS) { const [edge, full] = rowsOf(t); if (ch === 'top') for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) if (face(x, y)) put(pick(x, y), atlas.wallFace, x * TL, y * TL); for (let y = -1; y < G.h; y++) for (let x = -1; x < G.w; x++) {
         const k = CORNERS.reduce((s, [dx, dy], i) => s + (tileOf(x + dx, y + dy) === ch ? 1 << i : 0), 0); if (k) put(k === FULL && full !== edge ? pick(x, y) : k, k === FULL ? full : edge, x * TL + HALF, y * TL + HALF);
       } }
-      G.ch.decor.forEach(d => d.at.forEach(([x, y]) => put(decor.indexOf(d.id), atlas.decor, x * TL, y * TL))); return g.canvas;
+      G.ch.decor.forEach(d => d.at.filter(([x, y]) => !(high && G.rules.terrain[rows[y][x]].high)).forEach(([x, y]) => put(decor.indexOf(d.id), atlas.decor, x * TL, y * TL))); return g.canvas;
     });
   }
   sync() { for (const u of this.game.s.units) { const v = this.vis.get(u.uid); if (!v) this.vis.set(u.uid, { x: u.x, y: u.y, face: u.side === 'ally' ? 0 : 2, walk: false, dx: 0, dy: 0, show: false }); else { v.x = u.x; v.y = u.y; } } for (const k of [...this.vis.keys()]) if (!this.game.unit(k)) this.vis.delete(k); }
@@ -54,12 +58,18 @@ export class View {
   }
   lightSpots() {
     const T_ = this.tile, foot = N('map.footY'), pad = N('light.pad');
-    return this.game.lights().map(l => { const R = Math.round((l.r + pad) * T_); if (l.keeper) { const u = this.game.s.units.find(o => this.game.base(o).keeper), v = this.vis.get(u.uid); return [v.x * T_ + T_ / 2, v.y * T_ + foot - N('light.rise'), R]; } const lamp = this.game.lampAt(l.x, l.y); return lamp ? [l.x * T_ + T_ / 2 + this.theme.lampX, l.y * T_ + foot - this.theme.lampY, R] : [l.x * T_ + T_ / 2, l.y * T_ + foot - (l.flare ? N('light.rise') : N('light.towerY') / 2), R]; });
+    return this.game.lights().map(l => { const R = Math.round((l.r + pad) * T_); if (l.uid) { const v = this.vis.get(l.uid) || l; return [v.x * T_ + T_ / 2, v.y * T_ + foot - N('light.rise'), R]; } const lamp = this.game.lampAt(l.x, l.y), look = lamp && this.lampLook(lamp); return lamp ? [l.x * T_ + T_ / 2 + look.x, l.y * T_ + foot - look.y, R, l.fake] : [l.x * T_ + T_ / 2, l.y * T_ + foot - (l.flare ? N('light.rise') : N('light.towerY') / 2), R]; });
+  }
+  lampLook(l) { const own = this.game.ch.lamps[l.id].sprite, s = own && sprites[own]; return s ? { id: own, x: s.lightX, y: s.lightY } : { id: this.theme.lamp, x: this.theme.lampX, y: this.theme.lampY }; }
+  /* dust, petals, leaves: whatever hangs in the air of this place */
+  motes(now, cx, cy) {
+    const h = this.theme, g = this.g, { width: W, height: H } = this.cv; if (!h.motes || still) return; const cs = h.moteColors.split(' '), t = now / 1000; // eslint-disable-line no-magic-numbers -- ms to seconds
+    for (let i = 0; i < h.motes; i++) { const a = frac(Math.sin(i * Math.E + 1) * W), b = frac(Math.sin(i * Math.PI + 2) * H), pace = 1 / 2 + frac(a * Math.PI * 2 + b), z = i % h.moteSize + 1, wrap = (v, n) => ((v % n) + n) % n - z; g.globalAlpha = h.moteAlpha * (1 / 2 + Math.abs(Math.sin(t * pace + i)) / 2); g.fillStyle = cs[i % cs.length]; g.fillRect(Math.round(wrap(a * W + t * h.moteX * pace + Math.sin(t * pace + i) * h.moteSway - cx, W + z * 2)), Math.round(wrap(b * H + t * h.moteY * pace - cy, H + z * 2)), z, z > 1 && Math.sin(t * pace * 2 + i) > 0 ? z : 1); } g.globalAlpha = 1;
   }
   buildLight(now, cx, cy) {
-    const { width: w, height: h } = this.cv; if (!this.shade || this.shade.canvas.width !== w || this.shade.canvas.height !== h) this.shade = layer(w, h); const s = this.shade, a = rgb(this.theme.dusk), b = rgb(this.theme.night);
-    s.globalCompositeOperation = 'source-over'; s.fillStyle = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * this.dark)).join()})`; s.fillRect(0, 0, w, h); s.globalCompositeOperation = 'lighten'; const spots = this.lightSpots();
-    spots.forEach(([x, y, r], i) => { const R = r + (still ? 0 : Math.round(Math.sin(now / N('light.flickerMs') + i * 2) * N('light.flickerPx') / 2)); if (x - cx > -R && y - cy > -R && x - cx < w + R && y - cy < h + R) s.drawImage(this.halo(R), Math.round(x) - cx - R, Math.round(y) - cy - R); }); return spots;
+    const { width: w, height: h } = this.cv; if (!this.shade || this.shade.canvas.width !== w || this.shade.canvas.height !== h) this.shade = layer(w, h); const s = this.shade, a = rgb(this.theme.dusk), b = rgb(this.theme.night), c = rgb(S('light.dawn'));
+    s.globalCompositeOperation = 'source-over'; s.fillStyle = `rgb(${a.map((v, i) => { const n = v + (b[i] - v) * this.dark; return Math.round(n + (c[i] - n) * this.sun); }).join()})`; s.fillRect(0, 0, w, h); s.globalCompositeOperation = 'lighten'; const spots = this.lightSpots();
+    spots.forEach(([x, y, r, steady], i) => { const R = r + (still || steady ? 0 : Math.round(Math.sin(now / N('light.flickerMs') + i * 2) * N('light.flickerPx') / 2)); if (x - cx > -R && y - cy > -R && x - cx < w + R && y - cy < h + R) s.drawImage(this.halo(R), Math.round(x) - cx - R, Math.round(y) - cy - R); }); return spots;
   }
   lightGround(spots, cx, cy) {
     const g = this.g; g.globalCompositeOperation = 'multiply'; g.drawImage(this.shade.canvas, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = S('light.glowColor'); g.globalAlpha = N('light.glow'); for (const [x, y, r] of spots) { g.beginPath(); g.arc(Math.round(x) - cx, Math.round(y) - cy, r / 2, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -78,20 +88,21 @@ export class View {
 
   draw(now, dt) {
     const g = this.g, G = this.game, t = this.tile, HALF = t / 2, foot = N('map.footY'); if (this.aim) { const k = 1 - (1 - N('view.ease')) ** (dt * 60 / 1000); this.cam.x += (this.aim.x - this.cam.x) * k; this.cam.y += (this.aim.y - this.cam.y) * k; if (Math.hypot(this.aim.x - this.cam.x, this.aim.y - this.cam.y) < 1) { this.cam = this.aim; this.aim = null; } } // eslint-disable-line no-magic-numbers -- ms to 60 Hz ticks
-    const cx = Math.round(this.cam.x), cy = Math.round(this.cam.y), m = this.marks; g.fillStyle = S('css.ground'); g.fillRect(0, 0, this.cv.width, this.cv.height); g.drawImage(this.ground[still ? 0 : Math.floor(now / N('map.waterMs')) % this.ground.length], -cx, -cy);
+    const cx = Math.round(this.cam.x), cy = Math.round(this.cam.y), m = this.marks; g.fillStyle = S('css.ground'); g.fillRect(0, 0, this.cv.width, this.cv.height); const wave = still ? 0 : Math.floor(now / N('map.waterMs')) % this.low.length; g.drawImage((this.swell >= 1 ? this.flood : this.low)[wave], -cx, -cy); if (this.swell > 0 && this.swell < 1) { g.globalAlpha = this.swell; g.drawImage(this.flood[wave], -cx, -cy); g.globalAlpha = 1; }
     const { width: w, height: h } = this.cv; if (!this.objs || this.objs.canvas.width !== w || this.objs.canvas.height !== h) { this.objs = layer(w, h); this.lit = layer(w, h); } const o = this.objs, lit = this.lit; o.clearRect(0, 0, w, h);
     const prop = (id, x, y, to = o) => to.drawImage(img[id], x - sprites[id].ox - cx, y - sprites[id].oy - cy); G.ch.props.filter(p => p.flat).forEach(p => prop(p.id, p.x * t + HALF, p.y * t + HALF, g));
     const spots = this.buildLight(now, cx, cy); this.lightGround(spots, cx, cy);      // ground first, so range colours stay readable on top of it
     if (this.danger) this.tiles(this.danger, 'map.dangerFill', 'map.dangerEdge', cx, cy); if (m.hit) this.tiles(m.hit, 'map.hitFill', 'map.hitEdge', cx, cy); if (m.heal) this.tiles(m.heal, 'map.healFill', 'map.healEdge', cx, cy); if (m.move) this.tiles(m.move, 'map.moveFill', 'map.moveEdge', cx, cy); this.drawPath(m.path, cx, cy);
-    const things = [...G.ch.props.filter(p => !p.flat).map(p => ({ y: p.y * t + foot, draw: () => prop(p.id, p.x * t + HALF, p.y * t + foot) })), ...G.s.lamps.map(l => ({ y: l.y * t + foot, draw: () => prop(l.lit ? this.theme.lamp : `${this.theme.lamp}_off`, l.x * t + HALF, l.y * t + foot) })), ...G.ch.chests.map((c, i) => ({ y: c.y * t + foot, draw: () => prop(G.s.chests[i] ? 'chest_open' : 'chest', c.x * t + HALF, c.y * t + foot) }))], bars = [];
+    const things = [...G.ch.props.filter(p => !p.flat).map(p => ({ y: p.y * t + foot, draw: () => prop(p.id, p.x * t + HALF, p.y * t + foot) })), ...G.s.lamps.map(l => { const k = this.lampLook(l), tw = l.fake && !still && (now + l.id * N('map.fadeMs') * 2) % N('map.twitchEveryMs') < N('map.twitchMs') ? 1 : 0; return { y: l.y * t + foot, draw: () => prop(l.lit ? k.id : `${k.id}_off`, l.x * t + HALF + tw, l.y * t + foot) }; }), ...G.ch.chests.map((c, i) => ({ y: c.y * t + foot, draw: () => prop(G.s.chests[i] ? 'chest_open' : 'chest', c.x * t + HALF, c.y * t + foot) }))], bars = [];
     for (const u of G.s.units) {
       const v = this.vis.get(u.uid); if (!v || (!G.seen(u) && !v.show)) continue; const X = v.x * t + HALF + v.dx, Y = v.y * t + foot + v.dy;
       g.fillStyle = S('map.shadow'); g.beginPath(); g.ellipse(Math.round(X) - cx, Math.round(Y) - cy, N('map.ringW') + 1, N('map.ringH') + 1, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = S(u.side === 'ally' ? 'map.ringAlly' : 'map.ringFoe'); g.lineWidth = 2; g.beginPath(); g.ellipse(Math.round(X) - cx, Math.round(Y) - cy, N('map.ringW'), N('map.ringH'), 0, 0, Math.PI * 2); g.stroke();
-      things.push({ y: Y, draw: () => { const id = `${G.look(u)}_map_${v.walk ? 'walk' : 'idle'}`; drawAnim(o, u.done && u.side === G.s.phase && !v.walk ? this.grayOf(id) : img[id], id, still && !v.walk ? 0 : frameAt(anims[id], now + (u.uid * t * t)), v.face, X - cx, Y - cy); } });
+      things.push({ y: Y, draw: () => { const id = `${G.look(u)}_map_${v.walk ? 'walk' : 'idle'}`; drawAnim(o, G.base(u).of ? shadeOf(id) : u.done && u.side === G.s.phase && !v.walk ? this.grayOf(id) : img[id], id, still && !v.walk ? 0 : frameAt(anims[id], now + (u.uid * t * t)), v.face, X - cx, Y - cy); } });
       bars.push([u, X, Y]);
     }
     things.sort((a, b) => a.y - b.y).forEach(q => q.draw());
     lit.globalCompositeOperation = 'copy'; lit.drawImage(o.canvas, 0, 0); lit.globalCompositeOperation = 'multiply'; lit.drawImage(this.shade.canvas, 0, 0); lit.globalCompositeOperation = 'destination-in'; lit.drawImage(o.canvas, 0, 0); g.drawImage(lit.canvas, 0, 0);
+    this.motes(now, cx, cy);
     for (const [u, X, Y] of bars) { const w = N('map.barW'), x = Math.round(X) - cx - w / 2, y = Math.round(Y) - cy + N('map.barY'); if (u.hp < u.max) { g.fillStyle = S('map.barBack'); g.fillRect(x - 1, y - 1, w + 2, N('map.barH') + 2); g.fillStyle = S(u.side === 'ally' ? 'css.ally' : 'css.foe'); g.fillRect(x, y, Math.max(1, Math.round(w * u.hp / u.max)), N('map.barH')); } if (u.drop) this.sprite('loot', x + w + N('map.barH') + 2, y + N('map.barH') + 1); if (G.base(u).boss) { g.fillStyle = S('map.bossMark'); g.beginPath(); const s = N('map.barH') + 1, k = y + s * 2 + 1; g.moveTo(x + w / 2, k - s); g.lineTo(x + w / 2 + s, k); g.lineTo(x + w / 2, k + s); g.lineTo(x + w / 2 - s, k); g.fill(); } }
     const bob = still ? 0 : Math.round(Math.sin(now / N('map.markMs')) * N('map.bobPx')), point = (x, y) => this.sprite('down', x * t + HALF - cx, y * t + foot - N('map.pointY') + bob - cy); G.ch.visits.forEach((v, i) => { if (!G.s.visits[i]) point(v.x, v.y); }); if (G.s.bossDown && G.ch.win === 'bell' && !G.s.rung) G.ch.bell.forEach(([x, y]) => { if (!G.unitAt(x, y)) point(x, y); }); G.s.flares.forEach(f => this.icon('flare', f.x * t + HALF - sheets.icons.size / 2 - cx, f.y * t + foot - sheets.icons.size - cy));
     if (m.targets) for (const k of m.targets) this.bracket(...k, now, cx, cy); if (m.cursor) { this.bracket(...m.cursor, now, cx, cy); const mt = N('map.mothMs'); this.sprite('moth', m.cursor[0] * t + HALF - cx + (still ? 0 : Math.round(Math.sin(now / mt / 2) * HALF / 2)), m.cursor[1] * t + foot - N('map.mothRise') - bob - cy, still ? 0 : Math.floor(now / mt) % 2, 2); }

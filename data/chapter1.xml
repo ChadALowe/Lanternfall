@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Map letters are terrain ids in rules.xml. b and s are drawn over water. -->
-<chapter id="1" name="The Causeway Lamps" theme="fen" tile="32" night="3" win="boss" goal="Defeat the Bellwarden" lose="Wren must not fall" reward="600">
+<chapter id="1" name="The Causeway Lamps" theme="fen" music="fen" musicNight="night" tile="32" night="3" win="boss" goal="Defeat the Bellwarden" lose="Wren must not fall" reward="900">
   <row>gggttgggggwwwggttgggwwwggggttggg</row>
   <row>ggggggggggwwwggggtggwwwgggggtggg</row>
   <row>ggggggggggwwwggrrggggwwwgggggggg</row>
@@ -69,7 +69,7 @@
   <scene id="camp">
     <line who="nib">Told you I'd set up. Blades don't last forever, so watch the number beside each one. At zero it's scrap.</line>
     <line who="wren">Ossel was carrying this wick. It's still warm. I've never seen one burn with no oil.</line>
-    <line who="nib">A kindled wick. Give that to someone who's proved themselves, level 5 or better, and stand well back.</line>
+    <line who="nib">A kindled wick. Give that to someone who's proved themselves, and stand well back.</line>
   </scene>
   <scene id="win">
     <line who="warden">Eight more bells... between here and the Hollow Lamp... you cannot light them all...</line>

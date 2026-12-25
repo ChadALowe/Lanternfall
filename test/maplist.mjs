@@ -1,0 +1,10 @@
+import { rules, chapters } from '/home/user/lanternfall/test/load.js'; import { Game, at, readyParty } from '/home/user/lanternfall/web/js/rules.js';
+for (const ch of chapters) { const T = (x,y) => rules.terrain[(ch.rows[y]||'')[x]], used = new Map(), out = [], g = new Game(rules, ch, null, 1, ch.ready.length ? readyParty(rules, ch.ready, 'gentle') : null), walk = g.field([g.side('ally')[0]]);
+  const claim = (x,y,w,ground=1) => { const k=at(x,y); if (!T(x,y)) out.push(`${w} off map ${k}`); else if (T(x,y).layer==='wall') out.push(`${w} in wall ${k}`); if (used.has(k)) out.push(`${w}/${used.get(k)} ${k}`); used.set(k,w); };
+  ch.props.forEach(p => (p.flat?[]:p.solid).forEach(([x,y]) => claim(x,y,p.id))); ch.lamps.forEach(l => claim(l.x,l.y,'lamp')); ch.chests.forEach(c => claim(c.x,c.y,'chest'));
+  const near=(x,y)=>[[1,0],[0,1],[-1,0],[0,-1]].some(([a,b])=>walk.has(at(x+a,y+b))); ch.chests.concat(ch.lamps).forEach(c=>{ if(!near(c.x,c.y)) out.push(`unreachable ${c.item||'lamp'} ${at(c.x,c.y)}`); });
+  ch.decor.forEach(d => d.at.forEach(([x,y]) => { const k=at(x,y); if (used.has(k)) out.push(`decor ${d.id} under ${used.get(k)} ${k}`); else if (!T(x,y) || ['wall','water'].includes(T(x,y).layer)) out.push(`decor ${d.id} on ${T(x,y)&&T(x,y).layer} ${k}`); }));
+  ch.visits.forEach(v => { if (!walk.has(at(v.x,v.y))) out.push(`door ${at(v.x,v.y)}`); if(used.has(at(v.x,v.y))) out.push('door blocked '+at(v.x,v.y)+used.get(at(v.x,v.y))); });
+  const all=[...ch.units,...ch.echoes.map(e=>({...e,id:`echo-${e.of}`})),...ch.events.flatMap(e=>[...e.units,...e.echoes.map(o=>({...o,id:`echo-${o.of}`}))])]; all.forEach(u => { if (!g.open(u.x,u.y,u)) out.push(`stuck ${u.id} ${at(u.x,u.y)}`); if (u.level && u.level<rules.units[u.id].level) out.push(`lowlevel ${u.id} ${u.level}`); });
+  const spots=new Set(); [...ch.units,...ch.echoes].forEach(u=>{const k=at(u.x,u.y); if(spots.has(k)) out.push('twice '+k); spots.add(k);}); ch.deploy.forEach(([x,y])=>{ if(!g.open(x,y)||spots.has(at(x,y))) out.push('deploy '+at(x,y)); });
+  console.log(ch.id, ch.w, out.join(' | ')||'fine'); }

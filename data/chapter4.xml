@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mudflats at the edge of the sea. tide = the water changes every so many turns, starting low. z tiles are mud at low tide and deep, cold wading at high tide. -->
+<chapter id="4" gift="kindled-wick" floor="6" name="Low Water" theme="shore" music="shore" tile="32" night="4" win="boss" tide="3" goal="Defeat Mother Undertow on the wreck" lose="Wren must not fall" reward="2600" coins="900" stock="kindled-wick comb-salve">
+  <row>####################</row>
+  <row>####################</row>
+  <row>###eeeeeeeeeeeeee###</row>
+  <row>###eeeeeeeeeeeeeeeew</row>
+  <row>weeeeeeeeeeeeeeeeeew</row>
+  <row>weetteeeeeeeeeeeeeew</row>
+  <row>weeeeeeeeeeeeeetteew</row>
+  <row>weeeeeeeeeeeeeeeeeew</row>
+  <row>wwwwzzzzzzzzzzzzwwww</row>
+  <row>wwwzzzzzzzzzzzzzzwww</row>
+  <row>wwzzzeteezzzzzzzzwww</row>
+  <row>wwzzzeeeezzzzzzzzzww</row>
+  <row>wwwzzzzzzzzzeeeezzww</row>
+  <row>wwwzzzzzzwwzettezzww</row>
+  <row>wwzzzzzzwwwzeeeezwww</row>
+  <row>wwzeeeezzwwwzzzzzwww</row>
+  <row>wwzettezzzzzzzzzzzww</row>
+  <row>wwzeeeezeeeezzzzzzww</row>
+  <row>wwwzzzzzeteezzeeezww</row>
+  <row>wwwwzzzzeeeezzetezww</row>
+  <row>wwzzzzzzzzzzzzzzzwww</row>
+  <row>wwzzzzzzzzzzzzzzzwww</row>
+  <row>eeeeeeeeeeeeeeeeeeee</row>
+  <row>eeeeetteeeeeeeeeeeee</row>
+  <row>eeeeeeeeeeeeetteeeee</row>
+  <row>eeeeeeeeeeeeeeeeeeee</row>
+  <prop id="wreck" x="10" y="3" solid="9,2 10,2 11,2 9,3 10,3 11,3"/>
+  <prop id="boat" x="4.5" y="24" solid="4,24 5,24"/><prop id="boat" x="14.5" y="7" solid="14,7 15,7"/><prop id="netpole" at="7,23 16,23 12,8 3,14"/><prop id="rock" at="1,5 18,5 7,15 12,16 4,12 15,10 6,20 13,21"/>
+  <decor id="shells" at="2,23 10,24 17,24 8,6 5,11 13,14"/><decor id="weed" at="1,22 12,22 5,17 9,19 14,3 6,4"/><decor id="starfish" at="9,22 16,22 14,12 5,15"/><decor id="planks" at="8,4 12,4 7,5 13,6"/><decor id="bones" at="11,25 3,6 16,4 10,17"/>
+  <lamp x="3" y="22" lit="1"/><lamp x="16" y="24" lit="1"/><lamp x="9" y="17" lit="0"/><lamp x="4" y="15" lit="0"/><lamp x="13" y="12" lit="0"/><lamp x="7" y="10" lit="0"/><lamp x="5" y="5" lit="0"/><lamp x="14" y="5" lit="0"/>
+  <chest x="15" y="12" item="storm-axe"/><chest x="3" y="17" item="kindled-wick"/><chest x="17" y="4" item="spyglass"/><chest x="2" y="5" coins="900"/><chest x="16" y="18" item="hearth-kettle"/>
+  <shop items="honey-salve comb-salve flare-jar keeper-sabre needle tide-fork hook-spear marsh-dart storm-axe felling-axe hatchet bell-maul pin-bow marsh-bow long-bow chimes salve far-kettle hearth-kettle broth spyglass iron-draught heron-boots kindled-wick"/>
+
+  <ready id="wren" level="6" items="wick-knife ember-brand honey-salve" tier="1"/><ready id="bramwell" level="8" items="tide-fork gate-pike marsh-dart honey-salve" tier="1"/><ready id="isk" level="6" items="marsh-bow pin-bow honey-salve" tier="1"/><ready id="oda" level="6" items="salve far-kettle honey-salve"/><ready id="corvin" level="8" items="felling-axe bell-maul hatchet honey-salve" tier="1"/><ready id="pell" level="6" items="chimes chimes honey-salve"/>
+
+  <deploy at="10,23 9,24 11,24 8,23 12,23 10,25 9,22 11,22"/>
+  <unit id="drownling" x="4" y="18" ai="wait"/><unit id="drownling" x="15" y="16" ai="wait"/><unit id="drownling" x="7" y="13" ai="wait"/><unit id="drownling" x="14" y="10" ai="wait" level="8"/>
+  <unit id="wickshot" x="13" y="14" ai="wait" level="7" drop="comb-salve"/><unit id="snuffer" x="6" y="11" ai="wait" level="8"/><unit id="lampwight" x="11" y="9" ai="wait" level="7"/>
+  <unit id="sexton" x="8" y="7" ai="wait" level="8" drop="whetstone"/><unit id="chorister" x="12" y="6" ai="wait" level="8"/><unit id="snuffer" x="6" y="6" ai="wait" level="8"/>
+  <unit id="undertow" x="10" y="4" ai="hold" drop="broth"/>
+
+  <event turn="4" scene="rising"><unit id="drownling" x="2" y="13" ai="charge"/><unit id="drownling" x="17" y="20" ai="charge"/></event>
+  <event turn="8" scene="again"><unit id="drownling" x="1" y="19" ai="charge" level="8"/><unit id="drownling" x="18" y="14" ai="charge" level="8"/><unit id="drownling" x="10" y="14" ai="charge" level="8"/></event>
+
+  <scene id="intro">
+    <line who="corvin">The ferry's gone. So is the ferry house. So, now I look at it, is most of the ferry road.</line>
+    <line who="isk">It's low tide. You can walk the mud from here to the wreck. For a bit.</line>
+    <line who="pell">For how long a bit?</line>
+    <line who="isk">Three turns dry, three turns wet. When it comes in, be on sand. The water's cold enough to hurt.</line>
+    <line who="oda">And what are those things lying on the mud, all facing us?</line>
+  </scene>
+  <scene id="rising">
+    <line who="isk">Tide's turned! Get up on the sand!</line>
+    <line who="bramwell">The ones in the water aren't slowing down. They're smiling. I think that's smiling.</line>
+  </scene>
+  <scene id="again">
+    <line who="pell">There's more coming up out of the deep part. They're holding hands.</line>
+  </scene>
+  <scene id="boss">
+    <line who="undertow">So many warm ones. Mine are always cold. Lend me yours, and I will show them how to stay.</line>
+    <line who="oda">They're not mine to lend. And you can take your hands off that bell.</line>
+    <line who="undertow">Hands? Oh, those are not my hands, dear.</line>
+  </scene>
+  <scene id="win">
+    <line who="oda">Look, under the nets. They've let go. They're just... sleeping, now. All of them.</line>
+    <line who="wren">The bell's got a maker's mark. A lantern with a line through it. That's Marl's mark. Marl put it on every lamp we ever mended.</line>
+    <line who="corvin">Your teacher didn't find the bells, Wren. Your teacher made them.</line>
+  </scene>
+  <scene id="lose">
+    <line who="undertow">Hush. It is only cold until it isn't.</line>
+  </scene>
+  <scene id="camp">
+    <line who="wren">Marl taught me to trim a wick by moonlight. Said a lamp is a promise. You don't make bells after saying that.</line>
+    <line who="oda">People can mean a thing with their whole heart and still get tired, love.</line>
+    <line who="nib">I've got soup and a new axe. I find both help.</line>
+  </scene>
+</chapter>
