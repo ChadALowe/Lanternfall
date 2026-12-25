@@ -1,0 +1,21 @@
+{
+  "name": "lanternfall-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lanternfall for Android and iPhone: a thin native shell around ../web",
+  "scripts": {
+    "sync": "npm --prefix .. run build && cap sync",
+    "icons": "python3 ../art/appicon.py assets && capacitor-assets generate --android --ios --iconBackgroundColor '#120c1a' --iconBackgroundColorDark '#120c1a' --splashBackgroundColor '#120c1a' --splashBackgroundColorDark '#120c1a'",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/ios": "^8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.2"
+  }
+}

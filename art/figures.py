@@ -477,3 +477,5 @@ def hulk(p, chibi=False):
 
 from props import PROPS
 FIGURES = {**{n: hero(n) for n in LOOKS}, 'snuffer': snuffer, 'warden': lambda p, chibi=False: snuffer(p, chibi, True), 'chorister': lambda p, chibi=False: snuffer(p, chibi, False, True), 'cantor': lambda p, chibi=False: snuffer(p, chibi, True, True), 'dripling': dripling, 'hulk': hulk, **PROPS}
+import glob as _glob, importlib as _imp, os as _os      # every art/cast_*.py and art/props_*.py adds its own FIGURES
+for _f in sorted(_glob.glob(_os.path.dirname(_os.path.abspath(__file__)) + '/cast_*.py') + _glob.glob(_os.path.dirname(_os.path.abspath(__file__)) + '/props_*.py')): FIGURES.update(_imp.import_module(_os.path.basename(_f)[:-3]).FIGURES)

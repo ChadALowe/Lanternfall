@@ -84,6 +84,7 @@ export class View {
   icon(name, x, y) { const n = sheets.icons; this.g.drawImage(img.icons, n.order.indexOf(name) * n.size, 0, n.size, n.size, Math.round(x), Math.round(y), n.size, n.size); }
   /* a nine-slice window drawn straight onto the canvas */
   frame(id, x, y, w, h) { const s = skins[id], c = s.slice, X = [[0, c, x, c], [c, s.w - c * 2, x + c, w - c * 2], [s.w - c, c, x + w - c, c]], Y = [[0, c, y, c], [c, s.h - c * 2, y + c, h - c * 2], [s.h - c, c, y + h - c, c]]; for (const [sy, sh, dy, dh] of Y) for (const [sx, sw, dx, dw] of X) this.g.drawImage(img.skin, s.x + sx, s.y + sy, sw, sh, dx, dy, dw, dh); }
+  width(str) { this.g.font = `${N('battle.font')}px "Jersey 15", monospace`; return this.g.measureText(str).width; }
   text(str, x, y, color, align = 'center', size = N('battle.font')) { const g = this.g; g.font = `${size}px "Jersey 15", monospace`; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillStyle = S('battle.barFrame'); for (const [dx, dy] of [...DIRS, ...CORNERS.map(([a, b]) => [a * 2 - 1, b * 2 - 1])]) g.fillText(str, x + dx, y + dy); g.fillStyle = color; g.fillText(str, x, y); }
 
   draw(now, dt) {

@@ -133,7 +133,7 @@ const over = async () => {
 /* the last lamp is lit: goodbyes, then the credits */
 const finale = async () => {
   tune('ending'); party = G.carry(); store.drop(SAVE); await ui.talk(G, G.ch.scenes.epilogue); const away = new Set(G.lost()), who = party.roster.filter(u => !away.has(u.id));
-  ui.modal('over ending', el('h2', {}, T('ending.title')), el('div', { class: 'parade' }, who.map(u => el('div', {}, bust(u.id, G.look(u)), el('b', {}, G.base(u).name), el('small', {}, `${G.role(u)} · ${T('level', { level: u.level })}`)))), ...['ending.1', 'ending.2', 'ending.3'].map(k => el('p', {}, T(k))), button(T('over.title'), () => { ui.close(); title(); }, 'go', 'again'));
+  ui.modal('over ending', el('h2', {}, T('ending.title')), el('div', { class: 'parade' }, who.map(u => el('div', {}, bust(u.id, G.look(u)), el('b', {}, G.base(u).name), el('small', {}, G.role(u)), el('small', {}, T('level', { level: u.level }))))), ...['ending.1', 'ending.2', 'ending.3'].map(k => el('p', {}, T(k))), button(T('over.title'), () => { ui.close(); title(); }, 'go', 'again'));
 };
 const reached = n => { prefs.reached = Math.max(prefs.reached || 0, n); keepPrefs(); };
 
@@ -185,6 +185,11 @@ const tap = (x, y) => {
   idle(); view.marks.cursor = [x, y]; if (shown) { if (shown.side === 'foe') { const w = G.arms(shown); view.marks.hit = G.threat(shown, w, shown.ai === 'hold' ? [shown] : undefined); } mode = 'look'; ui.panel('paper', ui.unit(G, shown), shown.drop ? el('p', { class: 'note' }, T('drops', { name: G.def(shown.drop).name })) : null, el('div', { class: 'row' }, button(T('act.back'), idle, 'low', 'back'), button(T('act.status'), () => ui.status(G, shown, () => ui.close()), '', 'status'))); return; }
   const l = G.lampAt(x, y), c = G.chestAt(x, y), goal = document.querySelector('.goal'); if (goal) goal.textContent = l ? T(l.fake ? 'lamp.fake' : G.ch.lamps[l.id].guard ? (l.lit ? 'hearth.lit' : 'hearth.out') : l.lit ? 'lamp.lit' : 'lamp.out') : c >= 0 ? T(G.s.chests[c] ? 'chest.empty' : 'chest.full') : G.ch.visits.some((v, i) => v.x === x && v.y === y && !G.s.visits[i]) ? T('visit.here') : G.open(x, y) ? T('terrain.line', G.terrain(x, y)) : T('terrain.solid');
 };
+/* one step back, the same for Escape and for a phone's Back button; false when there is nowhere left to go */
+const goBack = () => {
+  if (!$('modal').hidden) { if ($('modal').dataset.kind !== 'level' && mode !== 'over') ui.close(); return true; } if (['title', 'camp'].includes(mode) && $('talk').hidden) return false; if (busy || battle.on || !$('talk').hidden || !G) return true;
+  if (mode === 'menu' && undo) back(); else if (['target', 'bag', 'trade'].includes(mode)) menu(); else if (mode === 'idle') options(); else if (mode !== 'menu') idle(); return true;
+};
 const pointers = new Map(); let moved = false, spread = 0, cursor = null;
 const wire = cv => {
   cv.addEventListener('pointerdown', e => { unlock(); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }); if (pointers.size === 1) moved = false; try { cv.setPointerCapture(e.pointerId); } catch { /* synthetic pointers can't be captured */ } if (pointers.size === 2) { const [a, b] = [...pointers.values()]; spread = Math.hypot(a.x - b.x, a.y - b.y); moved = true; } });
@@ -195,9 +200,9 @@ const wire = cv => {
   const up = e => { const p = pointers.get(e.pointerId); pointers.delete(e.pointerId); if (!p || moved || e.type === 'pointercancel' || !G) return; const b = cv.getBoundingClientRect(); tap(...view.tileAt(e.clientX - b.left, e.clientY - b.top)); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', e => { e.preventDefault(); if (G && !battle.on) view.zoomBy(e.deltaY < 0 ? 1 : -1); }, { passive: false });
   addEventListener('keydown', e => {
-    if (!G || battle.on || !$('modal').hidden || !$('talk').hidden || mode === 'title') { if (e.key === 'Escape' && !$('modal').hidden && $('modal').dataset.kind !== 'level' && mode !== 'over') ui.close(); return; }
+    if (!G || battle.on || !$('modal').hidden || !$('talk').hidden || mode === 'title') { if (e.key === 'Escape') goBack(); return; }
     const i = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key); if (i >= 0) { e.preventDefault(); const c = cursor && view.marks.cursor ? cursor : view.marks.cursor || xyOf(G.side('ally')[0]); cursor = [Math.min(Math.max(c[0] + [1, 0, -1, 0][i], 0), G.w - 1), Math.min(Math.max(c[1] + [0, 1, 0, -1][i], 0), G.h - 1)]; view.marks.cursor = cursor; if (!view.onScreen(...cursor)) view.focus(...cursor); return; }
-    if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') { const c = view.marks.cursor; if (c) tap(...c); } else if (e.key === 'Escape' && !busy) { if (mode === 'menu' && undo) back(); else if (['target', 'bag', 'trade'].includes(mode)) menu(); else if (mode !== 'menu') idle(); } else if (!busy && ['idle', 'selected', 'look'].includes(mode)) { if (e.key === 'e') askEnd(); else if (e.key === 'n') nextHero(); else if (e.key === 'r') { showRange = !showRange; idle(); } }
+    if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') { const c = view.marks.cursor; if (c) tap(...c); } else if (e.key === 'Escape') { if (mode !== 'idle') goBack(); } else if (!busy && ['idle', 'selected', 'look'].includes(mode)) { if (e.key === 'e') askEnd(); else if (e.key === 'n') nextHero(); else if (e.key === 'r') { showRange = !showRange; idle(); } }
   });
 };
 const boot = async () => {
@@ -205,6 +210,7 @@ const boot = async () => {
   Object.keys(keys).filter(k => k.startsWith('css.')).forEach(k => document.documentElement.style.setProperty(k.replace('css.', '--'), keys[k])); $('err').textContent = texts.error; const load = el('p', { class: 'load' }); document.documentElement.style.setProperty('--icons', 'url(assets/icons.png)'); $('titlebox').replaceChildren(el('h1', {}, T('title')), load);
   try { await loadImages((n, all) => { load.textContent = T('loading', { done: n, all }); }); } catch (e) { $('err').hidden = false; throw e; }
   view = new View($('screen')); ui = new UI(view); battle = new Battle(view); camp = new Camp(ui, view, battle); sound.on = prefs.sound; sound.music = prefs.music; addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); applySkin(); view.resize(); addEventListener('resize', () => { applySkin(); view.resize(); ui.measure($('panel')); if (camp.on) camp.draw(); if (G) view.cam = view.clamp(view.cam); }); wire($('screen')); $('screen').setAttribute('aria-label', T('screen.alt')); $('menu').append(tool('book', T('menu'), options));  $('title').className = 'ready';
+  const shell = window.Capacitor?.Plugins?.App; if (shell) shell.addListener('backButton', () => { if (goBack()) return; shell.minimizeApp(); });      // the Back button on Android phones
   title(); let last = performance.now(); const cap = N('map.panMs'); const tick = now => { requestAnimationFrame(tick); const dt = Math.min(now - last, cap); last = now; advance(dt); if (G) view.draw(now, dt); else if (camp.on) camp.tick(now); else battle.title(now); if (battle.on) battle.draw(dt * clock.speed); }; requestAnimationFrame(tick);
   if (new URLSearchParams(location.search).has('test')) window.lantern = { get G() { return G; }, get mode() { return mode; }, get busy() { return busy; }, get party() { return party; }, get chapter() { return chapter; }, get aim() { return aimAt; }, view, battle, camp, tap, clock, sound, foeTurn, ready, jump(c, st, p) { chapter = c; party = p; if (st === 'camp') toCamp(false); else start(null); } };
 };

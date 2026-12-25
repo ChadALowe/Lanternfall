@@ -71,8 +71,8 @@
   <weapon id="teeth" name="Cold teeth" icon="teeth" type="axe" might="5" hit="4" crit="6" min="1" max="1" uses="90" wear="hit" price="0" text="A ring of them, going all the way down."/>
   <weapon id="anchor" name="Rusted anchor" icon="anchor" type="axe" lunge="1" might="8" hit="4" crit="0" min="1" max="2" uses="99" wear="hit" price="0" text="On a long chain."/>
   <weapon id="shears" name="Pruning hooks" icon="shears" type="sword" might="7" hit="2" crit="12" min="1" max="1" uses="90" wear="hit" price="0" text="For taking off what doesn't belong."/>
-  <weapon id="yes-bell" name="The bell that says yes" icon="handbell" type="song" might="6" hit="8" crit="0" min="1" max="2" uses="99" wear="shot" price="0" pierce="0.5" text="Agrees with everything. Forever."/>
-  <weapon id="no-bell" name="The bell that says no" icon="handbell" type="axe" might="8" hit="0" crit="0" min="1" max="1" uses="99" wear="hit" price="0" text="As heavy as it sounds."/>
+  <weapon id="yes-bell" name="Bell of yes" icon="handbell" type="song" might="6" hit="8" crit="0" min="1" max="2" uses="99" wear="shot" price="0" pierce="0.5" text="Agrees with everything. Forever."/>
+  <weapon id="no-bell" name="Bell of no" icon="handbell" type="axe" might="8" hit="0" crit="0" min="1" max="1" uses="99" wear="hit" price="0" text="As heavy as it sounds."/>
   <weapon id="dust" name="Wing dust" icon="dust" type="song" might="4" hit="6" crit="0" min="1" max="1" uses="90" wear="shot" price="0" pierce="0.5" text="Tastes of old curtains."/>
   <weapon id="tongue" name="Long tongue" icon="tongue" type="spear" lunge="1" might="8" hit="8" crit="4" min="1" max="2" uses="99" wear="hit" price="0" text="It has been saving this for you."/>
   <weapon id="greatsword" name="Last order" icon="greatsword" type="sword" might="9" hit="2" crit="4" min="1" max="1" uses="99" wear="hit" price="0" text="Nobody ever asked Vesk to repeat it."/>

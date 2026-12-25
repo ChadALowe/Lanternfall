@@ -57,6 +57,7 @@ def waxbow(P, S): bow(P, S, 'tallow', 'linen')
 def longbow(P, S): bow(P, S, 'moss', 'scarf')
 def boot(P, S): P([(7, 3), (14, 3), (14, 12), (20.6, 15), (21.4, 19.6), (6, 19.6), (7, 12)], 'leather', 3, True); P([(8, 4), (10, 4), (9.6, 17), (7.4, 17)], 'leather', 4); S([(6, 20), (21.4, 20)], (2.2, 2.2), 'leather', 1, True); S([(6.4, 4), (14.6, 4)], (2.6, 2.6), 'linen', 3, True)
 if __name__ == '__main__':
+    import icons_deep; pens = {**vars(icons_deep), **globals()}      # chapters 3 to 8 live in their own file
     order = ET.parse(os.path.dirname(os.path.abspath(__file__)) + '/../data/ui.xml').getroot().find('icons').get('order').split(); out = []
-    for n in order: L = Layer(N, N); globals()[n](L.poly, L.stroke); out.append(vote(L)[0])
+    for n in order: L = Layer(N, N); pens[n](L.poly, L.stroke); out.append(vote(L)[0])
     Image.fromarray(np.concatenate(out, 1)).save(sys.argv[1] + '/icons.png', optimize=True); print(len(order), 'icons')

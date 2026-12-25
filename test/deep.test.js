@@ -26,7 +26,7 @@ test('an echo has its hero\'s weapon and nearly their strength, and dreads that 
   const again = new Game(rules, chapters[6], JSON.parse(JSON.stringify(g.s)), 1); assert.equal(again.look(who(again, 'echo-bramwell')), g.look(h));
 });
 test('Marl gives way to the Hollow Lamp, whose armour melts beacon by beacon', () => {
-  const g = open(8), m = who(g, 'marl'), w = who(g, 'wren'); beside(g, w, m); m.hp = 1; m.speed = -90; w.skill = 90; const r = g.fight(w, m); assert.equal(r.born.id, 'hollow'); assert.equal(r.born.ai, 'hold'); assert.equal(g.result(), null); const h = r.born, dark = () => g.s.lamps.filter(l => !l.lit).length, d0 = g.forecast(w, h).a.damage, w0 = g.ward(h); assert.equal(w0, dark() * 4); g.s.lamps.filter(l => !l.lit).forEach(l => { l.lit = true; }); assert.equal(g.ward(h), 0); assert.ok(g.forecast(w, h).a.damage > d0); g.remove(h); assert.equal(g.result(), 'win');
+  const g = open(8), m = who(g, 'marl'), w = who(g, 'wren'); beside(g, w, m); m.hp = 1; m.speed = -90; w.skill = 90; const r = g.fight(w, m); assert.equal(r.born.id, 'hollow'); assert.equal(r.born.ai, 'hold'); assert.equal(g.result(), null); const h = r.born, dark = () => g.s.lamps.filter(l => !l.lit).length, d0 = g.forecast(w, h).a.damage, w0 = g.ward(h); assert.ok(dark() > 0); assert.equal(w0, dark() * g.base(h).ward); g.s.lamps.filter(l => !l.lit).forEach(l => { l.lit = true; }); assert.equal(g.ward(h), 0); assert.ok(g.forecast(w, h).a.damage > d0); g.remove(h); assert.equal(g.result(), 'win');
   const t = open(8); t.begin('foe'); for (let i = 0; i < 3; i++) t.begin('ally'); assert.equal(t.s.turn, 4); assert.equal(t.s.lamps.filter(l => l.lit).length, 1);
 });
 test('Pell\'s chorus and Dollop\'s candles', () => {

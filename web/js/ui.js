@@ -21,7 +21,7 @@ const canvasOf = (w, h, k, cls) => { const c = el('canvas', { width: w, height: 
 export const face = (who, zoom) => { const p = sheets.portrait, [c, g] = canvasOf(p.w, p.h, zoom, 'face'), im = img[`${who}_portrait`]; if (im) g.drawImage(im, 0, 0, p.w, p.h, 0, 0, p.w, p.h); return c; };
 /* a small framed likeness: a painted face for people, the map figure for everything else */
 export const bust = (who, look = who) => {
-  const { k, dpr } = applySkin, im = img[`${who}_portrait`], b = im ? sheets.bust : sheets.token, [c, g] = canvasOf(b.w, b.h, Math.max(1, im ? Math.floor(k / 2) : k) / dpr, 'bust'), id = `${look}_map_idle`;
+  const { k, dpr } = applySkin, im = img[`${who}_portrait`], b = im ? sheets[`bust.${who}`] || sheets.bust : sheets.token, [c, g] = canvasOf(b.w, b.h, Math.max(1, im ? Math.floor(k / 2) : k) / dpr, 'bust'), id = `${look}_map_idle`;
   if (im) g.drawImage(im, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h); else g.drawImage(rules.units[who]?.of ? shadeOf(id) : img[id], b.x, b.y + anims[id].h, b.w, b.h, 0, 0, b.w, b.h); return c;
 };
 const speaker = (G, who) => ({ name: G.rules.units[who] ? G.rules.units[who].name : T(`who.${who}`), side: G.rules.units[who] ? G.rules.units[who].side : 'ally' });
@@ -61,8 +61,8 @@ export class UI {
   }
   /* turn, lamps, and whatever this chapter is counting down to */
   hud(G) {
-    $('turn').textContent = T('turn', { turn: G.s.turn }); const lit = G.s.lamps.filter(l => l.lit).length, clocks = [['toll', 'bell', G.tollIn()], [G.high ? 'tide.out' : 'tide.in', 'tide', G.tideIn()], ['dawn', 'sunrise', G.dawnIn()], ['twin', 'twin', G.riseIn()], ['ward', 'ward', Math.max(0, ...G.side('foe').map(f => G.ward(f)))]].filter(c => c[2]);
-    $('lamps').replaceChildren(...G.s.lamps.map(l => pip(l.lit ? 'lit' : 'out')), ...clocks.map(([, pic, n]) => el('span', { class: 'toll' }, icon(pic), String(n)))); $('lamps').setAttribute('aria-label', [T('lamps', { lit, all: G.s.lamps.length }), ...clocks.map(([id, , n]) => T(`${id}.in`, { n }))].join('. '));
+    $('turn').textContent = T('turn', { turn: G.s.turn }); const lit = G.s.lamps.filter(l => l.lit).length, clocks = [['toll.in', 'bell', G.tollIn()], [G.high ? 'tide.out' : 'tide.in', 'tide', G.tideIn()], ['dawn.in', 'sunrise', G.dawnIn()], ['twin.in', 'twin', G.riseIn()], ['ward.in', 'ward', Math.max(0, ...G.side('foe').map(f => G.ward(f)))]].filter(c => c[2]);
+    $('lamps').replaceChildren(...G.s.lamps.map(l => pip(l.lit ? 'lit' : 'out')), ...clocks.map(([, pic, n]) => el('span', { class: 'toll' }, icon(pic), String(n)))); $('lamps').setAttribute('aria-label', [T('lamps', { lit, all: G.s.lamps.length }), ...clocks.map(([id, , n]) => T(id, { n }))].join('. '));
   }
   async banner(text, side, sub) { const b = $('banner'); b.replaceChildren(el('b', {}, text), ...(sub ? [el('span', {}, sub)] : [])); b.className = side; b.hidden = false; await wait(N(sub ? 'title.ms' : 'banner.ms')); b.hidden = true; }
   async toast(text, pic) { const b = $('toast'); b.replaceChildren(...(pic ? [icon(pic)] : []), el('span', {}, text)); b.hidden = false; const mine = this.toasting = Symbol('toast'); await wait(N('toast.ms')); if (this.toasting === mine) b.hidden = true; }

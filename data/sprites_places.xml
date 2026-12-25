@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Scenery for chapters 3 to 8 (art/props_places.py). off="1" is the unlit twin of a lamp. -->
+<sprites>
+  <!-- village -->
+  <anim id="house" figure="house" view="prop"><f ms="0"/></anim>
+  <anim id="house_dark" figure="house_dark" view="prop"><f ms="0"/></anim>
+  <anim id="bellhouse" figure="bellhouse" view="tower"><f ms="0"/></anim>
+  <anim id="well" figure="well" view="small"><f ms="0"/></anim>
+  <anim id="hearth" figure="hearth" view="small"><f ms="0"/></anim>
+  <anim id="hearth_off" figure="hearth" view="small"><f ms="0" off="1"/></anim>
+  <!-- shore -->
+  <anim id="wreck" figure="wreck" view="tower"><f ms="0"/></anim>
+  <anim id="boat" figure="boat" view="prop"><f ms="0"/></anim>
+  <anim id="netpole" figure="netpole" view="small"><f ms="0"/></anim>
+  <anim id="rock" figure="rock" view="small"><f ms="0"/></anim>
+  <!-- orchard -->
+  <anim id="waxtree" figure="waxtree" view="small"><f ms="0"/></anim>
+  <anim id="waxtree2" figure="waxtree2" view="small"><f ms="0"/></anim>
+  <anim id="press" figure="press" view="prop"><f ms="0"/></anim>
+  <anim id="hive" figure="hive" view="small"><f ms="0"/></anim>
+  <!-- mine -->
+  <anim id="cocoon" figure="cocoon" view="small"><f ms="0"/></anim>
+  <anim id="stalagmite" figure="stalagmite" view="small"><f ms="0"/></anim>
+  <anim id="winch" figure="winch" view="prop"><f ms="0"/></anim>
+  <!-- hall -->
+  <anim id="mirror" figure="mirror" view="small"><f ms="0"/></anim>
+  <anim id="shelf" figure="shelf" view="prop"><f ms="0"/></anim>
+  <anim id="table" figure="table" view="prop"><f ms="0"/></anim>
+  <anim id="candelabra" figure="candelabra" view="small"><f ms="0"/></anim>
+  <anim id="candelabra_off" figure="candelabra" view="small"><f ms="0" off="1"/></anim>
+  <!-- crown -->
+  <anim id="greatlamp" figure="greatlamp" view="tower"><f ms="0"/></anim>
+  <anim id="beacon" figure="beacon" view="small"><f ms="0"/></anim>
+  <anim id="beacon_off" figure="beacon" view="small"><f ms="0" off="1"/></anim>
+  <anim id="statue" figure="statue" view="small"><f ms="0"/></anim>
+</sprites>

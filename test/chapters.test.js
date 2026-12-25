@@ -31,3 +31,4 @@ test('every bar of music adds up and every sound has a home', () => {
   for (const t of Object.values(music.tracks)) for (const p of t.parts) { assert.ok(music.insts[p.inst] || p.inst === 'drums', p.inst); if (!t.once) assert.equal(p.beats % t.bar, 0, `${t.id}: ${p.inst} lasts ${p.beats} beats, which is not whole bars`); assert.equal((t.beats / p.beats) % 1, 0, `${t.id}: ${p.inst} loops out of step`); p.notes.filter(o => o.drum).forEach(o => assert.ok(music.insts[o.drum], o.drum)); }
   const have = ids('sfx'); Object.values(rules.units).forEach(u => { if (u.cry) assert.ok(have.has(u.cry), u.cry); }); assert.ok(uiKeys.chapters);
 });
+test('people talk at the start, the end and in every camp between chapters', () => chapters.forEach((c, i) => ['intro', 'win', 'lose', i < chapters.length - 1 ? 'camp' : 'epilogue'].forEach(k => assert.ok((c.scenes[k] || []).length, `chapter ${c.id} has no ${k} scene`))));

@@ -3,9 +3,10 @@ import numpy as np, OpenEXR, glob, os, sys
 import xml.etree.ElementTree as ET
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
+from sheetdata import sprites
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = HERE + '/../data/'
 PAL = [(r.get('name'), [tuple(int(c[k:k+2], 16) for k in (0, 2, 4)) for c in r.get('colors').split()], bool(r.get('glow'))) for r in ET.parse(DATA + 'palette.xml').getroot()]
-CFG = ET.parse(DATA + 'sprites.xml').getroot(); SS = int(CFG.get('supersample'))
+CFG = sprites(); SS = int(CFG.get('supersample'))
 STEPS = [float(x) for x in CFG.get('steps').split()]; LINE = float(CFG.get('lineDepth'))
 LUT = np.array([[(*c, 255) for c in cs] for _, cs, _ in PAL], np.uint8); GLOW = np.array([g for *_, g in PAL])
 

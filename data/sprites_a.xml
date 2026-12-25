@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Set A of the later cast: Pell, Dollop, the lamp things of chapter 3 and the drowned things of chapter 4. -->
+<sprites>
+  <!-- Pell. ring = radius of the light round the chime hoop, bright = its strength, jing = swing of the bells, sing = open mouth -->
+  <anim id="pell_battle_idle" figure="pell" view="battle" loop="1" like="wren_battle_idle"><pose hr=".40,-.24,-.10" wr="80" wy="-.05" hl=".20,.12,-.10" fr="-.16,-.02,0" fl=".18,.02,0" lean="5"/></anim>
+  <anim id="pell_battle_attack" figure="pell" view="battle">
+    <pose wy="-.05" hl=".22,.12,-.08" fr="-.18,-.02,0" fl=".20,.02,0"/>
+    <f ms="140" z="-.06" lean="3" hr=".38,-.24,-.04" wr="84" jing=".3" phase="1" wind=".25"/>
+    <f ms="150" z="-.09" lean="-5" twist="-8" hr=".36,-.24,.05" wr="90" jing="-.4" hp="-8" sing=".5" phase="2" wind=".2" sway="-.1"/>
+    <f ms="90" z="-.05" lean="-3" twist="-4" hr=".32,-.24,.18" wr="74" jing="1" hp="-14" sing=".9" ring=".32" bright="0" phase="3" wind=".3" hl=".16,.20,.08"/>
+    <f ms="90" z="-.04" lean="-4" twist="-4" hr=".33,-.24,.21" wr="94" jing="-1" hp="-16" sing="1.1" ring=".36" bright="0" phase="4" wind=".4" hl=".14,.24,.12"/>
+    <f ms="90" z="-.03" lean="-5" twist="-4" hr=".32,-.24,.23" wr="76" jing="1.1" hp="-16" sing="1.2" ring=".40" phase="5" wind=".45" hl=".12,.26,.14"/>
+    <f ms="60" z="-.07" lean="13" twist="10" hr=".48,-.24,.17" wr="68" jing="1.3" hp="-14" sing="1.4" ring=".47" phase="6" wind=".7" sway=".4" hl="-.16,.26,.06" hit="1" fierce="1"/>
+    <f ms="260" z="-.09" lean="15" twist="12" hr=".48,-.24,.12" wr="66" jing="-.7" hp="-12" sing="1.1" ring=".50" bright="0" phase="7" wind=".55" sway=".2" hl="-.18,.26,.02" fierce="1"/>
+    <f ms="150" z="-.06" lean="7" hr=".42,-.24,-.02" wr="76" jing=".6" phase="8" wind=".3"/>
+    <f ms="120" z="-.06" lean="5" hr=".40,-.24,-.09" wr="80" jing="-.3" phase="9" wind=".25"/>
+  </anim>
+  <anim id="pell_battle_hurt" figure="pell" view="battle" like="wren_battle_hurt"><pose hr=".50,-.24,-.06" wr="70" wy="-.05" hl=".18,.14,.06" jing="1"/></anim>
+  <anim id="pell_map_idle" figure="pell" view="map" loop="1" turns="0 -90 180 90" like="wren_map_idle"><pose hr=".42,-.40,-.10" wr="80" wy="-.12" hl=".20,.18,-.10"/></anim>
+  <anim id="pell_map_walk" figure="pell" view="map" loop="1" turns="0 -90 180 90" like="wren_map_walk"><pose hr=".42,-.40,-.10" wr="78" wy="-.12"/></anim>
+  <anim id="pell2_battle_idle" figure="pell2" view="battle" loop="1" like="pell_battle_idle"/>
+  <anim id="pell2_battle_attack" figure="pell2" view="battle" like="pell_battle_attack"/>
+  <anim id="pell2_battle_hurt" figure="pell2" view="battle" like="pell_battle_hurt"/>
+  <anim id="pell2_map_idle" figure="pell2" view="map" loop="1" turns="0 -90 180 90" like="pell_map_idle"/>
+  <anim id="pell2_map_walk" figure="pell2" view="map" loop="1" turns="0 -90 180 90" like="pell_map_walk"/>
+
+  <!-- Dollop swings with his eyes shut. blaze = size of the flames, two = both hands on the post -->
+  <anim id="dollop_battle_idle" figure="dollop" view="battle" loop="1">
+    <f ms="360" phase="0"/><f ms="280" z="-.016" lean="11" phase="1.4" sway=".05"/><f ms="360" z="-.03" lean="12" phase="2.8" sway=".08"/><f ms="280" z="-.016" lean="11" phase="4.2" sway=".03"/>
+  </anim>
+  <anim id="dollop_battle_attack" figure="dollop" view="battle">
+    <f ms="160" z="-.03" lean="6" hr=".48,-.30,.0" wr="90" two="1" phase="1"/>
+    <f ms="280" z="-.06" lean="-8" hp="-6" hr=".06,-.34,.32" wr="124" two="1" phase="2" sway="-.3" blaze="1.15" mouth=".5"/>
+    <f ms="90" dx="32" z="0" lean="8" hr=".14,-.32,.36" wr="114" two="1" phase="3" fr="-.24,0,0" fl=".28,0,.14" sway=".2" blaze="1.2" blink="1" mouth="1"/>
+    <f ms="60" dx="56" z="-.05" lean="22" hr=".48,-.32,.10" wr="44" two="1" phase="4" fr="-.28,0,.04" fl=".30,0,0" sway=".6" blink="1" mouth="1.1" smear="132,30,.62,1.32"/>
+    <f ms="70" dx="58" z="-.12" lean="28" hr=".50,-.30,-.10" wr="14" two="1" phase="5" fr="-.28,0,.04" fl=".30,0,0" sway=".4" blink="1" mouth="1" hit="1" smear="88,-2,.62,1.32"/>
+    <f ms="320" dx="58" z="-.14" lean="28" hr=".48,-.30,-.13" wr="10" two="1" phase="6" fr="-.28,0,.02" fl=".30,0,0" blink="1"/>
+    <f ms="180" dx="36" z="-.06" lean="16" hr=".50,-.32,-.12" wr="36" two="1" phase="7"/><f ms="160" dx="8" z="-.02" lean="10" hr=".56,-.26,-.02" wr="74" phase="8" fl=".20,0,.08"/>
+  </anim>
+  <anim id="dollop_battle_hurt" figure="dollop" view="battle">
+    <f ms="110" dx="-4" z="-.03" lean="-4" hp="-14" wr="94" hr=".50,-.26,.04" blink="1" mouth=".8" sway="-.3" blaze=".6" phase="1"/><f ms="170" dx="-8" z="-.05" lean="-9" hp="-18" wr="100" hr=".46,-.26,.06" blink="1" mouth=".9" sway="-.4" blaze=".5" phase="2"/><f ms="160" dx="-3" z="-.04" lean="9" wr="86" blaze=".85" phase="3"/>
+  </anim>
+  <anim id="dollop_map_idle" figure="dollop" view="map" loop="1" turns="0 -90 180 90" like="dollop_battle_idle"><pose yaw="0" hyaw="0" hp="-12" hr=".48,-.42,-.06" hl=".26,.40,-.20" fr="0,0,0" fl=".06,0,0"/></anim>
+  <anim id="dollop_map_walk" figure="dollop" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hp="-12" hr=".48,-.42,-.06" hl=".26,.40,-.20"/>
+    <f ms="140" z="-.03" lean="12" fr="-.20,0,.05" fl=".22,0,0" phase="0" sway=".10" ht="4"/><f ms="140" z=".02" lean="10" fr="0,0,.12" fl=".04,0,0" phase="1.6" sway=".14"/><f ms="140" z="-.03" lean="12" fr=".22,0,0" fl="-.20,0,.05" phase="3.1" sway=".10" ht="-4"/><f ms="140" z=".02" lean="10" fr=".04,0,0" fl="0,0,.12" phase="4.7" sway=".14"/>
+  </anim>
+  <anim id="dollop2_battle_idle" figure="dollop2" view="battle" loop="1" like="dollop_battle_idle"><pose hr=".58,-.24,.0"/></anim>
+  <anim id="dollop2_battle_attack" figure="dollop2" view="battle" like="dollop_battle_attack"/>
+  <anim id="dollop2_battle_hurt" figure="dollop2" view="battle" like="dollop_battle_hurt"><pose hr=".62,-.26,.04" wr="78"/></anim>
+  <anim id="dollop2_map_idle" figure="dollop2" view="map" loop="1" turns="0 -90 180 90" like="dollop_map_idle"/>
+  <anim id="dollop2_map_walk" figure="dollop2" view="map" loop="1" turns="0 -90 180 90" like="dollop_map_walk"/>
+
+  <!-- Lampwight. hr/hl = x and height of a wrist, reach = length of the arm bones in use, fold = the street lamp disguise, lit = its light, gape = the face opens its mouth -->
+  <anim id="lampwight_battle_idle" figure="lampwight" view="battle" flip="1" loop="1">
+    <f ms="320" phase="0" ht="0"/><f ms="260" z="-.012" lean="9" phase="1.2" ht="5"/><f ms="320" z="-.024" lean="10" phase="2.4" ht="9" hp="9"/><f ms="260" z="-.012" lean="9" phase="3.8" ht="4"/>
+  </anim>
+  <anim id="lampwight_battle_attack" figure="lampwight" view="battle" flip="1">
+    <f ms="130" fold="1" z=".03" lean="1" hp="0" lit=".8" reach="1.19" hr=".06,.52" hl=".12,.52" cr="0,-1" cl="0,-1" fan="10" curl="4" fr="-.05,0,0" fl=".07,0,0" phase="1"/>
+    <f ms="260" fold="1" z=".04" lean="0" hp="0" lit=".5" reach="1.17" hr=".05,.50" hl=".09,.50" cr="0,-1" cl="0,-1" fan="8" curl="2" fr="-.05,0,0" fl=".07,0,0" phase="2"/>
+    <f ms="90" z="-.03" lean="-6" hp="-8" gape="1" hr="-.74,1.82" hl=".86,1.86" foldR="-.4,-.3,1" foldL=".5,.3,1" cr="-.5,1" cl=".5,1" fan="42" phase="3"/>
+    <f ms="80" dx="-26" z="-.06" lean="8" hp="0" gape="1" hr=".62,2.06" hl="1.10,1.72" foldR="-.6,-.3,1" foldL="-.6,.3,1" cr=".6,1" cl="1,.7" fan="42" phase="4" fl=".30,0,.08"/>
+    <f ms="60" dx="-54" z="-.10" lean="24" gape="1" hr="1.12,1.12" hl="1.22,1.38" foldR="-.5,-.3,1" foldL="-.4,.3,1" cr="1,-.35" cl="1,-.1" fan="38" curl="30" phase="5" fr="-.24,0,.04" fl=".36,0,0" rake="104,14,1.34" hit="1"/>
+    <f ms="70" dx="-60" z="-.16" lean="30" gape="1" hr=".96,.42" hl="1.14,.56" foldR="-.6,-.3,1" foldL="-.4,.3,1" cr=".6,-1" cl=".7,-1" curl="34" phase="6" fr="-.28,0,.04" fl=".36,0,0" rake="50,-30,1.34"/>
+    <f ms="260" dx="-60" z="-.18" lean="30" gape="1" hr=".84,.32" hl="1.04,.34" foldR="-.6,-.3,1" foldL="-.4,.3,1" cr=".3,-1" cl=".5,-1" phase="7" fr="-.28,0,.02" fl=".36,0,0" ht="10"/>
+    <f ms="150" dx="-34" z="-.08" lean="16" hr=".56,.36" hl=".98,.40" phase="8" ht="8"/>
+    <f ms="140" dx="-10" z="-.02" lean="9" hr=".44,.38,0" hl=".94,.36,0" phase="9" fl=".16,0,.05"/>
+  </anim>
+  <anim id="lampwight_battle_hurt" figure="lampwight" view="battle" flip="1">
+    <f ms="90" dx="6" z="-.04" lean="-12" hp="-16" ht="-14" gape="1" lit=".8" hr=".16,.70" hl=".78,.90" cl=".7,.4" fan="44" phase="1"/><f ms="150" dx="12" z="-.08" lean="-18" hp="-20" ht="-20" gape="1" lit=".5" hr=".04,.84" hl=".66,1.10" cl=".6,.8" fan="46" phase="2" fl=".20,0,.06"/><f ms="150" dx="6" z="-.07" lean="4" hp="4" ht="8" lit=".8" hr=".36,.40" hl=".86,.42" phase="3"/>
+  </anim>
+  <anim id="lampwight_map_idle" figure="lampwight" view="map" loop="1" turns="0 -90 180 90" like="lampwight_battle_idle"><pose yaw="0" hyaw="0" hp="-11" hr=".30,.32,.10" hl=".44,.32,.10" fr="-.03,0,0" fl=".05,0,0"/></anim>
+  <anim id="lampwight_map_walk" figure="lampwight" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hp="-11"/>
+    <f ms="110" z="-.03" lean="14" fr="-.22,0,.05" fl=".24,0,0" hr=".62,.32,.06" hl=".08,.44,.06" ht="6" phase="0"/><f ms="110" z=".02" lean="11" fr="-.02,0,.14" fl=".04,0,0" hr=".36,.32,.06" hl=".34,.54,.06" phase="1.6"/><f ms="110" z="-.03" lean="14" fr=".24,0,0" fl="-.22,0,.05" hr=".08,.44,.06" hl=".62,.32,.06" ht="-6" phase="3.1"/><f ms="110" z=".02" lean="11" fr=".04,0,0" fl="-.02,0,.14" hr=".34,.54,.06" hl=".36,.32,.06" phase="4.7"/>
+  </anim>
+
+  <!-- The Borrowed Face. hl = the hand with the lantern in it, wake = every face opens its eyes, flare = light round the held one, door = its own head's door -->
+  <anim id="facewearer_battle_idle" figure="facewearer" view="battle" flip="1" loop="1">
+    <f ms="320" phase="0" door="112"/><f ms="260" z="-.010" lean="11" phase="1.4" sway=".05" door="118" ls="4"/><f ms="320" z="-.02" lean="12" phase="2.8" sway=".08" door="126" ls="6"/><f ms="260" z="-.010" lean="11" phase="4.2" sway=".03" door="118" ls="2"/>
+  </anim>
+  <anim id="facewearer_battle_attack" figure="facewearer" view="battle" flip="1">
+    <f ms="150" z="-.01" lean="8" hl=".46,1.08" ls="-6" door="104" phase="1"/>
+    <f ms="170" z="-.02" lean="0" hl=".30,1.40" ls="-14" door="86" phase="2" sway="-.10" flick="1" hp="6"/>
+    <f ms="260" z="-.03" lean="-5" hl=".34,1.78" ls="0" door="70" phase="3" sway="-.14" flick="1" hp="0" hr="-.56,.64"/>
+    <f ms="60" z="-.04" lean="20" hl="1.13,1.62" ls="10" door="138" phase="4" sway=".30" wake="1" flare=".33" hp="16" hr="-.40,.70" hit="1"/>
+    <f ms="280" z="-.06" lean="22" hl="1.13,1.56" ls="-4" door="146" phase="5" sway=".12" wake="1" flare=".32" hp="18" hr="-.40,.66"/>
+    <f ms="160" z="-.03" lean="14" hl=".84,1.22" ls="-8" door="124" phase="6" wake="1" hr="-.54,.56"/>
+    <f ms="140" z="-.01" lean="10" hl=".64,1.02" ls="4" door="114" phase="7"/>
+  </anim>
+  <anim id="facewearer_battle_hurt" figure="facewearer" view="battle" flip="1">
+    <f ms="110" dx="4" z="-.03" lean="-6" hp="-10" ht="-16" door="150" hl=".50,1.12" ls="-18" sway="-.25" wake="1" flick="1" phase="1"/><f ms="170" dx="8" z="-.05" lean="-11" hp="-16" ht="-22" door="164" hl=".44,1.20" ls="-26" sway="-.35" wake="1" flick="1" phase="2"/><f ms="160" dx="3" z="-.03" lean="8" hp="16" door="96" ls="10" sway=".08" phase="3"/>
+  </anim>
+  <anim id="facewearer_map_idle" figure="facewearer" view="map" loop="1" turns="0 -90 180 90" like="facewearer_battle_idle"><pose yaw="0" hyaw="0" hp="-8" hr=".02,.46,.10" hl=".44,.92,.06" door="80"/></anim>
+  <anim id="facewearer_map_walk" figure="facewearer" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hp="-8" hr=".02,.46,.10" hl=".44,.92,.06"/>
+    <f ms="110" z="-.02" lean="15" fr="-.20,0,.05" fl=".22,0,0" door="72" ls="8" sway=".18" phase="0"/><f ms="110" z=".02" lean="13" fr="-.02,0,.12" fl=".04,0,0" door="80" ls="0" sway=".26" phase="1.6"/><f ms="110" z="-.02" lean="15" fr=".22,0,0" fl="-.20,0,.05" door="88" ls="-8" sway=".18" phase="3.1"/><f ms="110" z=".02" lean="13" fr=".04,0,0" fl="-.02,0,.12" door="80" ls="0" sway=".12" phase="4.7"/>
+  </anim>
+
+  <!-- Drownling. hr hl fr fl = where hands and feet stand; open = mouth, arch = back, duck = head, wind = weed blown back -->
+  <anim id="drownling_battle_idle" figure="drownling" view="battle" flip="1" loop="1">
+    <f ms="220" phase="0"/><f ms="180" z="-.02" phase="1.4" arch=".12" open="1.06" ht="16"/><f ms="220" z="-.035" phase="2.8" arch=".14" open="1.12" ht="20"/><f ms="180" z="-.02" phase="4.2" arch=".12" open="1.04" ht="14"/>
+  </anim>
+  <anim id="drownling_battle_attack" figure="drownling" view="battle" flip="1">
+    <pose dry="1"/>
+    <f ms="170" z="-.10" lean="2" arch=".20" open=".8" phase="1"/>
+    <f ms="110" z="-.16" lean="-8" arch=".24" open="1.0" phase="2" hr=".30,-.32,0" hl=".50,.32,0"/>
+    <f ms="70" dx="-36" z=".12" lean="-28" arch=".06" open="1.25" phase="3" wind=".4" hr=".62,-.28,.62" hl=".72,.28,.74" fr="-.62,-.26,0" fl="-.44,.30,0"/>
+    <f ms="70" dx="-80" z=".46" lean="-14" arch=".04" open="1.4" phase="4" wind=".9" hr=".86,-.26,.80" hl=".94,.26,.96" fr="-.98,-.22,.30" fl="-.88,.26,.40"/>
+    <f ms="60" dx="-110" z=".50" lean="2" arch=".10" open="1.6" phase="5" wind=".6" hr=".76,-.30,.46" hl=".84,.30,.62" fr="-.52,-.24,.14" fl="-.40,.28,.20" hit="1" rake="128,-6,1.0"/>
+    <f ms="90" dx="-114" z=".46" lean="10" arch=".18" open=".85" ht="-8" phase="6" wind=".1" hr=".62,-.26,.40" hl=".74,.28,.50" fr="-.40,-.24,.08" fl="-.28,.28,.14"/>
+    <f ms="90" dx="-110" z=".48" lean="4" arch=".22" open="1.3" ht="26" phase="7" wind=".2" hr=".62,-.26,.40" hl=".74,.28,.50" fr="-.40,-.24,.08" fl="-.28,.28,.14"/>
+    <f ms="150" dx="-114" z=".45" lean="12" arch=".18" open=".8" ht="-4" phase="8" hr=".62,-.26,.38" hl=".74,.28,.48" fr="-.40,-.24,.06" fl="-.28,.28,.12"/>
+    <f ms="90" dx="-70" z=".34" lean="16" arch=".16" open="1.1" phase="9" hr=".48,-.30,.34" hl=".62,.30,.40" fr="-.64,-.26,.22" fl="-.40,.30,.26"/>
+    <f ms="90" dx="-26" z=".14" lean="10" open="1.0" phase="10" hr=".42,-.30,.12" hl=".62,.30,.16" fr="-.66,-.26,0" fl="-.36,.30,.04"/>
+    <f ms="130" z="-.10" lean="6" arch=".18" open=".95" phase="11"/>
+  </anim>
+  <anim id="drownling_battle_hurt" figure="drownling" view="battle" flip="1">
+    <f ms="90" dx="8" z="-.04" lean="-14" arch=".22" open="1.4" ht="-20" wind=".3" phase="1" hr=".30,-.32,.14" hl=".52,.32,.24"/><f ms="150" dx="16" z="-.02" lean="-22" arch=".26" open="1.5" ht="-30" wind=".2" phase="2" hr=".18,-.34,.28" hl=".40,.34,.40"/><f ms="140" dx="8" z="-.10" lean="8" arch=".16" open=".9" ht="16" phase="3"/>
+  </anim>
+  <anim id="drownling_map_idle" figure="drownling" view="map" loop="1" turns="0 -90 180 90" like="drownling_battle_idle"><pose yaw="0" hyaw="0" hp="-10" x="-.07" hr=".40,-.34,0" hl=".50,.34,0" fr="-.52,-.30,0" fl="-.34,.32,0"/></anim>
+  <anim id="drownling_map_walk" figure="drownling" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hp="-10" x="-.07"/>
+    <f ms="90" z="-.02" hr=".56,-.28,0" hl=".24,.34,.04" fr="-.62,-.30,.02" fl="-.22,.32,0" ht="22" phase="0" wind=".15"/><f ms="90" z=".02" hr=".44,-.34,0" hl=".44,.36,.18" fr="-.42,-.32,.16" fl="-.42,.32,0" ht="12" phase="1.6" wind=".22"/><f ms="90" z="-.02" hr=".24,-.34,.04" hl=".58,.34,0" fr="-.22,-.30,0" fl="-.62,.32,.02" ht="2" phase="3.1" wind=".15"/><f ms="90" z=".02" hr=".44,-.36,.18" hl=".44,.34,0" fr="-.42,-.30,0" fl="-.42,.34,.16" ht="12" phase="4.7" wind=".22"/>
+  </anim>
+
+  <!-- Mother Undertow. lift = height of the hem, an = the anchor's ring, au = down its shank, both = two hands on the chain, sag/bow = the chain's curve -->
+  <anim id="undertow_battle_idle" figure="undertow" view="battle" flip="1" loop="1">
+    <f ms="340" phase="0" an=".72,-.60,.72"/><f ms="280" z="-.012" lean="9" phase="1.4" lift=".14" sway=".03" an=".73,-.60,.71" au=".04,0,-1"/><f ms="340" z="-.024" lean="10" phase="2.8" lift=".155" sway=".05" an=".74,-.60,.70" au=".07,0,-1"/><f ms="280" z="-.012" lean="9" phase="4.2" lift=".14" sway=".02" an=".73,-.60,.71" au=".03,0,-1"/>
+  </anim>
+  <anim id="undertow_battle_attack" figure="undertow" view="battle" flip="1">
+    <pose both="1"/>
+    <f ms="160" z="-.03" lean="4" hr=".44,-.26,.02" hl=".34,.12,-.10" an=".56,-.32,.92" au="-.1,0,-1" phase="1"/>
+    <f ms="170" z="-.05" lean="-5" hr="-.16,-.30,.04" hl=".02,.10,-.02" an="-.66,-.34,1.02" au="-.8,0,-.6" lift=".17" sway="-.20" hp="4" phase="2"/>
+    <f ms="100" z="-.10" lean="-8" hr="-.10,-.24,.42" hl=".04,.10,.30" an="-.66,-.26,1.74" au="-.9,0,.35" lift=".20" sway="-.25" hp="0" gape=".5" phase="3"/>
+    <f ms="75" dx="-42" z="-.24" lean="4" hr=".12,-.22,.60" hl=".18,.10,.44" an=".28,-.24,1.86" au=".72,0,.62" lift=".20" sway=".25" gape="1" phase="4" wind=".2"/>
+    <f ms="60" dx="-78" z="-.16" lean="20" hr=".56,-.24,.14" hl=".48,.08,.02" an=".86,-.30,1.10" au=".80,0,-.45" lift=".17" sway=".45" gape="1" phase="5" wind=".45" smear="76,-22,.62,1.06" hit="1"/>
+    <f ms="75" dx="-82" z="-.20" lean="26" hr=".56,-.24,-.10" hl=".46,.08,-.20" an=".90,-.30,.64" au=".40,0,-1" lift=".13" sway=".25" gape=".8" splash=".55" phase="6" wind=".25"/>
+    <f ms="300" dx="-68" z="-.22" lean="27" hr=".54,-.24,-.14" hl=".44,.08,-.24" an=".90,-.30,.62" au=".36,0,-1" lift=".10" gape=".5" splash=".62" phase="7"/>
+    <f ms="170" dx="-28" z="-.10" lean="16" hr=".58,-.24,-.12" hl=".40,.10,-.24" an=".86,-.60,.64" au=".18,0,-1" lift=".13" sway="-.1" phase="8"/>
+    <f ms="150" dx="-8" z="-.03" lean="9" hr=".60,-.22,-.10" hl=".10,.20,-.30" an=".74,-.60,.70" au=".06,0,-1" lift=".14" sway="-.08" phase="9"/>
+  </anim>
+  <anim id="undertow_battle_hurt" figure="undertow" view="battle" flip="1">
+    <f ms="110" dx="4" z="-.03" lean="-8" hp="-12" gape="1" lift=".18" sway="-.25" wind=".25" hr=".50,-.22,-.02" an=".64,-.60,.76" au="-.16,0,-1" phase="1"/><f ms="170" dx="8" z="-.05" lean="-13" hp="-18" gape="1.2" lift=".21" sway="-.35" wind=".15" hr=".44,-.22,.02" an=".58,-.60,.80" au="-.24,0,-1" phase="2"/><f ms="160" dx="3" z="-.04" lean="8" lift=".12" sway=".08" an=".74,-.60,.70" au=".10,0,-1" phase="3"/>
+  </anim>
+  <anim id="undertow_map_idle" figure="undertow" view="map" loop="1" turns="0 -90 180 90" like="undertow_battle_idle"><pose yaw="0" hyaw="0" hp="-8" hr=".34,-.34,.02" hl=".20,.36,-.24" an=".40,-.50,.80" au="0,0,-1"/></anim>
+  <anim id="undertow_map_walk" figure="undertow" view="map" loop="1" turns="0 -90 180 90">
+    <pose yaw="0" hyaw="0" hp="-8" hr=".34,-.34,.02" hl=".20,.36,-.24"/>
+    <f ms="110" z="-.02" lean="12" lift=".12" sway=".16" wind=".06" an=".44,-.50,.80" au=".12,0,-1" phase="0"/><f ms="110" z=".03" lean="10" lift=".20" sway=".22" wind=".10" an=".40,-.50,.84" au="0,0,-1" phase="1.6"/><f ms="110" z="-.02" lean="12" lift=".12" sway=".16" wind=".06" an=".34,-.50,.80" au="-.14,0,-1" phase="3.1"/><f ms="110" z=".03" lean="10" lift=".20" sway=".10" wind=".10" an=".40,-.50,.84" au="0,0,-1" phase="4.7"/>
+  </anim>
+</sprites>

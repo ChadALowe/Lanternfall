@@ -1,5 +1,5 @@
 /* The side-view battle scene. Heroes stand left, foes right, whoever started it. */
-import { S, N, T, img, anims, sheets, themes } from './data.js';
+import { S, N, T, img, anims, launches, sheets, themes } from './data.js';
 import { layer, drawAnim, frameAt, still, shadeOf } from './view.js';
 import { tween, wait, ease } from './clock.js';
 import { play, sound, tune } from './sound.js';
@@ -20,7 +20,7 @@ export class Battle {
   }
   async play(who, name, onHit) {
     const a = anims[`${who.id}_battle_${name}`]; who.anim = name;
-    for (let i = 0; i < a.frames.length; i++) { who.i = i; const from = who.dx, to = a.frames[i].dx; if (a.frames[i].hit && onHit) onHit(); await tween(a.frames[i].ms, k => { who.dx = who.shot ? 0 : from + (to - from) * k; }); }
+    for (let i = 0; i < a.frames.length; i++) { who.i = i; const from = who.dx, to = who.echo ? -a.frames[i].dx : a.frames[i].dx; if (a.frames[i].hit && onHit) onHit(); await tween(a.frames[i].ms, k => { who.dx = who.shot ? 0 : from + (to - from) * k; }); }
     who.anim = 'idle'; who.i = 0; who.dx = 0;
   }
   sheet(o, name) { return o.echo ? shadeOf(name) : img[name]; }
@@ -32,7 +32,7 @@ export class Battle {
     if (s.broke) { play('break'); this.fx.push({ kind: 'text', text: T('broke'), who: by, t: 0, high: true }); await wait(N('battle.numberMs')); }
   }
   async land(by, to, s) {
-    if (by.shot) { const dir = by === this.l ? 1 : -1, arrow = { kind: by.shot, icon: by.weapon.icon, colors: S(by.side === 'ally' ? 'battle.orbWarm' : by.weapon.orb ? 'battle.orbBlack' : 'battle.orbColors'), x: by.x + dir * N('battle.arrowFrom'), dir }; this.fx.push(arrow); const from = arrow.x, end = to.x + (s.hit ? 0 : dir * this.view.cv.width / 2); await tween(N('battle.flightMs') * (s.hit ? 1 : 2), k => { arrow.x = from + (end - from) * k; }); this.fx = this.fx.filter(f => f !== arrow); }
+    if (by.shot) { const dir = by === this.l ? 1 : -1, arrow = { kind: by.shot, icon: by.weapon.icon, colors: S(by.side === 'ally' ? 'battle.orbWarm' : by.weapon.orb ? 'battle.orbBlack' : 'battle.orbColors'), x: by.x + dir * (launches[by.id] ? launches[by.id].x : N('battle.arrowFrom')), y: launches[by.id] ? launches[by.id].y : N('battle.arrowY'), dir }; this.fx.push(arrow); const from = arrow.x, high = arrow.y, end = to.x + (s.hit ? 0 : dir * this.view.cv.width / 2); await tween(N('battle.flightMs') * (s.hit ? 1 : 2), k => { arrow.x = from + (end - from) * k; arrow.y = high + (N('battle.arrowY') - high) * Math.min(1, k); }); this.fx = this.fx.filter(f => f !== arrow); }
     if (!s.hit) { play('miss'); this.fx.push({ kind: 'text', text: T('miss'), who: to, t: 0 }); const back = to === this.l ? -1 : 1; await tween(N('battle.dodgeMs'), k => { to.dx = back * Math.sin(k * Math.PI) * N('battle.dodgePx'); }); return; }
     play(s.crit ? 'crit' : 'hit'); this.fx.push({ kind: 'spark', who: to, t: 0 }, { kind: 'number', n: s.damage, who: to, t: 0 }); if (s.crit) this.fx.push({ kind: 'text', text: T('critical'), who: to, t: 0, high: true });
     const push = N(s.crit ? 'battle.critShakePx' : 'battle.shakePx'); if (!still) tween(N('battle.shakeMs'), k => { this.shake = k < 1 ? (Math.floor(k * (2 + 2)) % 2 ? push : -push) : 0; this.flash = s.crit ? 1 - k : 0; });
@@ -52,9 +52,9 @@ export class Battle {
       const b = o.buf, { width: W, height: D } = b.canvas; b.clearRect(0, 0, W, D); this.pose(b, o, name, i, o.echo ? W - a.ox : a.ox, a.oy); const d = b.getImageData(0, 0, W, D); for (let q = 0; q < D; q++) for (let p = 0; p < W; p++) { const n = Math.sin(p * Math.E * Math.E + q * Math.PI * Math.PI * Math.E) * W; if (n - Math.floor(n) > o.part * 2 - q / D) d.data[(q * W + p) * 4 + 3] = 0; } b.putImageData(d, 0, 0); g.drawImage(b.canvas, Math.round(x) - (o.echo ? W - a.ox : a.ox), gy - a.oy); // eslint-disable-line no-magic-numbers -- RGBA layout
     }
     this.fx = this.fx.filter(f => {
-      if (f.kind === 'orb') { const cs = f.colors.split(' '), R = N('battle.orb') + (still ? 0 : Math.round(Math.sin(this.clock / N('battle.sparkMs')))); cs.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(Math.round(mid + f.x), gy + N('battle.arrowY'), R * (1 - i / cs.length), 0, Math.PI * 2); g.fill(); }); return true; }
-      if (f.kind === 'thrown') { const z = sheets.icons.size; g.save(); g.translate(Math.round(mid + f.x), gy + N('battle.arrowY')); g.rotate(Math.floor(this.clock / N('battle.throwTurnMs')) * f.dir * Math.PI / 2); this.view.icon(f.icon, -z / 2, -z / 2); g.restore(); return true; }
-      if (f.kind === 'arrow') { const y = gy + N('battle.arrowY'), L = N('battle.arrowLen'), x = Math.round(mid + f.x); g.fillStyle = S('battle.barFrame'); g.fillRect(f.dir > 0 ? x - L - 1 : x - 1, y - 1, L + 2, 2 + 2); g.fillStyle = S('battle.arrowColor'); g.fillRect(f.dir > 0 ? x - L : x, y, L, 2); g.fillStyle = S('battle.arrowTip'); g.fillRect(x - 2, y - 1, 2 + 2, 2 + 2); return true; }
+      if (f.kind === 'orb') { const cs = f.colors.split(' '), R = N('battle.orb') + (still ? 0 : Math.round(Math.sin(this.clock / N('battle.sparkMs')))); cs.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(Math.round(mid + f.x), Math.round(gy + f.y), R * (1 - i / cs.length), 0, Math.PI * 2); g.fill(); }); return true; }
+      if (f.kind === 'thrown') { const z = sheets.icons.size; g.save(); g.translate(Math.round(mid + f.x), Math.round(gy + f.y)); g.rotate(Math.floor(this.clock / N('battle.throwTurnMs')) * f.dir * Math.PI / 2); this.view.icon(f.icon, -z / 2, -z / 2); g.restore(); return true; }
+      if (f.kind === 'arrow') { const y = Math.round(gy + f.y), L = N('battle.arrowLen'), x = Math.round(mid + f.x); g.fillStyle = S('battle.barFrame'); g.fillRect(f.dir > 0 ? x - L - 1 : x - 1, y - 1, L + 2, 2 + 2); g.fillStyle = S('battle.arrowColor'); g.fillRect(f.dir > 0 ? x - L : x, y, L, 2); g.fillStyle = S('battle.arrowTip'); g.fillRect(x - 2, y - 1, 2 + 2, 2 + 2); return true; }
       f.t += dt; const x = mid + f.who.x + f.who.dx;
       if (f.kind === 'spark') { const s = sheets.spark, i = Math.floor(f.t / N('battle.sparkMs')); if (i * s.w >= img.spark.width) return false; g.drawImage(img.spark, i * s.w, 0, s.w, s.h, Math.round(x - s.w / 2), Math.round(gy + N('battle.sparkY') - s.h / 2), s.w, s.h); return true; }
       const k = f.t / N('battle.numberMs'); if (k >= 1) return false; const rise = ease(Math.min(1, k * 2)) * N('battle.numberRise'), y = Math.round(gy + N('battle.numberY') - rise);
@@ -69,7 +69,7 @@ export class Battle {
     const g = this.view.g, W = this.stripW(mid), tight = W < N('battle.stripTight'), pad = N('battle.stripPad'), line = N('battle.stripLine'), z = sheets.icons.size;
     for (const [o, x] of [[this.l, mid - W], [this.r, mid]]) {
       const q = o.info; this.view.frame(o.side === 'ally' ? 'plate' : 'plate_foe', x, y, W, H); if (tight) { const rows = [[o.weapon ? o.weapon.name : T('unarmed'), 'css.ink'], q ? [T(q.times > 1 ? 'battle.twice' : 'battle.damage', q), 'css.gold'] : [T('stat.nocounter'), 'css.soft'], q && [T('battle.odds', q), 'css.ink'], q && o.side === 'ally' && [T('battle.left', { n: Math.max(0, o.left) }), o.left <= 2 ? 'css.gold' : 'css.soft']].filter(Boolean); rows.forEach(([s, c], i) => this.view.text(s, x + pad, y + line * (i + 1) - 1, S(c), 'left')); continue; } if (o.weapon) this.view.icon(o.weapon.icon, x + pad, y + pad); const X = x + pad * 2 + z - 2; this.view.text(o.weapon ? o.weapon.name : T('unarmed'), X, y + line + 2, S('css.ink'), 'left'); if (q && o.side === 'ally') this.view.text(T('battle.left', { n: Math.max(0, o.left) }), X, y + line * 2, S(o.left <= 2 ? 'css.gold' : 'css.soft'), 'left');
-      if (!q) { this.view.text(T('stat.nocounter'), x + pad, y + H - pad, S('css.soft'), 'left'); continue; } this.view.text(T(q.times > 1 ? 'battle.twice' : 'battle.damage', q), x + pad, y + H - pad, S('css.gold'), 'left'); this.view.text(T('battle.odds', q), x + W - pad, y + H - pad, S('css.ink'), 'right');
+      if (!q) { this.view.text(T('stat.nocounter'), x + pad, y + H - pad, S('css.soft'), 'left'); continue; } const odds = T('battle.odds', q), room = W - pad * (2 + 1) - this.view.width(odds), many = q.times > 1, full = T(many ? 'battle.twice' : 'battle.damage', q); this.view.text(this.view.width(full) <= room ? full : T(many ? 'battle.twice.short' : 'battle.damage.short', q), x + pad, y + H - pad, S('css.gold'), 'left'); this.view.text(odds, x + W - pad, y + H - pad, S('css.ink'), 'right');
     } g.globalAlpha = 1;
   }
   /* promotion: the old figure burns white, the new one steps out of it */

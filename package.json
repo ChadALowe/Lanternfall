@@ -6,9 +6,9 @@
     "build": "mkdir -p web/data && cp -r data/. web/data/",
     "check": "eslint web/js",
     "art": "art/build.sh && npm run art:2d",
-    "test": "node --test test/rules.test.js",
+    "test": "node --test test/*.test.js",
     "simulate": "node test/simulate.js",
-    "art:2d": "python3 art/terrain.py web/assets && python3 art/portrait.py web/assets && python3 art/backdrop.py web/assets && python3 art/chapel.py web/assets && python3 art/icons.py web/assets && python3 art/skin.py web/assets && python3 art/check_palette.py"
+    "art:2d": "python3 art/terrain.py web/assets && python3 art/portrait.py web/assets && python3 art/portrait_deep.py web/assets && python3 art/backdrop.py web/assets && python3 art/chapel.py web/assets && python3 art/icons.py web/assets && python3 art/skin.py web/assets && python3 art/places.py web/assets && python3 art/check_palette.py"
   },
   "devDependencies": {
     "@xmldom/xmldom": "^0.9.12",

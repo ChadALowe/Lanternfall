@@ -1,6 +1,6 @@
 # Lanternfall
 
-An original turn-based tactics game in pixel art, for phones first. Two chapters are playable. Weapons wear out and break, heroes can be promoted, and there is a camp with a shop between chapters.
+An original turn-based tactics game in pixel art, for phones first. Eight chapters tell a complete story, from the first dead lamp to the last bell. Weapons wear out and break, heroes can be promoted, there is a camp with a shop between chapters, and every chapter has its own twist: false lamps, tides, twins that won't stay down, moths, mirrors. The music and every sound are made in the browser from notes in an XML file.
 
 ## Play it locally
 
@@ -17,6 +17,7 @@ Then open http://localhost:8080. `npm start` copies `data/` into `web/data/` and
 | --- | --- |
 | `data/` | All game values as XML keys: stats, items, chapters, text, colours, timings. Edit these, not `web/data/`, which is a copy. |
 | `web/` | The game itself: plain JavaScript modules, a stylesheet and the drawn sprite sheets. |
+| `app/` | The Android and iPhone app: a thin native shell around `web/`. See [docs/PHONE.md](docs/PHONE.md). |
 | `art/` | The programs that draw every sprite, tile, portrait and icon. |
 | `test/` | Rule tests, a campaign simulator and browser tests. |
 | `archive/` | The art test and the first Chapter 1 release. The old-save test uses the latter. |
@@ -27,7 +28,7 @@ Then open http://localhost:8080. `npm start` copies `data/` into `web/data/` and
 | --- | --- |
 | `npm test` | Rule tests |
 | `npm run check` | Code check. It rejects raw numbers and colours in the game code, so values stay in XML. |
-| `npm run simulate -- 40 gentle` | Plays 40 campaigns with a simple bot and prints win rates (`gentle` or `classic`) |
+| `npm run simulate -- 10 gentle` | Plays 10 campaigns with a simple bot and prints win rates (`gentle` or `classic`). `ONLY=5` tries one chapter by itself. |
 | `npm run art:2d` | Redraws tiles, portraits, backdrops, icons and window frames |
 | `npm run art` | Redraws everything, including the figures |
 
@@ -43,6 +44,17 @@ npm run build
 node test/browser/play.cjs phone      # Chapter 1 walkthrough: phone, small, land or desk
 node test/browser/camp.cjs phone      # camp, promotion, shop, the new foes
 node test/browser/end.cjs phone       # Chapter 2 events and ending
-node test/browser/soak.cjs 1 5 off    # plays a whole chapter: chapter (0 or 1), seed, battle scenes (full, fast or off)
+node test/browser/soak.cjs 1 5 off    # plays a whole chapter: chapter (0 to 7), seed, battle scenes (full, fast or off)
+node test/browser/tour.cjs 6 phone    # photographs a chapter and a fight with each of its foes
+node test/browser/chain.cjs phone 1 8 # one party through every chapter and every camp
+node test/browser/music.cjs           # measures every tune and plays every sound
 node test/browser/extra.cjs old       # old (first-release save), lose or input
 ```
+
+## Adding a chapter
+
+Copy a `data/chapterN.xml`, give it a new `id`, and add its name to the `chapters` key in `data/ui.xml`. `npm test` checks that the map holds together: nothing buried in a wall, everything within reach, every name real.
+
+## Font
+
+Jersey 15, under the SIL Open Font License (`web/fonts/OFL.txt`).

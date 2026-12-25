@@ -7,8 +7,9 @@ from math import radians
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from figures import FIGURES
 from geo import rot, V, unit
+from sheetdata import sprites
 out, shard, shards, *flt = sys.argv[sys.argv.index('--') + 1:]; shard, shards = int(shard), int(shards)
-root = ET.parse(HERE + '/../data/sprites.xml').getroot(); ss = int(root.get('supersample'))
+root = sprites(); ss = int(root.get('supersample'))
 ramps = [r.get('name') for r in ET.parse(HERE + '/../data/palette.xml').getroot()]
 views = {v.get('id'): v.attrib for v in root.iter('view')}
 byid = {a.get("id"): a for a in root.iter("anim")}

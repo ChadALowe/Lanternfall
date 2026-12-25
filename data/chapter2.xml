@@ -80,4 +80,10 @@
   <scene id="lose">
     <line who="cantor">There. Now we are all in tune.</line>
   </scene>
+  <scene id="camp">
+    <line who="nib">Next stop's Lowmarrow. The carters say it's lit up like a feast day. They also say nobody comes to the door.</line>
+    <line who="wren">I've got a map of the place. Marl drew it. Taught me everything I know about lamps, then set off for the Hollow Lamp and never came back.</line>
+    <line who="oda">Three winters, and you still keep it inside your coat.</line>
+    <line who="wren">It's a good map.</line>
+  </scene>
 </chapter>

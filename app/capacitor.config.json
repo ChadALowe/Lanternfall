@@ -1,0 +1,20 @@
+{
+  "appId": "com.lanternfall.game",
+  "appName": "Lanternfall",
+  "webDir": "../web",
+  "backgroundColor": "#120c1a",
+  "android": {
+    "backgroundColor": "#120c1a"
+  },
+  "ios": {
+    "backgroundColor": "#120c1a",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "insetsHandling": "native",
+      "style": "DARK"
+    }
+  }
+}
