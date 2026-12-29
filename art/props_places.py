@@ -391,4 +391,46 @@ def statue(p, chibi=False):
     for x, y, zz, r in ((-.40, -.36, .16, .08), (.40, -.32, .16, .06), (.30, .02, z + 1.16, .07), (-.10, -.12, z + 1.66, .05)): B.add('ms', ellipsoid(V(x, y - .02, zz), (r, r*.6, r*.6), nu=8, nv=6), 'moss', None, 1.1)
     return B, None
 
-FIGURES = {f.__name__: f for f in (house, house_dark, bellhouse, well, hearth, wreck, boat, netpole, rock, waxtree, waxtree2, press, hive, cocoon, stalagmite, winch, mirror, shelf, table, candelabra, greatlamp, beacon, statue)}
+def mesh_over(B, rad, z0, z1, n, rows, c=(0, 0), level=3, name='net'):
+    """Diamond netting pulled over the front of a round shape: rad(z) is how far out it lies."""
+    P = lambda i, j: (lambda a, z: V(c[0] + cos(a)*rad(z), c[1] + sin(a)*rad(z)*.86, z))(pi*(1 + i/n), z0 + (z1 - z0)*j/rows)
+    for i in range(n + 1):
+        for j in range(rows):
+            for e in (-1, 1):
+                if 0 <= i + e <= n and (i + j) % 2 == 0: B.add(name, tube([P(i, j), P(i + e, j + 1)], [.0135]*2, 4), 'moss', level, 1.5)
+
+def captive(p, chibi=False):
+    """One of the ferry folk, sat down against a stake under somebody else's net."""
+    B = body(); B.add('sand', ellipsoid(V(0, -.06, 0), (.54, .40, .05), nu=18, nv=6), 'sand'); B.add('stake', tube([V(.20, .20, 0), V(.23, .20, 1.72)], [.060, .046], 8), 'umber', None, 1.2); B.add('top', ellipsoid(V(.23, .20, 1.73), (.055, .055, .035), nu=8, nv=6), 'umber', 3, 1.3)
+    B.add('skirt', lathe([(.40, .03), (.385, .16), (.30, .42), (.215, .66)], V(0, 0, 0), seg=20), 'amber', None, 1.1); [B.add(f'fold{i%2}', tube([V(cos(a)*.39, sin(a)*.38, .04), V(cos(a)*.30, sin(a)*.29, .40), V(cos(a)*.21, sin(a)*.2, .64)], [.034, .028, .014], 6), 'amber', 1, 1.1) for i, a in enumerate(np.linspace(pi*1.12, pi*1.88, 5))]
+    for s in (-1, 1): B.add('knee', limb(V(s*.10, -.12, .40), V(s*.16, -.38, .34), .10, .092, 10), 'amber', None, 1.1); B.add('shin', limb(V(s*.16, -.39, .32), V(s*.15, -.40, .08), .070, .062, 10), 'cloth', None, 1.1); B.add('boot', ellipsoid(V(s*.15, -.46, .05), (.072, .115, .055), nu=10, nv=8), 'leather', None, 1.2)
+    B.add('torso', ellipsoid(V(0, .0, .76), (.225, .18, .25), rot('x', 8), nu=16, nv=12), 'amber', None, 1.1); B.add('scarf', lathe([(.14, 0), (.175, .045), (.12, .10)], V(0, -.03, .94), rot('x', 14), 14), 'scarf', 3, 1.3)
+    for s in (-1, 1): B.add('arm', limb(V(s*.21, .0, .86), V(s*.24, -.18, .62), .072, .064, 10), 'amber', None, 1.2); B.add('fore', limb(V(s*.24, -.18, .62), V(s*.05, -.32, .60), .062, .05, 10), 'amber', 3, 1.2); B.add('hand', ellipsoid(V(s*.045, -.345, .60), (.055,)*3, nu=8, nv=6), 'skin', None, 1.4)
+    [B.add('bind', lathe([(.066, -.02), (.076, 0), (.066, .02)], V(s*.10, -.31, .60), rot('y', 90), 8), 'linen', 4, 1.5) for s in (-1, 1)]
+    h = V(0, -.10, 1.20); B.add('head', ellipsoid(h, (.225, .20, .205), nu=18, nv=14), 'skin', None, 1.2); B.add('hair', ellipsoid(h + V(0, .07, .03), (.245, .17, .21), nu=14, nv=10), 'hair', None, 1.0)
+    for s in (-1, 1): B.add('eye', ellipsoid(h + V(s*.088, -.186, .035), (.030, .016, .050), nu=8, nv=6), 'ink', 0, 2.4); B.add('lock', ellipsoid(h + V(s*.185, -.10, .05), (.055, .07, .13), nu=8, nv=6), 'hair', None, 1.2)
+    B.add('mouth', ellipsoid(h + V(0, -.196, -.075), (.034, .012, .020), nu=8, nv=6), 'skin', 0, 2); Q = rot('x', -26); B.add('brim', lathe([(.001, .05), (.28, .0), (.315, .03), (.20, .10)], h + V(0, .10, .15), Q, 18), 'amber', None, 1.3); B.add('hat', ellipsoid(h + V(0, .13, .22), (.205, .185, .14), Q, nu=14, nv=10), 'amber', None, 1.2); B.add('band', lathe([(.208, 0), (.216, .025), (.204, .05)], h + V(0, .115, .185), Q, 16), 'leather', 2, 1.4)
+    B[3:] = [q._replace(verts=q.verts*V(1.10, .92, 1.0) + V(0, .10, 0)) for q in B[3:]]
+    r = lambda z: float(np.interp(z, [0, .25, .5, .8, 1.0, 1.2, 1.42], [.60, .54, .48, .37, .27, .24, .14])); mesh_over(B, r, .03, .94, 6, 4, (0, -.02), 4)
+    for a, k in ((pi*1.0, .0), (pi*1.13, .02), (pi*1.87, .02), (pi*2.0, .0)): B.add('net', tube([V(cos(a)*r(.94), -.02 + sin(a)*r(.94)*.86, .94), V(cos(a)*.36, -.06 + sin(a)*.16, 1.20), V(cos(a)*.26, .06, 1.42), V(.02, .10, 1.52)], [.0135]*4, 4), 'moss', 4, 1.5)
+    for i, a in enumerate(np.linspace(pi*1.06, pi*1.94, 6)): B.add('fl', ellipsoid(V(cos(a)*.62, -.02 + sin(a)*.54, .05), (.058, .052, .056), nu=10, nv=8), ('coat', 'linen', 'scarf')[i % 3], None, 1.4)
+    B.add('haul', tube(curve([V(.0, .08, 1.50), V(.10, .12, 1.60), V(.22, .16, 1.52)], 8), [.024]*8, 6), 'linen', 3, 1.4); [B.add('turn', lathe([(.062, -.02), (.074, 0), (.062, .02)], V(.226, .20, z), seg=10), 'linen', 3, 1.4) for z in (1.44, 1.50, 1.56)]
+    for x, y in ((-.40, -.34), (.42, -.28)): B.add('weed', tube([V(x, y, .30), V(x + .03, y - .06, .14), V(x - .02, y - .08, .0)], [.022, .032, .012], 6), 'kelp', None, 1.2)
+    return B, None
+
+def captive_off(p, chibi=False):
+    """The same net with nobody in it."""
+    B = body(); rng = random.Random(21); B.add('sand', ellipsoid(V(0, -.06, 0), (.54, .40, .05), nu=18, nv=6), 'sand'); B.add('stake', tube([V(.20, .20, 0), V(.23, .20, 1.72)], [.060, .046], 8), 'umber', None, 1.2); B.add('top', ellipsoid(V(.23, .20, 1.73), (.055, .055, .035), nu=8, nv=6), 'umber', 3, 1.3)
+    r = lambda z: float(np.interp(z, [0, .12, .22, .30], [.52, .46, .32, .10])); B.add('heap', lathe([(.48, .02), (.42, .10), (.28, .18), (.08, .23), (.001, .24)], V(-.04, -.10, 0), seg=20), 'kelp', 1, .8)
+    for i in range(13): a = -.52 + i*.08; [B.add('net', tube([V(-.04 + a + e*.05*j - .1*e, -.10 - .40*(1 - (a/.56)**2)**.5*(1 - j/4)*.95, .05 + .23*(1 - (a/.56)**2)*j/4 + .015*rng.random()) for j in range(5)], [.0135]*5, 4), 'moss', 4, 1.5) for e in (-1, 1)]
+    for i, (x, y, z) in enumerate(((-.46, -.30, .06), (-.20, -.50, .06), (.14, -.52, .06), (.42, -.30, .06), (-.10, -.24, .28))): B.add('fl', ellipsoid(V(x, y, z), (.058, .052, .056), nu=10, nv=8), ('coat', 'linen', 'scarf')[i % 3], None, 1.4)
+    B.add('cut', tube(curve([V(.226, .14, 1.52), V(.12, .02, 1.44), V(.10, -.02, 1.16)], 9), [.024]*8 + [.034], 6), 'linen', 3, 1.4); [B.add('turn', lathe([(.062, -.02), (.074, 0), (.062, .02)], V(.226, .20, z), seg=10), 'linen', 3, 1.4) for z in (1.44, 1.50, 1.56)]; return B, None
+
+def ladder(p, chibi=False):
+    """Rope and rungs, down from somewhere with a moon in it."""
+    B = body(); x = lambda s, z: s*.25 + .03*sin(z*2.6)
+    for s in (-1, 1): B.add(f'rope{s}', tube([V(x(s, z), .10, z) for z in np.linspace(.06, 2.70, 18)], [.030]*18, 6), 'linen', None, 1.4)
+    for i, z in enumerate(np.arange(.22, 2.6, .30)): B.add(f'rung{i%2}', tube([V(x(-1, z) - .07, .06, z + .012*(i % 2)), V(x(1, z) + .07, .06, z - .012*(i % 3))], [.036]*2, 7), 'umber', None, 1.3); [B.add('knot', ellipsoid(V(x(s, z), .05, z), (.042, .036, .045), nu=8, nv=6), 'linen', 4, 1.5) for s in (-1, 1)]
+    c_ = V(.06, -.14, .04); B.add('coil', tube([c_ + V(cos(t)*(.20 - t*.003), sin(t)*.15, t*.005 - .03) for t in np.linspace(0, 5*pi, 36)], [.026]*36, 6), 'linen', None, 1.2); [B.add('peb', boulder((a, b, .03), (.07, .06, .05), 50 + int(a*20)), 'umbra') for a, b in ((-.42, -.10), (.44, -.16))]; return B, None
+
+FIGURES = {f.__name__: f for f in (captive, captive_off, ladder, house, house_dark, bellhouse, well, hearth, wreck, boat, netpole, rock, waxtree, waxtree2, press, hive, cocoon, stalagmite, winch, mirror, shelf, table, candelabra, greatlamp, beacon, statue)}

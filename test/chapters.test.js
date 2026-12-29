@@ -11,6 +11,7 @@ for (const [n, ch] of chapters.entries()) {
     const used = new Map(), claim = (x, y, what) => { const k = at(x, y); assert.ok(x >= 0 && y >= 0 && x < g.w && y < g.h, `${what} off the map at ${k}`); assert.ok(!used.has(k), `${what} and ${used.get(k)} share ${k}`); used.set(k, what); };
     ch.props.forEach(p => (p.flat ? [] : p.solid).forEach(([x, y]) => claim(x, y, p.id))); ch.lamps.forEach(l => { claim(l.x, l.y, 'lamp'); if (l.lit !== 1 || l.guard) assert.ok(near(l.x, l.y), `lamp out of reach at ${at(l.x, l.y)}`); });
     ch.chests.forEach(c => { claim(c.x, c.y, 'chest'); assert.ok(near(c.x, c.y), `chest out of reach at ${at(c.x, c.y)}`); assert.ok(rules.terrain[ch.rows[c.y][c.x]].cost > 0, `chest in a wall at ${at(c.x, c.y)}`); if (c.item) assert.ok(rules.items[c.item], c.item); });
+    ch.captives.forEach(c => { claim(c.x, c.y, 'captive'); assert.ok(near(c.x, c.y), `net out of reach at ${at(c.x, c.y)}`); assert.ok(rules.terrain[ch.rows[c.y][c.x]].cost > 0); if (c.grip) assert.ok(ch.units.some(u => u.id === c.grip)); }); ch.exits.forEach(([x, y]) => assert.ok(walk.has(at(x, y)), `exit out of reach at ${at(x, y)}`));
     ch.visits.forEach(v => { assert.ok(walk.has(at(v.x, v.y)), `door out of reach at ${at(v.x, v.y)}`); assert.ok(!ch.lamps.some(l => l.x === v.x && l.y === v.y)); assert.ok(rules.items[v.item]); assert.ok(ch.scenes[v.scene]); });
     ch.decor.forEach(d => { assert.ok(themes[ch.theme].getAttribute('decorOrder').split(' ').includes(d.id), `decor ${d.id}`); d.at.forEach(([x, y]) => { assert.ok(!used.has(at(x, y)), `${d.id} under ${used.get(at(x, y))} at ${at(x, y)}`); assert.ok(rules.terrain[ch.rows[y][x]].layer !== 'wall', `${d.id} on odd ground at ${at(x, y)}`); }); });
   });
@@ -22,7 +23,8 @@ for (const [n, ch] of chapters.entries()) {
   });
   test(`chapter ${n + 1}: story, music and goals exist`, () => {
     ['intro', 'win', 'lose'].forEach(s => assert.ok(ch.scenes[s]?.length, s)); if (ch.win !== 'bell' && ch.units.concat(ch.events.flatMap(e => e.units)).some(u => rules.units[u.id].boss)) assert.ok(ch.scenes.boss); ch.events.forEach(e => { if (e.scene) assert.ok(ch.scenes[e.scene], e.scene); }); Object.values(ch.scenes).flat().forEach(l => assert.ok(l.who === 'nib' || rules.units[l.who], l.who));
-    assert.ok(themes[ch.theme], `theme ${ch.theme}`); assert.ok(music.tracks[ch.music], ch.music); if (ch.musicNight) assert.ok(music.tracks[ch.musicNight]); assert.ok(ch.goal && ch.lose); assert.ok({ bell: ch.bell.length, dawn: ch.dawn, boss: 1 }[ch.win]);
+    assert.ok(themes[ch.theme], `theme ${ch.theme}`); assert.ok(music.tracks[ch.music], ch.music); if (ch.musicNight) assert.ok(music.tracks[ch.musicNight]); assert.ok(ch.goal && ch.lose); assert.ok({ bell: ch.bell.length, dawn: ch.dawn, boss: 1, rescue: ch.captives.length, escape: ch.exits.length }[ch.win]); if (ch.captives.some(c => c.grip)) assert.ok(ch.goalLate);
+    for (const k of Object.keys(ch.scenes)) { const [kind, a, b] = k.split('.'); if (kind === 'meet') { assert.ok(rules.units[a].boss, k); assert.equal(rules.units[b].side, 'ally', k); } if (kind === 'half') assert.ok(rules.units[a].boss, k); if (kind === 'freed') assert.ok(Number(a) < ch.captives.length, k); }
     ch.lamps.forEach(l => { if (l.fake) assert.ok(rules.units[l.fake] && l.lit); });
   });
 }

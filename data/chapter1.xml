@@ -76,6 +76,15 @@
     <line who="wren">Ossel was carrying this wick. It's still warm. I've never seen one burn with no oil.</line>
     <line who="nib">A kindled wick. Give that to someone who's proved themselves, and stand well back.</line>
   </scene>
+  <scene id="meet.warden.corvin">
+    <line who="warden">I know that walk. You have lost your hood.</line>
+    <line who="corvin">I didn't lose it. I left it.</line>
+  </scene>
+  <scene id="half.warden">
+    <line who="warden">That is warm. I had forgotten that things were warm.</line>
+    <line who="wren">Then stop ringing!</line>
+    <line who="warden">I would like to. It isn't me that's ringing.</line>
+  </scene>
   <scene id="win">
     <line who="warden">Eight more bells... between here and the Hollow Lamp... you cannot light them all...</line>
     <line who="wren">Eight. Good. I only packed oil for ten.</line>

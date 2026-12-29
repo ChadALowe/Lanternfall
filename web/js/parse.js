@@ -16,11 +16,13 @@ const readRules = doc => ({
   units: Object.fromEntries(Object.entries(byId(doc, 'unit')).map(([k, u]) => [k, { ...u, growth: String(u.growth).split(' ').map(Number) }])),
   beats: list(doc, 'beats').map(attrs),
 });
+/* friendships join the other rules: ranks, and pairs that can be looked up from either side */
+export const withBonds = (rules, doc) => { const lines = t => Array.from(t.childNodes).filter(n => n.nodeName === 'line').map(l => ({ who: l.getAttribute('who'), text: l.textContent })); Object.assign(rules.keys, keysOf(doc)); rules.ranks = list(doc, 'rank').map(attrs); rules.pairs = list(doc, 'pair').map(p => ({ ...attrs(p), id: `${p.getAttribute('a')}-${p.getAttribute('b')}`, talks: list(p, 'talk').map(lines) })); rules.pairOf = Object.fromEntries(rules.pairs.flatMap(p => [[`${p.a}-${p.b}`, p], [`${p.b}-${p.a}`, p]])); return rules; };
 export const parseChapter = doc => {
   const root = doc.documentElement, kids = tag => Array.from(root.childNodes).filter(n => n.nodeName === tag);
   const props = list(doc, 'prop').flatMap(p => { const a = attrs(p); return a.at ? points(p.getAttribute('at')).map(([x, y]) => ({ id: a.id, x, y, solid: [[x, y]] })) : [{ ...a, solid: points(p.getAttribute('solid')) }]; });
   return {
-    ...attrs(root), rows: list(doc, 'row').map(r => r.textContent), props, chests: list(doc, 'chest').map(attrs), visits: list(doc, 'visit').map(attrs), bell: points(root.getAttribute('bell')), deploy: list(doc, 'deploy').flatMap(d => points(d.getAttribute('at'))), shop: list(doc, 'shop').flatMap(d => d.getAttribute('items').split(' ')), ready: list(doc, 'ready').map(attrs), lamps: list(doc, 'lamp').map(attrs),
+    ...attrs(root), rows: list(doc, 'row').map(r => r.textContent), props, chests: list(doc, 'chest').map(attrs), visits: list(doc, 'visit').map(attrs), bell: points(root.getAttribute('bell')), exits: points(root.getAttribute('exits')), captives: list(doc, 'captive').map(attrs), deploy: list(doc, 'deploy').flatMap(d => points(d.getAttribute('at'))), shop: list(doc, 'shop').flatMap(d => d.getAttribute('items').split(' ')), ready: list(doc, 'ready').map(attrs), lamps: list(doc, 'lamp').map(attrs),
     decor: list(doc, 'decor').map(d => ({ id: d.getAttribute('id'), at: points(d.getAttribute('at')) })), units: kids('unit').map(attrs), echoes: kids('echo').map(attrs),
     events: list(doc, 'event').map(e => ({ ...attrs(e), ...Object.fromEntries([['units', 'unit'], ['echoes', 'echo']].map(([k, tag]) => [k, Array.from(e.childNodes).filter(n => n.nodeName === tag).map(attrs)])) })),
     lessons: list(doc, 'lesson').map(attrs), scenes: Object.fromEntries(list(doc, 'scene').map(s => [s.getAttribute('id'), Array.from(s.childNodes).filter(n => n.nodeName === 'line').map(l => ({ who: l.getAttribute('who'), text: l.textContent }))])),

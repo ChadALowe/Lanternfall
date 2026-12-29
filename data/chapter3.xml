@@ -91,6 +91,14 @@
   <scene id="unmask">
     <line who="isk">That lamp just turned its head.</line>
   </scene>
+  <scene id="meet.facewearer.pell">
+    <line who="facewearer">Pell. Your teacher is asking why you stopped ringing.</line>
+    <line who="pell">No. My teacher never got my name right. Not once.</line>
+  </scene>
+  <scene id="half.facewearer">
+    <line who="facewearer">You do not like this one? I have others. Would you like Oda's? Would you like your own?</line>
+    <line who="oda">Don't look at it. Look at the lamp, all of you. Look at the lamp.</line>
+  </scene>
   <scene id="win">
     <line who="pell">Sun! That's the sun! I'd forgotten it did that!</line>
     <line who="bramwell">Look at the street. Four posts lying down, and not a wick between them.</line>

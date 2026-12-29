@@ -13,6 +13,8 @@
   <anim id="boat" figure="boat" view="prop"><f ms="0"/></anim>
   <anim id="netpole" figure="netpole" view="small"><f ms="0"/></anim>
   <anim id="rock" figure="rock" view="small"><f ms="0"/></anim>
+  <anim id="captive" figure="captive" view="small"><f ms="0"/></anim>
+  <anim id="captive_off" figure="captive_off" view="small"><f ms="0"/></anim>
   <!-- orchard -->
   <anim id="waxtree" figure="waxtree" view="small"><f ms="0"/></anim>
   <anim id="waxtree2" figure="waxtree2" view="small"><f ms="0"/></anim>
@@ -22,6 +24,7 @@
   <anim id="cocoon" figure="cocoon" view="small"><f ms="0"/></anim>
   <anim id="stalagmite" figure="stalagmite" view="small"><f ms="0"/></anim>
   <anim id="winch" figure="winch" view="prop"><f ms="0"/></anim>
+  <anim id="ladder" figure="ladder" view="small"><f ms="0"/></anim>
   <!-- hall -->
   <anim id="mirror" figure="mirror" view="small"><f ms="0"/></anim>
   <anim id="shelf" figure="shelf" view="prop"><f ms="0"/></anim>

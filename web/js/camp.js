@@ -28,11 +28,20 @@ export class Camp {
   }
   heroes() {
     const P = this.P, u = this.hero;
-    if (!u) return [el('div', { class: 'list' }, this.party.roster.map((h, i) => { const ready = h.items.some((_, j) => P.usable(h, j) === 'ok' && P.def(h.items[j].id).kind === 'promote'), w = P.weapon(h) || P.staves(h)[0]; return button([bust(h.id), el('span', { class: 'what' }, el('b', {}, P.base(h).name), el('small', {}, `${P.role(h)} · ${T('level', { level: h.level })}`), ready ? el('em', {}, T('camp.ready')) : null), el('span', { class: 'mini' }, w ? [icon(w.icon), this.ui.uses(h.items[w.i], w)] : T('unarmed'))], () => { this.hero = h; this.pick = null; this.draw(true); }, 'item hero', `hero-${i}`); }))];
+    if (!u) return [this.fireside(), el('div', { class: 'list' }, this.party.roster.map((h, i) => { const ready = h.items.some((_, j) => P.usable(h, j) === 'ok' && P.def(h.items[j].id).kind === 'promote'), w = P.weapon(h) || P.staves(h)[0]; return button([bust(h.id), el('span', { class: 'what' }, el('b', {}, P.base(h).name), el('small', {}, `${P.role(h)} · ${T('level', { level: h.level })}`), ready ? el('em', {}, T('camp.ready')) : null), el('span', { class: 'mini' }, w ? [icon(w.icon), this.ui.uses(h.items[w.i], w)] : T('unarmed'))], () => { this.hero = h; this.pick = null; this.draw(true); }, 'item hero', `hero-${i}`); }))];
     const it = this.pick === null ? null : u.items[this.pick], d = it && P.def(it.id), use = it && P.usable(u, this.pick), w = P.weapon(u);
-    return [this.ui.unit(P, u), this.ui.stats(P, u), this.ui.bag(P, u, this.pick, i => { this.pick = this.pick === i ? null : i; this.draw(); }), el('div', { class: 'deal' }, it ? el('p', { class: 'note' }, this.ui.facts(P, d)) : el('p', { class: 'note' }, u.tier ? T('perk.has', rules.perks[P.promo(u).perk]) : T('perk.will', { role: P.promo(u).role, level: P.n('promote.level'), text: rules.perks[P.promo(u).perk].text })),
+    return [this.ui.unit(P, u), this.ui.stats(P, u), this.ui.bag(P, u, this.pick, i => { this.pick = this.pick === i ? null : i; this.draw(); }), it ? null : this.ui.friends(P, u), el('div', { class: 'deal' }, it ? el('p', { class: 'note' }, this.ui.facts(P, d)) : el('p', { class: 'note' }, u.tier ? T('perk.has', rules.perks[P.promo(u).perk]) : T('perk.will', { role: P.promo(u).role, level: P.n('promote.level'), text: rules.perks[P.promo(u).perk].text })),
       use && use !== 'ok' && d.kind === 'promote' ? el('p', { class: 'note bad' }, T(use, { level: P.n('promote.level') })) : null,
       el('div', { class: 'row' }, button(T('act.back'), () => { this.hero = null; this.pick = null; this.draw(true); }, 'low', 'heroback'), it && P.can(u, d) && !d.heals && w.i !== this.pick ? button(T('act.equip'), () => { P.equip(u, this.pick); this.changed(); }, '', 'equip') : null, it ? button(T('camp.store'), () => { this.party.stock.push(...u.items.splice(this.pick, 1)); this.changed(); }, '', 'store') : null, use === 'ok' && ['promote', 'boost'].includes(d.kind) ? button(T(d.kind === 'promote' ? 'act.promote' : 'act.use'), () => this.use(u), 'go', 'use') : null))];
+  }
+  /* pairs who have marched side by side long enough to have something to say */
+  fireside() {
+    const P = this.P, ready = P.talks(this.party); if (!ready.length) return null; const name = id => rules.units[id].name;
+    return el('div', { class: 'list fire' }, el('p', { class: 'note' }, T('bond.fire')), ready.slice(0, P.n('bond.show')).map(p => button([bust(p.a), bust(p.b), el('span', { class: 'what' }, el('b', {}, T('bond.pair', { a: name(p.a), b: name(p.b) })), el('small', {}, T('bond.talk'))), icon('heart')], () => this.chat(p), 'item', `talk-${p.id}`)), ready.length > P.n('bond.show') ? el('p', { class: 'note' }, T('bond.more', { n: ready.length - P.n('bond.show') })) : null);
+  }
+  async chat(p) {
+    const P = this.P, r = P.bondOf(p).r, name = id => rules.units[id].name; await this.ui.talk({ rules }, p.talks[r]); if (!this.on) return;
+    const rank = P.befriend(p); play('level'); this.ui.toast(T(rank.damage ? 'bond.up.more' : 'bond.up', { a: name(p.a), b: name(p.b), rank: rank.name.toLowerCase(), hit: rank.hit, damage: rank.damage }), 'heart'); this.changed();
   }
   async use(u) {
     const r = this.P.useItem ? this.P.useItem(u, this.pick) : this.P.use(u, this.pick); this.pick = null;

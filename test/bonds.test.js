@@ -1,0 +1,32 @@
+/* Friendships, rescues and escapes. */
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Game, Party, readyParty, upgradeSave, dist } from '../web/js/rules.js';
+import { rules, chapters } from './load.js';
+const open = (n, bonds) => { const ch = chapters[n - 1]; return new Game(rules, ch, null, 5, { ...readyParty(rules, ch.ready, 'gentle', n - 1), coins: 0, ...(bonds ? { bonds } : {}) }); }, who = (g, id) => g.s.units.find(u => u.id === id), put = (u, x, y) => { u.x = x; u.y = y; };
+test('every pair can meet, has a talk for each rank, and only the two of them speak', () => {
+  assert.ok(rules.pairs.length >= 8); rules.pairs.forEach(p => { assert.equal(p.talks.length, rules.ranks.length, p.id); p.talks.forEach(t => { assert.ok(t.length >= 4, p.id); t.forEach(l => { assert.ok([p.a, p.b].includes(l.who), p.id); assert.ok(l.text.length > 1 && l.text.length < 170, l.text); }); assert.equal(new Set(t.map(l => l.who)).size, 2); });
+    const first = id => chapters.findIndex(c => c.id === 1 ? [...c.units, ...c.events.flatMap(e => e.units)].some(u => u.id === id) : c.ready.some(r => r.id === id) || [...c.units, ...c.events.flatMap(e => e.units)].some(u => u.id === id)) + 1; assert.equal(p.since, Math.max(first(p.a), first(p.b)), p.id); });
+  const named = new Set(rules.pairs.flatMap(p => [p.a, p.b])); Object.values(rules.units).filter(u => u.side === 'ally').forEach(u => assert.ok(named.has(u.id), `${u.id} has no friends`));
+});
+test('turns spent side by side add up, but only so far in one chapter', () => {
+  const g = open(2, {}), w = who(g, 'wren'), o = who(g, 'oda'), cap = g.n('bond.cap'); g.side('ally').forEach((a, i) => { if (a !== w && a !== o) put(a, 0, i * 5); }); put(w, 10, 20); put(o, 10, 22); g.begin('foe'); assert.equal(g.bondOf(rules.pairOf['wren-oda']).p, g.n('bond.turn')); put(o, 10, 23); g.begin('ally'); g.begin('foe'); assert.equal(g.s.bonds['wren-oda'].p, g.n('bond.turn'), 'too far apart'); put(o, 11, 20);
+  for (let i = 0; i < cap * 2; i++) g.begin('foe'); assert.equal(g.s.bonds['wren-oda'].p, cap); assert.equal(g.rank('wren', 'oda'), 0, 'the rank waits for the talk'); const party = g.carry(), P = new Party(rules); P.s = party; assert.deepEqual(P.talks(party).map(p => p.id), ['wren-oda']); P.befriend(rules.pairOf['oda-wren']); assert.equal(P.rank('oda', 'wren'), 1); assert.deepEqual(P.talks(party), []);
+  const h = new Game(rules, chapters[2], null, 1, party); assert.equal(h.rank('wren', 'oda'), 1); assert.deepEqual(h.s.near, {}); assert.equal(P.friendsOf(who(h, 'oda'))[0].id, 'wren');
+});
+test('a friend close by helps, a friend far away does not', () => {
+  const one = rules.ranks[0], two = rules.ranks[1], g = open(5, { 'wren-bramwell': { p: 9, r: 1 }, 'bramwell-isk': { p: 30, r: 2 } }), w = who(g, 'wren'), b = who(g, 'bramwell'), i = who(g, 'isk'), f = g.side('foe')[0]; g.side('ally').forEach((a, n) => put(a, 0, n)); put(w, 10, 10); put(f, 11, 10); f.speed = 30; w.skill = 1; put(b, 10, 16); put(i, 0, 25); const far = g.forecast(w, f); put(b, 10, 12); const near = g.forecast(w, f);
+  assert.equal(near.a.hit - far.a.hit, one.hit); assert.equal(near.a.damage, far.a.damage); assert.equal(near.a.pal.id, 'bramwell'); assert.equal(far.a.pal, null); put(b, 10, 10); put(w, 0, 0); put(i, 10, 11); const best = g.pal(b, b); assert.equal(best.id, 'isk'); assert.equal(best.rank.damage, two.damage); put(i, 0, 25); const alone = g.forecast(b, f); put(i, 10, 11); assert.equal(g.forecast(b, f).a.damage - alone.a.damage, two.damage); assert.equal(g.pal(f, f), null);
+});
+test('healing brings people closer', () => { const g = open(2, {}), o = who(g, 'oda'), b = who(g, 'corvin'); put(o, 10, 20); put(b, 10, 21); b.hp = 1; g.heal(o, b); assert.equal(g.s.bonds['oda-corvin'].p, g.n('bond.heal')); });
+test('older saves and later chapters start with the friendships they have earned', () => {
+  const g = open(4), s = JSON.parse(JSON.stringify({ v: 2, chapter: 3, stage: 'map', party: g.carry(), s: g.s })); ['bonds', 'near', 'said', 'freed', 'out'].forEach(k => delete s.s[k]); delete s.party.bonds; const up = upgradeSave(s, rules, chapters); assert.equal(up.s.freed.length, chapters[3].captives.length); assert.ok(up.s.bonds['wren-oda'].p > 0); assert.equal(up.s.bonds['wren-oda'].r, 0); assert.ok(!up.s.bonds['oda-dollop']); assert.deepEqual(up.party.bonds, up.s.bonds);
+  const h = new Game(rules, chapters[3], up.s, 1, up.party); h.begin('foe'); assert.equal(h.result(), null); assert.deepEqual(readyParty(rules, chapters[1].ready, 'gentle').bonds, {}); chapters.slice(1).forEach((c, i) => { const p = readyParty(rules, c.ready, 'gentle', i + 1), P = new Party(rules); P.s = p; assert.ok(P.talks(p).length, `chapter ${c.id}`); });
+});
+test('the rescue is won when the last net is cut, and one net is held shut', () => {
+  const g = open(4), u = who(g, 'corvin'), m = who(g, 'undertow'), [a, b, c] = g.ch.captives; assert.equal(g.ch.win, 'rescue'); [a, b].forEach((n, i) => { const s = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => [n.x + x, n.y + y]).find(([x, y]) => g.open(x, y) && !g.unitAt(x, y)); put(u, ...s); assert.deepEqual(g.captivesNear(u).map(q => q.i), [i]); const xp = u.xp; g.free(u, i); assert.notEqual(u.xp, xp); assert.equal(g.result(), null); assert.equal(g.open(n.x, n.y), false); });
+  put(u, c.x, c.y + 1); assert.ok(dist(u, c) === 1); assert.deepEqual(g.captivesNear(u), []); assert.equal(g.aims()[0], m); m.hp = Math.floor(m.max / 2); assert.equal(g.captivesNear(u).length, 1); assert.equal(g.aims()[0].x, c.x); m.hp = m.max; g.remove(m); assert.equal(g.result(), null, 'the boss alone is not the goal'); assert.equal(g.captivesNear(u).length, 1); g.free(u, 2); assert.equal(g.result(), 'win');
+});
+test('everyone climbs out and the keeper goes last', () => {
+  const g = open(6), w = who(g, 'wren'), [[x, y]] = g.ch.exits, all = g.side('ally').length; put(w, x, y); assert.equal(g.canLeave(w), false); put(w, 9, 20); const lost = who(g, 'isk'); g.remove(lost); for (const u of g.side('ally').filter(a => a !== w)) { assert.equal(g.canLeave(u), false); const old = [u.x, u.y]; put(u, x, y); assert.ok(g.canLeave(u)); g.leave(u); assert.ok(old); assert.equal(g.result(), null); }
+  assert.equal(g.s.out.length, all - 2); g.begin('foe'); g.begin('ally'); put(w, x, y); assert.ok(g.canLeave(w)); g.leave(w); assert.equal(g.result(), 'win'); const p = g.carry(); assert.equal(p.roster.length, all); assert.ok(p.roster.every(u => u.hp === u.max && u.x === undefined)); assert.equal(open(5).exitAt(x, y), false);
+});

@@ -71,6 +71,21 @@
     <line who="nay">Will you leave? Nay. Will it hurt? Nay. Will you be missed? Nay.</line>
     <line who="bramwell">Hit them together. When one drops, the other rings it back up. I've known marriages like it.</line>
   </scene>
+  <scene id="meet.aye.dollop">
+    <line who="aye">Is it one of ours? Aye.</line>
+    <line who="dollop">Dollop is Dollop's.</line>
+  </scene>
+  <scene id="meet.nay.dollop">
+    <line who="nay">Will it come home? Nay.</line>
+    <line who="dollop">Dollop IS home.</line>
+  </scene>
+  <scene id="half.aye">
+    <line who="aye">Does it hurt? Aye. Will the other one mend it? Aye. Aye. Aye.</line>
+  </scene>
+  <scene id="half.nay">
+    <line who="nay">Shall we stop? Nay. Shall we stop? Nay. Shall we...</line>
+    <line who="bramwell">Don't wait for the answer!</line>
+  </scene>
   <scene id="win">
     <line who="pell">Both of them at once. Listen. No yes. No no.</line>
     <line who="dollop">Trees dripping. Trees sad. Morning fix?</line>

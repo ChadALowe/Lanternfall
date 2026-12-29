@@ -63,6 +63,18 @@
     <line who="vesk">Every keeper who came through that door gave up their light, and thanked me. It is heavy, and I am kind. Hand it over.</line>
     <line who="wren">No, thank you.</line>
   </scene>
+  <scene id="meet.vesk.isk">
+    <line who="vesk">A thief, in the House of Keepers. What do you think is left to steal?</line>
+    <line who="isk">You, mostly. Hold still.</line>
+  </scene>
+  <scene id="meet.vesk.dollop">
+    <line who="vesk">We melted down a hundred of you.</line>
+    <line who="dollop">Missed one.</line>
+  </scene>
+  <scene id="half.vesk">
+    <line who="vesk">Better, Corvin. You never had the arm for it before.</line>
+    <line who="corvin">I never had the reason.</line>
+  </scene>
   <scene id="win">
     <line who="corvin">Vesk's portrait is up there too. Third row. Vesk was a keeper, once.</line>
     <line who="pell">There's a new one at the end. The paint's still wet. Wren, it's you.</line>

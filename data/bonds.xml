@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Friendships. A pair earns a point each time they end a turn within bond.range tiles of each other, and one for healing, up to bond.cap a chapter.
+     When a pair has enough points for the next rank, their talk waits by the fire in camp; hearing it earns the rank.
+     bond.show = how many waiting talks camp lists at once. since = the first chapter both can fight in. bond.ready = points per chapter for parties that start later on. -->
+<bonds>
+  <key name="bond.range" value="2"/><key name="bond.turn" value="1"/><key name="bond.heal" value="2"/><key name="bond.cap" value="8"/><key name="bond.ready" value="7"/><key name="bond.show" value="3"/>
+  <rank id="1" name="Friends" points="6" hit="5" avoid="5" damage="0"/>
+  <rank id="2" name="Close friends" points="20" hit="10" avoid="10" damage="1"/>
+
+  <pair a="wren" b="oda" since="1">
+    <talk>
+      <line who="oda">Sit. You've had that lantern in your left hand since the causeway.</line>
+      <line who="wren">If I put it down I'll forget which hand it goes in.</line>
+      <line who="oda">Then give it here. I'll hold it while you eat. I won't run off with it.</line>
+      <line who="wren">You'd be caught in about four steps.</line>
+      <line who="oda">Three. My knees are terrible. Eat.</line>
+    </talk>
+    <talk>
+      <line who="wren">You never ask me if I'm frightened.</line>
+      <line who="oda">I don't need to. You trim the wick twice when you are. That's five times tonight.</line>
+      <line who="wren">Does it help, knowing?</line>
+      <line who="oda">It tells me where to stand, love. Same as the lantern does.</line>
+      <line who="wren">Stand there, then. That's a good spot.</line>
+    </talk>
+  </pair>
+  <pair a="wren" b="bramwell" since="1">
+    <talk>
+      <line who="wren">You carry a door. I've never liked to ask.</line>
+      <line who="bramwell">It's my front door. When the dark got into our street, it was the only part of the house still standing up for itself.</line>
+      <line who="wren">Isn't it heavy?</line>
+      <line who="bramwell">Only when I put it down. Then I have to look at where the house isn't.</line>
+      <line who="wren">When this is over, I'll hang a lamp beside it.</line>
+    </talk>
+    <talk>
+      <line who="bramwell">You walk in front. You do know that's my job?</line>
+      <line who="wren">I've got the light. You can't see the ground without it.</line>
+      <line who="bramwell">And you can't see the spear coming with it in your eyes. Half a step. Let me be half a step ahead.</line>
+      <line who="wren">A quarter.</line>
+      <line who="bramwell">Done. I'd have settled for level.</line>
+    </talk>
+  </pair>
+  <pair a="wren" b="pell" since="3">
+    <talk>
+      <line who="pell">Can I ask something? When a lamp goes out, do you hear it?</line>
+      <line who="wren">No. Do you?</line>
+      <line who="pell">It's like somebody stopping halfway through a word. I thought everyone could.</line>
+      <line who="wren">What do they sound like when they're lit?</line>
+      <line who="pell">Oh. Like somebody about to say something nice.</line>
+    </talk>
+    <talk>
+      <line who="wren">You're up late.</line>
+      <line who="pell">I was learning your lamps. I've given them all notes. Yours is the one I tune to.</line>
+      <line who="wren">Mine flickers.</line>
+      <line who="pell">I know. It goes sharp when you're cross. It was very sharp this morning.</line>
+      <line who="wren">Somebody burned the porridge.</line>
+      <line who="pell">That was me. I was hoping the lantern hadn't noticed.</line>
+    </talk>
+  </pair>
+  <pair a="bramwell" b="isk" since="1">
+    <talk>
+      <line who="isk">You snore like a cart going over a bridge.</line>
+      <line who="bramwell">You sleep up a tree. How would you know?</line>
+      <line who="isk">The tree told me. It was shaking.</line>
+      <line who="bramwell">Come down, then. This door's got a lee side, and it's dry.</line>
+      <line who="isk">I'll think about it. Is there soup on that side?</line>
+    </talk>
+    <talk>
+      <line who="bramwell">Somebody's oiled the hinges on my door.</line>
+      <line who="isk">Strange. Must be mice.</line>
+      <line who="bramwell">Mice with goose fat and a steady hand.</line>
+      <line who="isk">It squeaked. I can't hunt next to something that squeaks. That's all that was.</line>
+      <line who="bramwell">There's a key to it, you know. Yours, once there's a wall to hang it in. Saves you coming through the window.</line>
+      <line who="isk">You'd give a thief a key? You're very strange, Bramwell.</line>
+    </talk>
+  </pair>
+  <pair a="isk" b="corvin" since="1">
+    <talk>
+      <line who="isk">You walk like a bell-man. Heel first. I could shoot you by ear.</line>
+      <line who="corvin">They drill it into you. Heel, heel, heel, so you can't hear yourself think.</line>
+      <line who="isk">Toe first. Outside edge. Like the floor's asleep.</line>
+      <line who="corvin">Like this?</line>
+      <line who="isk">Like that, if you were a cow. Again.</line>
+    </talk>
+    <talk>
+      <line who="corvin">I went round the whole camp last night. Nobody woke up.</line>
+      <line who="isk">I did. You stepped over the twig by the wagon. Everybody treads on that twig. I put it there.</line>
+      <line who="corvin">So I failed.</line>
+      <line who="isk">A bell-man would've trodden on it. You stepped over.</line>
+      <line who="corvin">Oh.</line>
+      <line who="isk">Don't go soft on me. Do it again tomorrow. I'm moving the twig.</line>
+    </talk>
+  </pair>
+  <pair a="oda" b="corvin" since="1">
+    <talk>
+      <line who="oda">Hold still. This is an old one. Who stitched it?</line>
+      <line who="corvin">I did. In the dark. With a bowstring.</line>
+      <line who="oda">It looks like a map of somewhere nobody should go.</line>
+      <line who="corvin">That's about right.</line>
+      <line who="oda">Then I'll not ask. But I'm doing it again properly, and you're having a biscuit while I do.</line>
+    </talk>
+    <talk>
+      <line who="corvin">I put out four lamps when I wore the hood. I've counted.</line>
+      <line who="oda">And how many have you stood in front of since?</line>
+      <line who="corvin">It doesn't work like that.</line>
+      <line who="oda">No. It isn't sums. But you keep counting, and I'll keep counting, and we'll see who gets tired first.</line>
+      <line who="corvin">You're a stubborn person, Oda.</line>
+      <line who="oda">I've got a kettle and all night, love.</line>
+    </talk>
+  </pair>
+  <pair a="isk" b="pell" since="3">
+    <talk>
+      <line who="pell">Is it true you steal things?</line>
+      <line who="isk">I move things to where they're more useful.</line>
+      <line who="pell">Could you move me a coat? Mine's still wrapped round a bell.</line>
+      <line who="isk">You were meant to be shocked.</line>
+      <line who="pell">Green, if there's a choice.</line>
+      <line who="isk">Lucky. I'm holding a green one.</line>
+    </talk>
+    <talk>
+      <line who="isk">Teach me that whistle. The one that makes them look the wrong way.</line>
+      <line who="pell">It isn't a whistle, it's a falling third. And you've got to mean it. You can't creep up on a note.</line>
+      <line who="isk">That's the rudest thing anyone's ever said to me.</line>
+      <line who="pell">Sorry.</line>
+      <line who="isk">Don't be. Show me again.</line>
+    </talk>
+  </pair>
+  <pair a="bramwell" b="dollop" since="5">
+    <talk>
+      <line who="dollop">Beard has door. Where is rest of house?</line>
+      <line who="bramwell">Gone, big one. Just the door now.</line>
+      <line who="dollop">Dollop has no house. Dollop has no door. Dollop has one button.</line>
+      <line who="bramwell">Then between us we've a door and a button. People have started with less.</line>
+      <line who="dollop">Dollop hold door. Beard sit.</line>
+    </talk>
+    <talk>
+      <line who="bramwell">What are you doing with my door?</line>
+      <line who="dollop">Dollop keep wind off it. Door is cold.</line>
+      <line who="bramwell">It's for keeping the wind off you, you great candle.</line>
+      <line who="dollop">Dollop behind door. Door behind Dollop. Nobody cold.</line>
+      <line who="bramwell">I can't fault that. Budge up.</line>
+    </talk>
+  </pair>
+  <pair a="oda" b="dollop" since="5">
+    <talk>
+      <line who="oda">Your scarf's coming undone at the end, pet. Give it here.</line>
+      <line who="dollop">Lady made. Lady say, never take off.</line>
+      <line who="oda">Then I'll mend it with you in it. Sit. No, lower. Lower. There.</line>
+      <line who="dollop">Dollop drip on you.</line>
+      <line who="oda">I've been dripped on by worse, and not one of them warned me first.</line>
+    </talk>
+    <talk>
+      <line who="dollop">Dollop not eat. Dollop like smell.</line>
+      <line who="oda">Then you want the seat by the pot. Best smell in the camp.</line>
+      <line who="dollop">Lady had pot. Lady say, sit by me, Dollop.</line>
+      <line who="oda">Sit by me, Dollop.</line>
+      <line who="dollop">Dollop not crying. Dollop is candle. Candles do this.</line>
+    </talk>
+  </pair>
+  <pair a="pell" b="dollop" since="5">
+    <talk>
+      <line who="pell">You hum, did you know? Not like the bad lamps. Like a kettle that's pleased.</line>
+      <line who="dollop">Dollop hum when happy.</line>
+      <line who="pell">What do you do when you're scared?</line>
+      <line who="dollop">Hum louder.</line>
+      <line who="pell">Me too! Let's both do it. Nothing would dare.</line>
+    </talk>
+    <talk>
+      <line who="dollop">Small bell teach Dollop song?</line>
+      <line who="pell">It's only got three notes. That's all I've written so far.</line>
+      <line who="dollop">Three is good. Dollop count to three.</line>
+      <line who="pell">It's called Everybody Gets Home. It isn't finished.</line>
+      <line who="dollop">Then we go finish it.</line>
+    </talk>
+  </pair>
+</bonds>

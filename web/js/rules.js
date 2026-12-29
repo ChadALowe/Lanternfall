@@ -55,16 +55,25 @@ export class Party {
   recruit(id, level, uid) {
     const b = this.base({ id }); return { uid, id, side: b.side, tier: 0, level: level || b.level, xp: 0, max: b.hp, hp: b.hp, power: b.power, skill: b.skill, speed: b.speed, defense: b.defense, move: b.move, done: false, items: String(b.items).split(' ').map(i => this.fresh(i)) };
   }
+  /* ---- friendships: { 'wren-oda': { p: points, r: rank } } ---- */
+  bondOf(p) { return (this.s.bonds || {})[p.id] || { p: 0, r: 0 }; }
+  rank(a, b) { const p = this.rules.pairOf[`${a}-${b}`]; return p ? this.bondOf(p).r : 0; }
+  next(p) { return this.rules.ranks[this.bondOf(p).r]; }      // the rank this pair is working towards
+  talks(party) { const here = new Set(party.roster.map(u => u.id)); return this.rules.pairs.filter(p => here.has(p.a) && here.has(p.b) && this.next(p) && this.bondOf(p).p >= this.next(p).points); }      // pairs with something to say tonight
+  befriend(p) { const b = this.bondOf(p), rank = this.next(p); this.s.bonds = { ...this.s.bonds, [p.id]: { ...b, r: b.r + 1 } }; return rank; }
+  friendsOf(u) { return this.rules.pairs.filter(p => [p.a, p.b].includes(u.id) && this.bondOf(p).r).map(p => ({ id: p.a === u.id ? p.b : p.a, rank: this.rules.ranks[this.bondOf(p).r - 1] })); }
+  /* what a pair would have by now if they had marched together from the start */
+  oldFriends(done) { return Object.fromEntries(this.rules.pairs.map(p => [p.id, { p: Math.max(0, done - p.since + 1) * this.n('bond.ready'), r: 0 }]).filter(([, b]) => b.p)); }
   price(it) { return Math.round(this.def(it.id).price * this.n('sell.rate') * it.uses / this.def(it.id).uses); }
 }
 
 export class Game extends Party {
   constructor(rules, chapter, saved, seed, party) {
     super(rules); this.ch = chapter; this.h = chapter.rows.length; this.w = chapter.rows[0].length;
-    this.walls = new Set([...chapter.props.flatMap(p => p.solid || []), ...chapter.chests.map(c => [c.x, c.y])].map(p => at(...p)));
+    this.walls = new Set([...chapter.props.flatMap(p => p.solid || []), ...chapter.chests.map(c => [c.x, c.y]), ...chapter.captives.map(c => [c.x, c.y])].map(p => at(...p)));
     if (saved) { this.s = saved; return; }
     const p = party ? JSON.parse(JSON.stringify(party)) : {};      // its own copy, so starting again really does start again
-    this.s = { turn: 1, phase: 'ally', seed, units: [], lamps: chapter.lamps.map((l, id) => ({ id, x: l.x, y: l.y, lit: Boolean(l.lit), ...(l.fake ? { fake: l.fake } : {}) })), risers: [], chests: chapter.chests.map(() => false), visits: chapter.visits.map(() => false), flares: [], next: 1, seenBoss: false, fallen: [], downed: [], coins: p.coins || 0, stock: p.stock || [], gone: p.gone || [], mode: p.mode || 'gentle' };
+    this.s = { turn: 1, phase: 'ally', seed, units: [], lamps: chapter.lamps.map((l, id) => ({ id, x: l.x, y: l.y, lit: Boolean(l.lit), ...(l.fake ? { fake: l.fake } : {}) })), risers: [], chests: chapter.chests.map(() => false), visits: chapter.visits.map(() => false), freed: chapter.captives.map(() => false), out: [], bonds: p.bonds || {}, near: {}, said: [], flares: [], next: 1, seenBoss: false, fallen: [], downed: [], coins: p.coins || 0, stock: p.stock || [], gone: p.gone || [], mode: p.mode || 'gentle' };
     (p.roster || []).forEach((u, i) => { const [x, y] = chapter.deploy[i]; this.s.units.push({ ...u, uid: this.s.next++, x, y, hp: u.max, done: false, ai: null }); });
     chapter.units.filter(u => !(p.roster && this.base(u).side === 'ally')).forEach(u => this.spawn(u)); chapter.echoes.forEach(e => this.reflect(e));
   }
@@ -138,6 +147,20 @@ export class Game extends Party {
   friends(u) { return this.side('ally').filter(a => a !== u && dist(a, u) === 1); }
   lampsNear(u, lit, p = u) { return this.s.lamps.filter(l => !l.fake && l.lit === lit && dist(l, p) === 1); }
   chestsNear(u) { return this.ch.chests.map((c, i) => ({ ...c, i })).filter(c => !this.s.chests[c.i] && dist(c, u) === 1); }
+  /* some nets are held shut: they go slack once the holder is hurt badly enough, or gone */
+  gripped(c) { return Boolean(c.grip) && this.s.units.some(u => u.id === c.grip && !this.reeling(u)); }
+  reeling(u) { return u.hp <= u.max * this.n('boss.half'); }
+  captivesNear(u) { return this.ch.captives.map((c, i) => ({ ...c, i })).filter(c => !this.s.freed[c.i] && !this.gripped(c) && dist(c, u) === 1); }
+  captiveAt(x, y) { return this.ch.captives.findIndex(c => c.x === x && c.y === y); }
+  /* the way out: anyone may take it, but whoever carries the light goes last */
+  exitAt(x, y) { return this.ch.win === 'escape' && this.ch.exits.some(e => e[0] === x && e[1] === y); }
+  canLeave(u) { return this.exitAt(u.x, u.y) && (!this.base(u).keeper || this.side('ally').length === 1); }
+  leave(u) { this.s.units = this.s.units.filter(o => o !== u); this.s.out.push(u); }
+  /* where this chapter wants the party to go right now */
+  aims() {
+    const spots = list => list.map(([x, y]) => ({ x, y })), hearth = this.s.lamps.find(l => this.ch.lamps[l.id].guard), boss = this.boss(); if (hearth) return [hearth]; if (this.ch.win === 'rescue') { const left = this.ch.captives.filter((c, i) => !this.s.freed[i]), loose = left.filter(c => !this.gripped(c)); return loose.length ? loose : this.s.units.filter(u => left.some(c => c.grip === u.id)); } if (this.ch.win === 'escape') return spots(this.ch.exits);
+    return boss ? [boss] : spots(this.ch.bell);
+  }
   visitHere(u) { return this.ch.visits.findIndex((v, i) => !this.s.visits[i] && v.x === u.x && v.y === u.y); }
   canRing(u) { return this.ch.win === 'bell' && this.s.bossDown && Boolean(this.base(u).keeper) && this.ch.bell.some(([x, y]) => x === u.x && y === u.y); }
   threat(u, tools = [...this.arms(u), ...this.staves(u)], stops = this.stops(u)) {
@@ -151,12 +174,18 @@ export class Game extends Party {
   edge(a, b) { if (!a || !b) return 0; if (this.rules.beats.some(r => r.weapon === a.type && r.over === b.type)) return 1; return this.rules.beats.some(r => r.weapon === b.type && r.over === a.type) ? -1 : 0; }
   strike(a, d, ap, dp, w = this.weapon(a), v = this.weapon(d)) {
     const e = this.edge(w, v), land = this.cover(d, dp), warmA = a.side === 'ally' && this.litFor(a, ap), warmD = d.side === 'ally' && this.litFor(d, dp), bane = (Boolean(w.bane) && this.base(d).kin === w.bane) || this.base(d).of === a.id, ward = this.ward(d);
-    const shelter = d.side === 'ally' && this.side('ally').some(o => o !== d && this.perk(o, 'shelter') && dist(o, dp) === 1) ? this.n('perk.shelter') : 0, breaker = this.perk(a, 'breaker') && this.base(d).kin === 'bell' ? this.n('perk.breaker') : 0;
+    const palA = this.pal(a, ap), palD = this.pal(d, dp), shelter = d.side === 'ally' && this.side('ally').some(o => o !== d && this.perk(o, 'shelter') && dist(o, dp) === 1) ? this.n('perk.shelter') : 0, breaker = this.perk(a, 'breaker') && this.base(d).kin === 'bell' ? this.n('perk.breaker') : 0;
     const guard = Math.floor((d.defense + land.defense + ward) * (1 - (w.pierce || 0))) + (warmD ? this.n('light.defense') : 0) + shelter;
-    const damage = Math.max(0, a.power + w.might * (bane ? this.n('bane.multiplier') : 1) + breaker + this.chorus(a, ap) + e * this.n('triangle.damage') - guard);
-    const raw = this.n('hit.base') + w.hit + a.skill * this.n('hit.perSkill') + e * this.n('triangle.hit') + (warmA ? this.n('light.hit') : 0) - d.speed * this.n('avoid.perSpeed') - land.avoid - (warmD ? this.n('light.avoid') : 0);
-    return { weapon: w.id, i: w.i, left: w.left, damage, hit: Math.round(Math.min(this.n('hit.max'), Math.max(this.n('hit.min'), raw))), crit: Math.floor(w.crit + a.skill * this.n('crit.perSkill')), times: a.speed - d.speed >= this.n('follow.speedMargin') ? 2 : 1, edge: e, bane, ward, lit: warmA };
+    const damage = Math.max(0, a.power + w.might * (bane ? this.n('bane.multiplier') : 1) + breaker + this.chorus(a, ap) + (palA ? palA.rank.damage : 0) + e * this.n('triangle.damage') - guard);
+    const raw = this.n('hit.base') + w.hit + a.skill * this.n('hit.perSkill') + e * this.n('triangle.hit') + (warmA ? this.n('light.hit') : 0) + (palA ? palA.rank.hit : 0) - (palD ? palD.rank.avoid : 0) - d.speed * this.n('avoid.perSpeed') - land.avoid - (warmD ? this.n('light.avoid') : 0);
+    return { weapon: w.id, i: w.i, left: w.left, damage, hit: Math.round(Math.min(this.n('hit.max'), Math.max(this.n('hit.min'), raw))), crit: Math.floor(w.crit + a.skill * this.n('crit.perSkill')), times: a.speed - d.speed >= this.n('follow.speedMargin') ? 2 : 1, edge: e, bane, ward, lit: warmA, pal: palA };
   }
+  /* the closest friend standing near enough to help */
+  pal(u, p) {
+    if (u.side !== 'ally') return null; let best = null;
+    for (const o of this.s.units) if (o !== u && o.side === 'ally' && dist(o, p) <= this.n('bond.range')) { const r = this.rank(u.id, o.id); if (r && (!best || r > best.r)) best = { r, id: o.id, rank: this.rules.ranks[r - 1] }; } return best;
+  }
+  warm(a, b, n) { const p = this.rules.pairOf[`${a.id}-${b.id}`]; if (!p) return; const got = this.s.near[p.id] || 0, more = Math.min(n, this.n('bond.cap') - got); if (more <= 0) return; const o = this.bondOf(p); this.s.near[p.id] = got + more; this.s.bonds[p.id] = { ...o, p: o.p + more }; }
   ward(d) { return (this.base(d).ward || 0) * this.s.lamps.filter(l => !l.lit && !l.fake).length; }      // armour that every burning beacon strips away
   chorus(a, p) { return a.side === 'ally' && this.side('ally').some(o => o !== a && this.perk(o, 'chorus') && dist(o, p) === 1) ? this.n('perk.chorus') : 0; }
   forecast(a, d, p = a, w = this.armsFor(a, p, d)[0] || this.weapon(a)) { const v = this.weapon(d); return { a: this.strike(a, d, p, d, w, v), d: this.inRange(d, d, p, v) ? this.strike(d, a, d, p, v, w) : null }; }
@@ -184,8 +213,9 @@ export class Game extends Party {
   unmask(u) { const l = this.s.lamps.find(o => o.fake && dist(o, u) <= this.n('fake.wake')); return l ? this.unfold(l) : null; }
   unfold(l) { this.s.lamps = this.s.lamps.filter(o => o !== l); return this.spawn({ id: l.fake, x: l.x, y: l.y, ai: 'charge', level: this.ch.lamps[l.id].level }); }
   give(u, id) { const it = this.fresh(id), packed = this.full(u); (packed ? this.s.stock : u.items).push(it); return { item: id, packed }; }
-  heal(u, t, i = (this.stavesFor(u, u, t)[0] || {}).i) { const amount = Math.min(this.healing(u, this.def(u.items[i].id)), t.max - t.hp); t.hp += amount; const broke = this.spend(u, i); return { amount, broke, gain: this.gain(u, this.n('xp.heal')) }; }
+  heal(u, t, i = (this.stavesFor(u, u, t)[0] || {}).i) { const amount = Math.min(this.healing(u, this.def(u.items[i].id)), t.max - t.hp); t.hp += amount; this.warm(u, t, this.n('bond.heal')); const broke = this.spend(u, i); return { amount, broke, gain: this.gain(u, this.n('xp.heal')) }; }
   setLamp(u, l, lit) { l.lit = lit; return lit ? this.gain(u, this.n('xp.lamp')) : null; }
+  free(u, i) { this.s.freed[i] = true; return this.gain(u, this.n('xp.free')); }
   openChest(u, i) { const c = this.ch.chests[i]; this.s.chests[i] = true; if (c.coins) { this.s.coins += c.coins; return { coins: c.coins }; } return this.give(u, c.item); }
   visit(u, i) { const v = this.ch.visits[i]; this.s.visits[i] = true; return { scene: v.scene, ...this.give(u, v.item) }; }
   useItem(u, i) { const d = this.def(u.items[i].id), r = this.use(u, i); if (d.kind === 'flare') this.s.flares.push({ x: u.x, y: u.y, r: d.radius, turns: d.turns }); return r; }
@@ -216,6 +246,7 @@ export class Game extends Party {
   begin(phase) {      // returns whatever the new turn brings: a scene, arrivals, a toll, hearth healing
     this.s.phase = phase; this.side(phase).forEach(u => { u.done = false; });
     if (phase !== 'ally') {
+      const us = this.side('ally'); us.forEach((a, i) => us.slice(i + 1).forEach(b => { if (dist(a, b) <= this.n('bond.range')) this.warm(a, b, this.n('bond.turn')); }));      // a turn spent side by side
       const g = this.s.lamps.find(l => this.ch.lamps[l.id].guard); if (g && !g.lit) this.s.lost = 'guard';
       const due = this.s.risers.filter(r => r.turn <= this.s.turn); this.s.risers = this.s.risers.filter(r => !due.includes(r)); return { risen: due.map(r => { const u = this.spawn(r); u.again = 1; u.hp = Math.max(1, Math.round(u.max * this.n('twin.back'))); return u; }) };
     }
@@ -233,24 +264,29 @@ export class Game extends Party {
   lost() { return this.s.mode === 'classic' ? [...(this.s.gone || []), ...this.s.fallen] : []; }      // who can no longer speak
   tollIn() { return this.ch.toll && this.boss() ? (this.ch.toll - this.s.turn % this.ch.toll) : 0; }
   result() {
-    if (this.s.lost || this.s.fallen.some(id => this.rules.units[id].keeper)) return 'lose'; const won = { bell: this.s.rung, dawn: this.s.dawned, boss: this.s.bossDown }[this.ch.win]; return won ? 'win' : null;
+    if (this.s.lost || this.s.fallen.some(id => this.rules.units[id].keeper)) return 'lose'; const won = { bell: this.s.rung, dawn: this.s.dawned, boss: this.s.bossDown, rescue: this.s.freed.length > 0 && this.s.freed.every(Boolean), escape: this.s.out.some(u => this.base(u).keeper) }[this.ch.win]; return won ? 'win' : null;
   }
   /* what goes on to the camp and the next chapter */
   carry() {
     const back = this.s.mode === 'gentle' ? this.s.downed : [], lost = this.s.mode === 'gentle' ? [] : this.s.downed.flatMap(u => u.items), order = Object.keys(this.rules.units);
-    const roster = [...this.side('ally'), ...back].map(u => { const h = { ...u, hp: u.max, done: false }; ['x', 'y', 'ai'].forEach(k => delete h[k]); return h; }).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-    return { roster, coins: this.s.coins + (this.ch.reward || 0), stock: [...this.s.stock, ...lost, ...(this.ch.gift ? [this.fresh(this.ch.gift)] : [])], mode: this.s.mode, gone: this.lost(), seed: this.s.seed };
+    const roster = [...this.side('ally'), ...this.s.out, ...back].map(u => { const h = { ...u, hp: u.max, done: false }; ['x', 'y', 'ai'].forEach(k => delete h[k]); return h; }).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    return { roster, coins: this.s.coins + (this.ch.reward || 0), stock: [...this.s.stock, ...lost, ...(this.ch.gift ? [this.fresh(this.ch.gift)] : [])], mode: this.s.mode, gone: this.lost(), seed: this.s.seed, bonds: this.s.bonds };
   }
 }
 /* A chapter's stock party, for starting a later chapter directly. */
-export const readyParty = (rules, seeds, mode) => {
+export const readyParty = (rules, seeds, mode, done = 0) => {
   const P = new Party(rules); P.s = { seed: 1 };
   const roster = seeds.map(({ id, level, items, tier }, i) => { const u = P.recruit(id, null, i + 1); P.train(u, level); if (items) u.items = String(items).split(' ').map(x => P.fresh(x)); if (tier) { P.promote(u); u.hp = u.max; } return u; });
-  return { roster, mode, stock: [], seed: 1 };
+  return { roster, mode, stock: [], seed: 1, bonds: P.oldFriends(done) };
 };
 /* Saves from the first release hold a bare battle with no bags; give everyone their starting kit and carry on. */
 export const upgradeSave = (raw, rules, chapters) => {
-  if (!raw) return null; if (raw.v === SAVE_VERSION) { if (!chapters[raw.chapter]) return null; if (raw.s) raw.s.risers ||= []; return raw; } if (!raw.units) return null;
+  if (!raw) return null; if (raw.v === SAVE_VERSION) { if (!chapters[raw.chapter]) return null; return fill(raw, rules, chapters[raw.chapter]); } if (!raw.units) return null;
   const P = new Party(rules), c = chapters[0]; raw.units.forEach(u => { u.tier = 0; u.items = String(P.base(u).items).split(' ').map(i => P.fresh(i)); const spot = c.units.find(o => o.id === u.id && o.drop); if (spot && u.side === 'foe') u.drop = spot.drop; });
-  return { v: SAVE_VERSION, chapter: 0, stage: 'map', s: { flares: [], risers: [], downed: [], coins: 0, stock: [], mode: 'gentle', chests: c.chests.map(() => false), visits: c.visits.map(() => false), ...raw } };
+  return fill({ v: SAVE_VERSION, chapter: 0, stage: 'map', s: { flares: [], risers: [], downed: [], coins: 0, stock: [], mode: 'gentle', chests: c.chests.map(() => false), visits: c.visits.map(() => false), ...raw } }, rules, c);
+};
+/* things later versions added. Friendships start from the chapters a party has already been through together */
+const fill = (save, rules, ch) => {
+  const old = () => new Party(rules).oldFriends(save.chapter); if (save.party && save.party.roster) save.party.bonds ||= old();
+  if (save.s) { const s = save.s; s.risers ||= []; s.freed ||= ch.captives.map(() => false); s.out ||= []; s.bonds ||= old(); s.near ||= {}; s.said ||= []; } return save;
 };

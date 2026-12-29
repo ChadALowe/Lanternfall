@@ -72,6 +72,14 @@
   <scene id="bossdown">
     <line who="oda">Threnn's down, but the bell's still swinging by itself. Wren, get up to the dais and stop it!</line>
   </scene>
+  <scene id="meet.cantor.bramwell">
+    <line who="cantor">You carry a door, and there is nothing behind it.</line>
+    <line who="bramwell">I'm behind it.</line>
+  </scene>
+  <scene id="half.cantor">
+    <line who="cantor">Louder, my choir. Somebody in the front row is still breathing.</line>
+    <line who="isk">That's us. It means us.</line>
+  </scene>
   <scene id="win">
     <line who="wren">There. Listen to that. Nothing at all.</line>
     <line who="isk">You can hear the water dripping. I think that's the best thing I've ever heard.</line>

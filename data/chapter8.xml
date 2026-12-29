@@ -66,6 +66,22 @@
     <line who="hollow">NINE BELLS I STARVED. THEN YOU CAME WALKING, LITTLE KEEPER, AND SET MY TABLE.</line>
     <line who="wren">Everybody! Light the beacons! Every one that burns, it gets softer!</line>
   </scene>
+  <scene id="meet.marl.pell">
+    <line who="marl">You are the one who muffled my third bell. With a coat.</line>
+    <line who="pell">It was a very good coat.</line>
+  </scene>
+  <scene id="meet.marl.corvin">
+    <line who="marl">I gave you that hood myself. I am sorry about it.</line>
+    <line who="corvin">I know. Put the bell down and tell me properly.</line>
+  </scene>
+  <scene id="half.marl">
+    <line who="marl">Good. Now keep your elbow in.</line>
+    <line who="wren">Stop teaching me while I'm fighting you!</line>
+  </scene>
+  <scene id="half.hollow">
+    <line who="hollow">I ATE THE SUN ONCE. IT GREW BACK. YOU WILL NOT.</line>
+    <line who="bramwell">It's flinching! Did you see that? It flinched!</line>
+  </scene>
   <scene id="win">
     <line who="hollow">too... bright...</line>
     <line who="dollop">Big lamp asleep now.</line>

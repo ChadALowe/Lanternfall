@@ -56,12 +56,12 @@ export class UI {
       return el('div', { class: `side ${u.side}` }, el('div', { class: 'name' }, bust(u.id, G.look(u)), el('b', {}, G.base(u).name)), this.hp(u, after), el('div', { class: 'held' }, w ? [icon(w.icon), el('span', {}, w.name), q.edge ? pip(q.edge > 0 ? 'up' : 'down') : null] : el('span', {}, T(G.weapon(u) ? 'stat.nocounter' : 'unarmed'))),
         q ? el('dl', {}, line('damage', q.times > 1 ? `${q.damage} × ${q.times}` : String(q.damage), q.bane ? 'bane' : ''), line('hit', `${q.hit}%`), line('crit', `${q.crit}%`)) : null, p);
     };
-    const notes = [f.a.bane && T(G.base(d).of ? 'note.echo' : 'note.bane'), f.a.ward > 0 && T('note.ward', { n: f.a.ward }), G.base(d).lured && !G.litFor(a, a) && T('note.unseen'), f.a.edge > 0 && T('edge.good'), f.a.edge < 0 && T('edge.bad'), f.a.left <= f.a.times && T('note.breaks', { name: G.def(f.a.weapon).name })].filter(Boolean);
+    const notes = [f.a.bane && T(G.base(d).of ? 'note.echo' : 'note.bane'), f.a.ward > 0 && T('note.ward', { n: f.a.ward }), G.base(d).lured && !G.litFor(a, a) && T('note.unseen'), f.a.pal && T('note.pal', { name: G.rules.units[f.a.pal.id].name, hit: f.a.pal.rank.hit }), f.a.edge > 0 && T('edge.good'), f.a.edge < 0 && T('edge.bad'), f.a.left <= f.a.times && T('note.breaks', { name: G.def(f.a.weapon).name })].filter(Boolean);
     this.panel('paper versus', el('div', { class: 'cols' }, col(a, f.a, f.d), col(d, f.d, f.a)), arms.length > 1 ? el('div', { class: 'arms' }, arms.map((w, i) => { const b = button([icon(w.icon), this.uses({ uses: w.left }, w)], () => choose(i), i === pick ? 'chip on' : 'chip', `arm-${i}`); b.setAttribute('aria-label', w.name); b.setAttribute('aria-pressed', i === pick); return b; })) : null, notes.length ? el('p', { class: 'note' }, notes.join('. ')) : null, el('div', { class: 'row' }, buttons));
   }
   /* turn, lamps, and whatever this chapter is counting down to */
   hud(G) {
-    $('turn').textContent = T('turn', { turn: G.s.turn }); const lit = G.s.lamps.filter(l => l.lit).length, clocks = [['toll.in', 'bell', G.tollIn()], [G.high ? 'tide.out' : 'tide.in', 'tide', G.tideIn()], ['dawn.in', 'sunrise', G.dawnIn()], ['twin.in', 'twin', G.riseIn()], ['ward.in', 'ward', Math.max(0, ...G.side('foe').map(f => G.ward(f)))]].filter(c => c[2]);
+    $('turn').textContent = T('turn', { turn: G.s.turn }); const lit = G.s.lamps.filter(l => l.lit).length, clocks = [['toll.in', 'bell', G.tollIn()], [G.high ? 'tide.out' : 'tide.in', 'tide', G.tideIn()], ['dawn.in', 'sunrise', G.dawnIn()], ['twin.in', 'twin', G.riseIn()], ['ward.in', 'ward', Math.max(0, ...G.side('foe').map(f => G.ward(f)))], ['nets.in', 'net', G.s.freed.filter(f => !f).length], ['out.in', 'rungs', G.ch.win === 'escape' ? G.side('ally').length : 0]].filter(c => c[2]);
     $('lamps').replaceChildren(...G.s.lamps.map(l => pip(l.lit ? 'lit' : 'out')), ...clocks.map(([, pic, n]) => el('span', { class: 'toll' }, icon(pic), String(n)))); $('lamps').setAttribute('aria-label', [T('lamps', { lit, all: G.s.lamps.length }), ...clocks.map(([id, , n]) => T(id, { n }))].join('. '));
   }
   async banner(text, side, sub) { const b = $('banner'); b.replaceChildren(el('b', {}, text), ...(sub ? [el('span', {}, sub)] : [])); b.className = side; b.hidden = false; await wait(N(sub ? 'title.ms' : 'banner.ms')); b.hidden = true; }
@@ -82,12 +82,14 @@ export class UI {
   modal(cls, ...kids) { const m = $('modal'); const fresh = m.hidden || m.dataset.kind !== cls; m.dataset.kind = cls; m.className = cls; m.replaceChildren(el('div', { class: 'sheet paper' }, ...kids)); m.hidden = false; if (fresh) m.scrollTop = 0; const f = m.querySelector('.go') || m.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
   close() { $('modal').hidden = true; }
 
+  /* who a hero is close to, and what it does for them */
+  friends(P, u) { const all = u.side === 'ally' ? P.friendsOf(u) : []; return all.length ? el('div', { class: 'friends' }, all.map(f => el('div', {}, bust(f.id), el('b', {}, P.rules.units[f.id].name), el('small', {}, T(f.rank.damage ? 'bond.gives.more' : 'bond.gives', { ...f.rank, rank: f.rank.name, n: P.n('bond.range') }))))) : null; }
   /* everything there is to know about one unit */
   status(P, u, back) {
     const b = P.base(u), promo = P.promo(u), perk = promo && P.rules.perks[promo.perk], art = img[`${u.id}_portrait`];
     this.modal('status', el('div', { class: 'top' }, art ? face(u.id, applySkin.u) : bust(u.id, P.look(u)), el('div', { class: 'who' }, el('h2', {}, b.name), el('p', {}, P.role(u)), el('p', {}, T('level', { level: u.level }), u.side === 'ally' ? el('em', {}, T('stat.xpof', { xp: u.xp, all: P.n('xp.level') })) : null), this.hp(u))), this.stats(P, u),
       el('div', { class: 'list' }, u.items.map((it, i) => el('div', { class: 'item' }, icon(P.def(it.id).icon), el('span', { class: 'what' }, el('b', {}, P.def(it.id).name), el('small', {}, this.tagOf(P, u, i) || this.facts(P, P.def(it.id)))), u.side === 'ally' ? this.uses(it, P.def(it.id)) : null))), u.drop ? el('p', {}, T('drops', { name: P.def(u.drop).name })) : null,
-      perk ? el('p', {}, u.tier ? T('perk.has', perk) : T('perk.will', { role: promo.role, level: P.n('promote.level'), text: perk.text })) : null, button(T('act.close'), back, 'go', 'statusok'));
+      perk ? el('p', {}, u.tier ? T('perk.has', perk) : T('perk.will', { role: promo.role, level: P.n('promote.level'), text: perk.text })) : null, this.friends(P, u), button(T('act.close'), back, 'go', 'statusok'));
   }
   /* stats tick up one at a time */
   async grow(P, u, up, title, note) {

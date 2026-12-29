@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Mudflats at the edge of the sea. tide = the water changes every so many turns, starting low. z tiles are mud at low tide and deep, cold wading at high tide. -->
-<chapter id="4" gift="kindled-wick" floor="6" name="Low Water" theme="shore" music="shore" tile="32" night="4" win="boss" tide="3" goal="Defeat Mother Undertow on the wreck" lose="Wren must not fall" reward="2600" coins="900" stock="kindled-wick comb-salve">
+<!-- Mudflats at the edge of the sea. tide = the water changes every so many turns, starting low. captive = someone caught in a net; grip = who is holding it shut. z tiles are mud at low tide and deep, cold wading at high tide. -->
+<chapter id="4" gift="kindled-wick" floor="6" name="Low Water" theme="shore" music="shore" tile="32" night="4" win="rescue" tide="3" goal="Cut all three ferry folk out of the nets" goalLate="Hurt Mother Undertow until the last net goes slack" lose="Wren must not fall" reward="2600" coins="900" stock="kindled-wick comb-salve">
   <row>####################</row>
   <row>####################</row>
   <row>###eeeeeeeeeeeeee###</row>
@@ -31,6 +31,7 @@
   <prop id="boat" x="4.5" y="24" solid="4,24 5,24"/><prop id="boat" x="14.5" y="7" solid="14,7 15,7"/><prop id="netpole" at="7,23 16,23 12,8 3,14"/><prop id="rock" at="1,5 18,5 7,15 12,16 4,12 15,10 6,20 13,21"/>
   <decor id="shells" at="2,23 10,24 17,24 8,6 5,11 13,14"/><decor id="weed" at="1,22 12,22 5,17 9,19 14,3 6,4"/><decor id="starfish" at="9,22 16,22 14,12 5,15"/><decor id="planks" at="8,4 12,4 7,5 13,6"/><decor id="bones" at="11,25 3,6 16,4 10,17"/>
   <lamp x="3" y="22" lit="1"/><lamp x="16" y="24" lit="1"/><lamp x="9" y="17" lit="0"/><lamp x="4" y="15" lit="0"/><lamp x="13" y="12" lit="0"/><lamp x="7" y="10" lit="0"/><lamp x="5" y="5" lit="0"/><lamp x="14" y="5" lit="0"/>
+  <captive x="6" y="16"/><captive x="15" y="14"/><captive x="12" y="3" grip="undertow"/>
   <chest x="15" y="12" item="storm-axe"/><chest x="3" y="17" item="kindled-wick"/><chest x="17" y="4" item="spyglass"/><chest x="2" y="5" coins="900"/><chest x="16" y="18" item="hearth-kettle"/>
   <shop items="honey-salve comb-salve flare-jar keeper-sabre needle tide-fork hook-spear marsh-dart storm-axe felling-axe hatchet bell-maul pin-bow marsh-bow long-bow chimes salve far-kettle hearth-kettle broth spyglass iron-draught heron-boots kindled-wick"/>
 
@@ -46,11 +47,11 @@
   <event turn="8" scene="again"><unit id="drownling" x="1" y="19" ai="charge" level="8"/><unit id="drownling" x="18" y="14" ai="charge" level="8"/><unit id="drownling" x="10" y="14" ai="charge" level="8"/></event>
 
   <scene id="intro">
-    <line who="corvin">The ferry's gone. So is the ferry house. So, now I look at it, is most of the ferry road.</line>
+    <line who="corvin">The ferry's gone. So is the ferry house. There were three people living in it.</line>
     <line who="isk">It's low tide. You can walk the mud from here to the wreck. For a bit.</line>
     <line who="pell">For how long a bit?</line>
     <line who="isk">Three turns dry, three turns wet. When it comes in, be on sand. The water's cold enough to hurt.</line>
-    <line who="oda">And what are those things lying on the mud, all facing us?</line>
+    <line who="oda">I can see them. Three nets, and somebody sat up in every one. What are those things lying on the mud beside them, all facing us?</line>
   </scene>
   <scene id="rising">
     <line who="isk">Tide's turned! Get up on the sand!</line>
@@ -64,8 +65,32 @@
     <line who="oda">They're not mine to lend. And you can take your hands off that bell.</line>
     <line who="undertow">Hands? Oh, those are not my hands, dear.</line>
   </scene>
+  <scene id="freed.1">
+    <line who="isk">One out. Run for the tower, and don't stop to look at the water!</line>
+    <line who="oda">Their hands are frozen. How long have they been sat out here?</line>
+  </scene>
+  <scene id="freed.2">
+    <line who="wren">That's two. The last one's up by the wreck.</line>
+    <line who="corvin">So is whoever ties the knots.</line>
+  </scene>
+  <scene id="meet.undertow.isk">
+    <line who="undertow">I know your feet. You paddled here once, when you were small. I nearly had you.</line>
+    <line who="isk">I'm never going near the sea again.</line>
+  </scene>
+  <scene id="half.undertow">
+    <line who="undertow">You are pulling. Nobody pulls. They all just get tired, dear, and then they stay.</line>
+    <line who="corvin">The net's gone slack! Somebody get up there and cut that one loose!</line>
+  </scene>
+  <scene id="left">
+    <line who="undertow">Take them, then. I was only keeping them. Somebody ought to.</line>
+    <line who="pell">It's gone under. It's let go of the bell rope.</line>
+  </scene>
+  <scene id="bossdown">
+    <line who="isk">It's sinking. It's waving. Why is it waving?</line>
+    <line who="wren">Never mind that. Get those people out before the water comes back.</line>
+  </scene>
   <scene id="win">
-    <line who="oda">Look, under the nets. They've let go. They're just... sleeping, now. All of them.</line>
+    <line who="oda">That's three. Three blankets, three bowls of soup, and nobody's allowed to say they're fine.</line>
     <line who="wren">The bell's got a maker's mark. A lantern with a line through it. That's Marl's mark. Marl put it on every lamp we ever mended.</line>
     <line who="corvin">Your teacher didn't find the bells, Wren. Your teacher made them.</line>
   </scene>

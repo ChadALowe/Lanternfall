@@ -31,21 +31,25 @@ const mapFight = async (a, b, r) => { for (const s of r.strikes) { const by = [a
 
 /* a street lamp lets go of its shape */
 const unfold = async f => { view.sync(); const v = view.vis.get(f.uid); v.show = true; view.focus(f.x, f.y); play('unmask'); ui.hud(G); await tween(N('unmask.ms'), k => { v.dx = still ? 0 : Math.round(Math.sin(k * Math.PI * N('unmask.shakes')) * N('unmask.px') * (1 - k)); }); v.dx = 0; v.show = false; await ui.toast(T('unmasked', { name: G.base(f).name }), 'fingers'); if (!G.s.unmasked) { G.s.unmasked = true; if (G.ch.scenes.unmask) await ui.talk(G, G.ch.scenes.unmask, xyOf(f)); } };
+/* words a chapter keeps for one moment: a hero meeting a boss they know, or a boss that starts to lose */
+const say = async (id, u) => { if (!G.ch.scenes[id] || G.s.said.includes(id)) return; G.s.said.push(id); await ui.talk(G, G.ch.scenes[id], xyOf(u)); };
 const fight = async (a, b, arm) => {
-  view.marks = {}; ui.panel(); if ([a, b].some(u => G.base(u).boss) && !G.s.seenBoss) { G.s.seenBoss = true; play('bell'); await ui.talk(G, G.ch.scenes.boss, xyOf([a, b].find(u => G.base(u).boss))); }
+  const boss = [a, b].find(u => G.base(u).boss); view.marks = {}; ui.panel(); if (boss && !G.s.seenBoss) { G.s.seenBoss = true; play('bell'); await ui.talk(G, G.ch.scenes.boss, xyOf(boss)); } else if (boss) await say(`meet.${boss.id}.${(boss === a ? b : a).id}`, boss);
   faceTo(a, b); faceTo(b, a); const hpA = a.hp, hpB = b.hp, far = dist(a, b) > 1, r = G.fight(a, b, arm);
   if (prefs.scenes === 'off') { const [ha, hb] = [a.hp, b.hp];[a.hp, b.hp] = [hpA, hpB]; await mapFight(a, b, r);[a.hp, b.hp] = [ha, hb]; } else { clock.speed = prefs.scenes === 'fast' ? N('battle.fast') : 1; $('hud').hidden = true; tune([a, b].some(u => G.base(u).boss) ? 'boss' : 'battle'); await battle.run(a, b, hpA, hpB, r, G.night, far); $('hud').hidden = false; clock.speed = 1; score(); }
   for (const k of r.strikes.filter(q => q.broke && G.unit(q.by)?.side === 'ally')) await ui.toast(T('broke.item', { name: k.broke }), 'shards');
   for (const d of r.dead) { const v = view.vis.get(d.uid); if (v) { view.vis.delete(d.uid); } if (prefs.scenes === 'off') play('fall'); await ui.toast(T('fallen', { name: G.base(d).name })); }
   if (r.born) { await ui.talk(G, G.ch.scenes.change.slice(0, 2)); $('hud').hidden = true; tune('boss', true); await battle.promote(G.look(r.dead.find(d => G.base(d).becomes)), G.look(r.born), true); $('hud').hidden = false; view.sync(); await ui.talk(G, G.ch.scenes.change.slice(2), xyOf(r.born)); }
-  view.sync(); ui.hud(G); if (r.loot) await got(r.loot); if (r.gain && !G.result()) await gained(r.gain);
+  view.sync(); ui.hud(G); if (r.loot) await got(r.loot); if (boss && G.unit(boss.uid) && G.reeling(boss)) { await say(`half.${boss.id}`, boss); ui.hud(G); } if (r.gain && !G.result()) await gained(r.gain);
 };
 const gained = async g => { const u = G.unit(g.uid); if (!u) return; view.float(u.x, u.y, T('xp.gain', { n: g.xp }), S('css.gold')); await wait(N('hold.ms')); if (g.up) await ui.levelUp(G, u, g.up); };
 const got = async l => { play('chest'); if (l.coins) await ui.toast(T('got.coins', { n: l.coins }), 'coins'); else await ui.toast(T(l.packed ? 'got.wagon' : 'got', { name: G.def(l.item).name }), G.def(l.item).icon); };
 
 /* ---------- choosing ---------- */
+/* some chapters change what they ask for part of the way through */
+const late = () => ({ boss: G.side('foe').some(f => G.base(f).ward), escape: G.side('ally').length === 1, rescue: G.aims().some(o => o.uid) }[G.ch.win]);
 const idle = () => {
-  clear(); mode = 'idle'; view.danger = showRange ? G.danger() : null; ui.hud(G); const goal = G.ch.win === 'bell' && G.s.bossDown ? T('goal.bell') : G.ch.goalLate && G.side('foe').some(f => G.base(f).ward) ? G.ch.goalLate : G.ch.goal;
+  clear(); mode = 'idle'; view.danger = showRange ? G.danger() : null; ui.hud(G); const goal = G.ch.win === 'bell' && G.s.bossDown ? T('goal.bell') : G.ch.goalLate && late() ? G.ch.goalLate : G.ch.goal;
   ui.panel('bar', el('p', { class: 'plate goal' }, goal), el('div', { class: 'tools' }, tool('eye', T('act.range'), () => { showRange = !showRange; idle(); }, showRange ? 'on' : '', 'range'), tool('arrow', T('act.nexthero'), nextHero, '', 'nexthero'), tool(G.night ? 'moon' : 'sun', T('end'), askEnd, 'go', 'end')));
 };
 let cycled = 0;
@@ -64,8 +68,8 @@ const arrive = guard(async (path, target, arm) => {
   busy = false; if (target && !w.ambush) { const foe = target.side !== u.side, list = foe ? G.targets(u) : G.patients(u); if (list.includes(target)) { aim(list, list.indexOf(target), arm); return; } } menu();
 });
 const commands = u => {
-  const out = [], add = (id, pic, run, cls = '') => out.push(tool(pic, T(`act.${id}`), run, cls, id)), foes = G.targets(u), sick = G.patients(u), dead = G.base(u).keeper ? G.lampsNear(u, false) : [], chests = G.chestsNear(u), spot = G.visitHere(u);
-  if (G.canRing(u)) add('ring', 'bell', () => ring(), 'go'); if (foes.length) add('attack', G.armsFor(u, u, foes[0])[0].icon, () => aim(foes, 0), 'go'); if (sick.length) add('heal', G.stavesFor(u, u, sick[0])[0].icon, () => aim(sick, 0), 'go'); if (dead.length) add('lamp', 'lantern', () => light(dead[0]), 'go'); if (chests.length) add('open', 'chest', () => open(chests[0]), 'go'); if (spot >= 0) add('visit', 'door', () => visit(spot), 'go');
+  const out = [], add = (id, pic, run, cls = '') => out.push(tool(pic, T(`act.${id}`), run, cls, id)), foes = G.targets(u), sick = G.patients(u), dead = G.base(u).keeper ? G.lampsNear(u, false) : [], chests = G.chestsNear(u), nets = G.captivesNear(u), spot = G.visitHere(u);
+  if (G.canRing(u)) add('ring', 'bell', () => ring(), 'go'); if (G.canLeave(u)) add('climb', 'rungs', () => climb(), 'go'); if (nets.length) add('free', 'net', () => free(nets[0]), 'go'); if (foes.length) add('attack', G.armsFor(u, u, foes[0])[0].icon, () => aim(foes, 0), 'go'); if (sick.length) add('heal', G.stavesFor(u, u, sick[0])[0].icon, () => aim(sick, 0), 'go'); if (dead.length) add('lamp', 'lantern', () => light(dead[0]), 'go'); if (chests.length) add('open', 'chest', () => open(chests[0]), 'go'); if (spot >= 0) add('visit', 'door', () => visit(spot), 'go');
   add('items', 'satchel', () => bag(null)); if (G.friends(u).length) add('trade', 'swap', () => trade(0)); add('wait', 'glass', () => finish()); if (undo) add('undo', 'undo', back); return out;
 };
 const menu = () => { const u = sel; mode = 'menu'; aimAt = null; view.marks = { cursor: xyOf(u), targets: G.targets(u).map(xyOf) }; ui.panel('paper', ui.unit(G, u), el('div', { class: 'grid' }, commands(u))); view.ensure(u.x, u.y); };
@@ -85,6 +89,8 @@ const light = act(async (u, l) => { coach.did('light'); faceTo(u, l); const gain
 const open = act(async (u, c) => { coach.did('open'); faceTo(u, c); await got(G.openChest(u, c.i)); });
 const visit = act(async (u, i) => { coach.did('visit'); const v = G.visit(u, i); await ui.talk(G, G.ch.scenes[v.scene], xyOf(u)); await got(v); });
 const ring = act(async () => { G.s.rung = true; play('bell'); await wait(N('hold.ms')); });
+const free = act(async (u, c) => { faceTo(u, c); const gain = G.free(u, c.i), left = G.s.freed.filter(f => !f).length; play('break'); ui.hud(G); ui.toast(T(left ? 'freed' : 'freed.all', { n: left }), 'net'); await wait(N('hold.ms')); await gained(gain); if (left) await say(`freed.${G.s.freed.length - left}`, u); });
+const climb = act(async u => { const v = view.vis.get(u.uid); play('step'); await tween(N('climb.ms'), k => { v.dy = -Math.round(k * N('climb.px')); }); G.leave(u); view.sync(); ui.hud(G); ui.toast(T('climbed', { name: G.base(u).name }), 'rungs'); });
 const finish = act(async () => { coach.did('wait'); });
 const done = async u => { if (G.unit(u.uid)) u.done = true; clear(); if (await over()) return; save(); if (G.side('ally').every(a => a.done)) await foeTurn(); else { busy = false; idle(); } };
 
@@ -128,8 +134,8 @@ const askEnd = () => { if (busy || mode === 'title') return; const left = G.side
 let bossSeenDown = false, drilled = [];
 const over = async () => {
   const r = G.result(); if (!r) { if (G.s.bossDown && !bossSeenDown) { bossSeenDown = true; if (G.ch.scenes.bossdown) await ui.talk(G, G.ch.scenes.bossdown, G.ch.bell[0]); } return false; }
-  busy = true; clear(); view.danger = null; ui.panel(); mode = 'over'; if (r === 'win') { if (G.ch.win === 'dawn' || !chapters[chapter + 1]) { play('dawn'); tween(N('dawn.ms'), k => { view.sun = ease(k); }); await ui.banner(T('phase.dawn'), 'ally'); } G.s.lamps.forEach(l => { l.lit = true; }); ui.hud(G); play('lamp'); const c = G.ch.win === 'bell' ? G.ch.bell[0] : xyOf(G.ch.lamps[0]); view.focus(...c); }
-  const lit = G.s.lamps.filter(l => l.lit && !l.fake).length, more = r === 'win' && chapters[chapter + 1], s = G.s; await ui.talk(G, G.ch.scenes[r]); if (r === 'win' && !more) { await finale(); return true; } tune(r, true); if (r === 'win') party = G.carry(); if (more) { chapter += 1; drilled = G.drill(party, more.floor); reached(chapter); keep('camp'); } else if (r !== 'win') keep('start');
+  busy = true; clear(); view.danger = null; ui.panel(); mode = 'over'; if (r === 'win') { if (G.ch.win === 'dawn' || !chapters[chapter + 1]) { play('dawn'); tween(N('dawn.ms'), k => { view.sun = ease(k); }); await ui.banner(T('phase.dawn'), 'ally'); } G.s.lamps.forEach(l => { l.lit = true; }); ui.hud(G); play('lamp'); const c = G.ch.bell[0] || G.ch.exits[0] || xyOf(G.ch.lamps[0]); view.focus(...c); }
+  const lit = G.s.lamps.filter(l => l.lit && !l.fake).length, more = r === 'win' && chapters[chapter + 1], s = G.s; if (r === 'win' && G.boss()) await say('left', G.boss()); await ui.talk(G, G.ch.scenes[r]); if (r === 'win' && !more) { await finale(); return true; } tune(r, true); if (r === 'win') party = G.carry(); if (more) { chapter += 1; drilled = G.drill(party, more.floor); reached(chapter); keep('camp'); } else if (r !== 'win') keep('start');
   const lines = [T('over.turns', { n: s.turn }), r === 'win' ? T(G.ch.gift ? 'over.gift' : 'over.reward', { n: G.ch.reward, item: G.ch.gift && G.def(G.ch.gift).name }) : T('over.lamps', { lit, all: s.lamps.filter(l => !l.fake).length }), s.fallen.length ? T(r === 'win' && s.mode === 'gentle' ? 'over.back' : 'over.fallen', { names: s.fallen.map(f => rules.units[f].name).join(', ') }) : T('over.nofallen')];
   ui.modal(`over ${r}`, el('h2', {}, T(r === 'win' ? 'win.title' : 'lose.title', { name: G.ch.name })), ...lines.map(l => el('p', {}, l)), button(T(more ? 'over.camp' : 'over.retry'), () => { ui.close(); if (more) toCamp(true); else start(null); }, 'go', 'again')); return true;
 };
@@ -163,7 +169,7 @@ const sureGone = (o, what, run, back) => ui.modal('sure', el('h2', {}, T(`slot.$
 const place = run => { const free = saves.free(); if (free) { saves.use(free.n); run(); return; } ui.modal('slots', el('h2', {}, T('slot.full')), el('p', { class: 'note' }, T('slot.full.text')), el('div', { class: 'list' }, saves.all().map(o => slotRow(o, () => sureGone(o, 'replace', () => { saves.use(o.n); run(); }, () => place(run))))), button(T('act.back'), () => ui.close(), 'low', 'slotsback')); };
 const openSlots = () => ui.modal('slots', el('h2', {}, T('title.slots')), el('div', { class: 'list' }, saves.all().map(o => el('div', { class: 'slot' }, slotRow(o, o.state === 'used' ? () => { unlock(); ui.close(); resume(o); } : null), o.state === 'empty' ? null : button(T('slot.erase'), () => sureGone(o, 'erase', () => { saves.erase(o.n); title(); if (saves.kept().length) openSlots(); else ui.close(); }, openSlots), 'low', `erase-${o.n}`)))), button(T('act.back'), () => ui.close(), 'go', 'slotsback'));
 /* any chapter can be opened with a party made ready for it */
-const ready = (i, m) => { const c = chapters[i]; if (!i) return { mode: m, coins: 0, stock: [], taught: [] }; return { ...readyParty(rules, c.ready, m), coins: c.coins, stock: c.stock.split(' ').map(id => ({ id, uses: rules.items[id].uses })) }; };
+const ready = (i, m) => { const c = chapters[i]; if (!i) return { mode: m, coins: 0, stock: [], taught: [] }; return { ...readyParty(rules, c.ready, m, i), coins: c.coins, stock: c.stock.split(' ').map(id => ({ id, uses: rules.items[id].uses })) }; };
 const pickChapter = () => ui.modal('chapters', el('h2', {}, T('title.skip')), el('p', { class: 'note' }, T('title.skip.text')), el('div', { class: 'list' }, chapters.map((c, i) => button([el('span', { class: 'num' }, String(c.id)), el('span', { class: 'what' }, el('b', {}, c.name), el('small', {}, c.goal)), i <= (prefs.reached || 0) ? icon('lantern') : icon('deadlamp')], () => begin(i, m => ready(i, m)), 'item', `chapter-${c.id}`))), button(T('act.back'), () => ui.close(), 'low', 'chaptersback'));
 const title = () => {
   const last = saves.latest(), kept = saves.kept(), box = $('titlebox'); mode = 'title'; G = null; view.hint = null; tune('title'); $('hud').hidden = true; ui.panel(); $('title').hidden = false;
@@ -187,6 +193,7 @@ const tips = (open = true) => { if (!open || busy || !G) { coach.hide(); return;
 
 /* ---------- input ---------- */
 const nearest = (goal, ok = () => true) => G.stops(sel, plan.reach).filter(s => !(G.unitAt(s.x, s.y) && G.unitAt(s.x, s.y) !== sel) && ok(s) && goal(s)).sort((a, b) => a.cost - b.cost);
+const held = (x, y) => { const i = G.captiveAt(x, y); return i >= 0 && !G.s.freed[i]; };      // somebody still under a net
 const walkTo = (s, target, arm) => { play('tap'); arrive(G.path(plan.reach, s.x, s.y), target, arm); };
 const tap = (x, y) => {
   if (battle.on) { clock.speed = N('battle.skip'); return; } if (busy || !G || !G.inside(x, y) || ['title', 'over', 'foe', 'camp', 'bag', 'trade'].includes(mode)) return; const u = G.unitAt(x, y), shown = u && G.seen(u) ? u : null;
@@ -196,12 +203,12 @@ const tap = (x, y) => {
     if (shown === sel) { arrive([]); return; }
     if (shown && shown.side !== sel.side) { const best = nearest(s => G.armsFor(sel, s, shown).length).flatMap(s => G.armsFor(sel, s, shown).map(w => ({ s, w, v: G.value(sel, shown, s, w) }))).sort((a, b) => b.v - a.v || a.s.cost - b.s.cost)[0]; if (best) { walkTo(best.s, shown, best.w.i); return; } }
     if (shown && shown.side === sel.side && shown.hp < shown.max) { const s = nearest(q => G.stavesFor(sel, q, shown).length)[0]; if (s) { walkTo(s, shown); return; } }
-    const chest = G.chestAt(x, y), lamp = G.lampAt(x, y); if ((chest >= 0 && !G.s.chests[chest]) || (lamp && !lamp.lit && G.base(sel).keeper)) { const s = nearest(q => dist(q, { x, y }) === 1)[0]; if (s) { walkTo(s); return; } }
+    const chest = G.chestAt(x, y), lamp = G.lampAt(x, y); if ((chest >= 0 && !G.s.chests[chest]) || (lamp && !lamp.lit && G.base(sel).keeper) || held(x, y)) { const s = nearest(q => dist(q, { x, y }) === 1)[0]; if (s) { walkTo(s); return; } }
     if (plan.stops.has(at(x, y)) && !shown) { walkTo({ x, y }); return; }
   }
   if (shown && shown.side === 'ally' && !shown.done) { play('tap'); select(shown); return; }
   idle(); view.marks.cursor = [x, y]; if (shown) { if (shown.side === 'foe') { const w = G.arms(shown); view.marks.hit = G.threat(shown, w, shown.ai === 'hold' ? [shown] : undefined); } mode = 'look'; ui.panel('paper', ui.unit(G, shown), shown.drop ? el('p', { class: 'note' }, T('drops', { name: G.def(shown.drop).name })) : null, el('div', { class: 'row' }, button(T('act.back'), idle, 'low', 'back'), button(T('act.status'), () => ui.status(G, shown, () => ui.close()), '', 'status'))); return; }
-  const l = G.lampAt(x, y), c = G.chestAt(x, y), goal = document.querySelector('.goal'); if (goal) goal.textContent = l ? T(l.fake ? 'lamp.fake' : G.ch.lamps[l.id].guard ? (l.lit ? 'hearth.lit' : 'hearth.out') : l.lit ? 'lamp.lit' : 'lamp.out') : c >= 0 ? T(G.s.chests[c] ? 'chest.empty' : 'chest.full') : G.ch.visits.some((v, i) => v.x === x && v.y === y && !G.s.visits[i]) ? T('visit.here') : G.open(x, y) ? T('terrain.line', G.terrain(x, y)) : T('terrain.solid');
+  const l = G.lampAt(x, y), c = G.chestAt(x, y), goal = document.querySelector('.goal'); if (goal) goal.textContent = l ? T(l.fake ? 'lamp.fake' : G.ch.lamps[l.id].guard ? (l.lit ? 'hearth.lit' : 'hearth.out') : l.lit ? 'lamp.lit' : 'lamp.out') : c >= 0 ? T(G.s.chests[c] ? 'chest.empty' : 'chest.full') : G.ch.visits.some((v, i) => v.x === x && v.y === y && !G.s.visits[i]) ? T('visit.here') : held(x, y) ? T(G.gripped(G.ch.captives[G.captiveAt(x, y)]) ? 'net.held' : 'net.here') : G.exitAt(x, y) ? T('exit.here') : G.open(x, y) ? T('terrain.line', G.terrain(x, y)) : T('terrain.solid');
 };
 /* one step back, the same for Escape and for a phone's Back button; false when there is nowhere left to go */
 const goBack = () => {

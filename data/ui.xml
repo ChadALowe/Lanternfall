@@ -137,6 +137,25 @@
   <text name="act.open">Open</text>
   <text name="act.visit">Visit</text>
   <text name="act.ring">Silence</text>
+  <text name="act.free">Cut free</text>
+  <text name="act.climb">Climb out</text>
+  <text name="freed">Cut free. {n} still in the nets</text>
+  <text name="freed.all">That's everyone out of the nets</text>
+  <text name="climbed">{name} is up the ladder</text>
+  <text name="net.here">Somebody is caught in this net. Stand beside it to cut them free.</text>
+  <text name="net.held">This net is held tight. Bring Mother Undertow below half health and it goes slack.</text>
+  <text name="exit.here">The way out. Heroes who stop here can climb, and Wren climbs last.</text>
+  <text name="nets.in">Still caught in nets: {n}</text>
+  <text name="out.in">Still to climb out: {n}</text>
+  <text name="bond.fire">By the fire</text>
+  <text name="bond.pair">{a} and {b}</text>
+  <text name="bond.talk">have something to talk about</text>
+  <text name="bond.more">Still waiting to talk: {n} more</text>
+  <text name="bond.up">{a} and {b} are {rank} now: +{hit} to hit and dodge side by side</text>
+  <text name="bond.up.more">{a} and {b} are {rank} now: +{hit} to hit and dodge, +{damage} damage</text>
+  <text name="bond.gives">{rank}. +{hit} to hit and dodge within {n} tiles</text>
+  <text name="bond.gives.more">{rank}. +{hit} to hit and dodge, +{damage} damage within {n} tiles</text>
+  <text name="note.pal">{name} is close by: +{hit} to hit</text>
   <text name="act.items">Items</text>
   <text name="act.trade">Trade</text>
   <text name="act.more">Other</text>
@@ -242,6 +261,7 @@
   <text name="ending.2">Lanternfall is an original story. Every figure, tile, tune and monster in it was made for this game.</text>
   <text name="ending.3">Thank you for keeping the light.</text>
   <text name="how.9">Lamps that hum are not lamps. Tap one to listen before you walk past it.</text>
+  <text name="how.10">Heroes who end turns side by side become friends. Hear them out by the fire in camp, and they fight better together.</text>
   <text name="how.8">If Wren falls, the chapter is lost.</text>
   <key name="css.sky" value="#232044"/><key name="css.ground" value="#10272d"/><key name="css.panel" value="#14343a"/><key name="css.raise" value="#1d474c"/>
   <key name="css.ink" value="#f6ead0"/><key name="css.soft" value="#a9c4bd"/><key name="css.accent" value="#c25445"/><key name="css.accentInk" value="#fff6e4"/>
@@ -250,7 +270,7 @@
   <key name="css.foeDeep" value="#6f4aa8"/><key name="css.outline" value="#120c1a"/><key name="css.veil" value="rgba(12,18,28,.62)"/><key name="css.sheet" value="#e6d5ae"/><key name="css.pen" value="#2a1b2c"/><key name="css.penSoft" value="#6d5250"/><key name="css.penGood" value="#1f6b63"/><key name="css.penBad" value="#a3323a"/><key name="css.rule" value="#c4ad86"/><key name="css.wear" value="#c98a2c"/>
   <!-- saves: slot n is kept under save.prefix + n. Volumes run from 0 to volume.max; volume.start is the level the sounds were mixed at. -->
   <key name="save.prefix" value="lanternfall.save."/><key name="save.slots" value="3"/><key name="prefs.key" value="lanternfall.prefs"/>
-  <key name="volume.max" value="10"/><key name="volume.start" value="8"/><key name="volume.curve" value="1.6"/><key name="tip.gap" value="8"/><key name="map.hintY" value="52"/>
+  <key name="volume.max" value="10"/><key name="volume.start" value="8"/><key name="volume.curve" value="1.6"/><key name="tip.gap" value="8"/><key name="climb.ms" value="620"/><key name="climb.px" value="46"/><key name="map.hintY" value="52"/>
   <!-- buzzes go with the sound of the same id: ms is on, off, on for a browser, style is for the phone app -->
   <buzz id="crit" ms="35 40 60" style="HEAVY"/><buzz id="fall" ms="70" style="HEAVY"/><buzz id="unmask" ms="25 35 25 35 60" style="HEAVY"/><buzz id="break" ms="30" style="MEDIUM"/><buzz id="bell" ms="45" style="MEDIUM"/><buzz id="lamp" ms="15" style="LIGHT"/>
   <key name="chapters" value="chapter1 chapter2 chapter3 chapter4 chapter5 chapter6 chapter7 chapter8"/><key name="sprites" value="sprites sprites_a sprites_b sprites_places"/><key name="ui.small" value="1.34"/><key name="ui.large" value="1.5"/><key name="wear.low" value="0.34"/><key name="level.tickMs" value="190"/><key name="camp.step" value="54"/><key name="camp.height" value="150"/>
@@ -283,7 +303,7 @@
   <sprite id="post" ox="20" oy="62"/><sprite id="post_off" ox="20" oy="62"/><sprite id="oak" ox="30" oy="64"/><sprite id="maple" ox="30" oy="64"/>
   <sprite id="brazier" ox="20" oy="62"/><sprite id="brazier_off" ox="20" oy="62"/><sprite id="chest" ox="20" oy="58"/><sprite id="chest_open" ox="20" oy="58"/><sprite id="pillar" ox="20" oy="60"/><sprite id="pew" ox="56" oy="82"/><sprite id="organ" ox="56" oy="150"/>
   <sprite id="house" ox="56" oy="84"/><sprite id="house_dark" ox="56" oy="82"/><sprite id="boat" ox="56" oy="78"/><sprite id="press" ox="56" oy="80"/><sprite id="winch" ox="56" oy="80"/><sprite id="shelf" ox="56" oy="80"/><sprite id="table" ox="56" oy="76"/><sprite id="bellhouse" ox="56" oy="150"/><sprite id="wreck" ox="56" oy="150"/><sprite id="greatlamp" ox="56" oy="150"/>
-  <sprite id="well" ox="20" oy="64"/><sprite id="netpole" ox="20" oy="62"/><sprite id="rock" ox="20" oy="64"/><sprite id="waxtree" ox="20" oy="64"/><sprite id="waxtree2" ox="20" oy="63"/><sprite id="hive" ox="20" oy="64"/><sprite id="cocoon" ox="20" oy="63"/><sprite id="stalagmite" ox="20" oy="64"/><sprite id="mirror" ox="20" oy="63"/><sprite id="statue" ox="20" oy="64"/><sprite id="candelabra" ox="20" oy="64"/><sprite id="candelabra_off" ox="20" oy="64"/><sprite id="beacon" ox="20" oy="65"/><sprite id="beacon_off" ox="20" oy="65"/><sprite id="hearth" ox="20" oy="66" lightX="0" lightY="39"/><sprite id="hearth_off" ox="20" oy="66"/>
+  <sprite id="well" ox="20" oy="64"/><sprite id="netpole" ox="20" oy="62"/><sprite id="captive" ox="20" oy="62"/><sprite id="captive_off" ox="20" oy="62"/><sprite id="ladder" ox="20" oy="60"/><sprite id="rock" ox="20" oy="64"/><sprite id="waxtree" ox="20" oy="64"/><sprite id="waxtree2" ox="20" oy="63"/><sprite id="hive" ox="20" oy="64"/><sprite id="cocoon" ox="20" oy="63"/><sprite id="stalagmite" ox="20" oy="64"/><sprite id="mirror" ox="20" oy="63"/><sprite id="statue" ox="20" oy="64"/><sprite id="candelabra" ox="20" oy="64"/><sprite id="candelabra_off" ox="20" oy="64"/><sprite id="beacon" ox="20" oy="65"/><sprite id="beacon_off" ox="20" oy="65"/><sprite id="hearth" ox="20" oy="66" lightX="0" lightY="39"/><sprite id="hearth_off" ox="20" oy="66"/>
   <!-- where a figure's shot begins, in front of its feet and above the ground; anyone not listed uses battle.arrowFrom and battle.arrowY -->
   <launch id="pell" x="39" y="-93"/><launch id="pell2" x="39" y="-93"/><launch id="facewearer" x="53" y="-65"/><launch id="aye" x="60" y="-65"/><launch id="hollow" x="65" y="-40"/>
   <theme id="fen" tiles="tiles" bg="battle_bg" lamp="post" lampX="9" lampY="37" dusk="#b09ab8" night="#5a64a4" battle="#7f86bd" decorOrder="flowers stones lily reeds steps"/>
@@ -298,7 +318,7 @@
   <sheet id="bust" x="22" y="16" w="80" h="80"/><sheet id="token" x="4" y="6" w="40" h="40"/><sheet id="portrait" w="120" h="128"/><sheet id="digits" w="14" h="18"/><sheet id="spark" w="64" h="64"/>
   <atlas grass="0" path="1" tall="2" water="3" waterFrames="4" pathFull="7" waterFull="8" decor="12" variants="16" wallTop="13" wallFace="14"/>
 
-  <icons size="24" order="sabre brand needle spear dart pike axe hatchet maul bow longbow kettle farkettle jar flare wick draught coins satchel lantern deadlamp chest glass bell book eye arrow undo swap door sun moon boot shards gsnuffer lamppost deadbell spade hymnal waxbow sabre2 fork stormaxe pinbow chimes carol hearthkettle comb whetstone spyglass broth fingers facelamp teeth anchor shears handbell dust tongue greatsword blackflame eye2 note sunrise tide twin mothicon echo ward hearthicon"/>
+  <icons size="24" order="sabre brand needle spear dart pike axe hatchet maul bow longbow kettle farkettle jar flare wick draught coins satchel lantern deadlamp chest glass bell book eye arrow undo swap door sun moon boot shards gsnuffer lamppost deadbell spade hymnal waxbow sabre2 fork stormaxe pinbow chimes carol hearthkettle comb whetstone spyglass broth fingers facelamp teeth anchor shears handbell dust tongue greatsword blackflame eye2 note sunrise tide twin mothicon echo ward hearthicon heart net rungs"/>
   <skin id="paper" x="0" y="0" w="24" h="24" slice="8"/><skin id="plate" x="24" y="0" w="24" h="24" slice="8"/><skin id="plate_foe" x="48" y="0" w="24" h="24" slice="8"/><skin id="card" x="72" y="0" w="16" h="16" slice="5"/><skin id="card_on" x="88" y="0" w="16" h="16" slice="5"/><skin id="button" x="104" y="0" w="16" h="16" slice="5"/><skin id="button_go" x="120" y="0" w="16" h="16" slice="5"/><skin id="button_low" x="136" y="0" w="16" h="16" slice="5"/><skin id="button_in" x="152" y="0" w="16" h="16" slice="5"/><skin id="moth" x="72" y="16" w="32" h="10" slice="0"/><skin id="lit" x="104" y="16" w="8" h="10" slice="0"/><skin id="out" x="112" y="16" w="8" h="10" slice="0"/><skin id="up" x="120" y="16" w="8" h="9" slice="0"/><skin id="down" x="128" y="16" w="8" h="9" slice="0"/><skin id="loot" x="136" y="16" w="8" h="7" slice="0"/>
 
   <sfx id="tap" wave="square" from="520" to="620" ms="45" gain="0.05"/><sfx id="step" wave="triangle" from="150" to="90" ms="50" gain="0.10"/><sfx id="swing" noise="1" from="2600" to="500" ms="150" gain="0.10"/>

@@ -1,6 +1,6 @@
 # Lanternfall
 
-An original turn-based tactics game in pixel art, for phones first. Eight chapters tell a complete story, from the first dead lamp to the last bell. Weapons wear out and break, heroes can be promoted, there is a camp with a shop between chapters, and every chapter has its own twist: false lamps, tides, twins that won't stay down, moths, mirrors. The music and every sound are made in the browser from notes in an XML file.
+An original turn-based tactics game in pixel art, for phones first. Eight chapters tell a complete story, from the first dead lamp to the last bell. Weapons wear out and break, heroes can be promoted, there is a camp with a shop between chapters, and every chapter has its own twist: false lamps, a rescue against the tide, twins that won't stay down, an escape from the moths, mirrors. Heroes who fight side by side become friends: hear them out by the fire in camp, and they fight better together. The music and every sound are made in the browser from notes in an XML file.
 
 ## Play it locally
 
@@ -45,6 +45,7 @@ node test/browser/play.cjs phone      # Chapter 1 walkthrough: phone, small, lan
 node test/browser/camp.cjs phone      # camp, promotion, shop, the new foes
 node test/browser/end.cjs phone       # Chapter 2 events and ending
 node test/browser/soak.cjs 1 5 off    # plays a whole chapter: chapter (0 to 7), seed, battle scenes (full, fast or off)
+node test/browser/bonds.cjs phone     # the fireside, friends in a fight, the rescue and the escape
 node test/browser/tour.cjs 6 phone    # photographs a chapter and a fight with each of its foes
 node test/browser/chain.cjs phone 1 8 # one party through every chapter and every camp
 node test/browser/music.cjs           # measures every tune and plays every sound
@@ -54,6 +55,12 @@ node test/browser/extra.cjs old       # old (first-release save), lose or input
 ## Adding a chapter
 
 Copy a `data/chapterN.xml`, give it a new `id`, and add its name to the `chapters` key in `data/ui.xml`. `npm test` checks that the map holds together: nothing buried in a wall, everything within reach, every name real.
+
+A chapter is won by its `win` value: `boss` (defeat the boss), `bell` (reach the bell), `dawn` (hold out), `rescue` (cut every `<captive>` free; `grip` names a boss who holds one net shut until badly hurt) or `escape` (everyone climbs out at an `exits` tile, the lantern keeper last).
+
+## Friendships and boss lines
+
+Friendships live in `data/bonds.xml`: how fast they grow, what each rank gives, and the two talks for each pair. A scene called `meet.<boss>.<hero>` in a chapter plays the first time that hero fights that boss, and `half.<boss>` plays when the boss drops to half health.
 
 ## Font
 

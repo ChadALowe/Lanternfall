@@ -118,8 +118,16 @@ def hearthicon(P, S):
     P([(2, 22), (2, 9), (5, 5.4), (19, 5.4), (22, 9), (22, 22)], 'stone', 2, True, False); P([(2, 22), (2, 9), (5, 5.4), (8, 5.4), (5.4, 10), (5.4, 22)], 'stone', 3, False, False); S([(1.4, 5), (22.6, 5)], (3.2, 3.2), 'stone', 4, True); S([(14, 5.8), (22.4, 5.8)], (1.2, 1.2), 'stone', 2, clip=['stone']); [S(a, (.8, .8), 'stone', 1, clip=['stone']) for a in ([(2, 12.6), (6, 12.6)], [(18, 12.6), (22, 12.6)], [(2, 17), (6, 17)], [(18, 17), (22, 17)])]
     P([(6, 22), (6, 13), (8.6, 9.6), (15.4, 9.6), (18, 13), (18, 22)], 'ink', 0, True); S([(7.4, 21), (16.6, 19.4)], (2, 2), 'leather', 3, True); S([(7.4, 19.4), (16.6, 21)], (2, 2), 'leather', 2, True); flame(P, 12, 19.4, 1.14)
 
+def heart(P, S): P([(12, 21), (3.4, 12), (3, 7.4), (6, 4.2), (9.6, 4.4), (12, 7.4), (14.4, 4.4), (18, 4.2), (21, 7.4), (20.6, 12)], 'coat', 3, True); P([(12, 21), (20.6, 12), (21, 7.4), (19.4, 5.4), (18.4, 10.6), (13, 17)], 'coat', 2); P([(5, 10.4), (5, 7.6), (7, 6), (9, 6.4), (7.4, 8.4)], 'coat', 4); flame(P, 12, 16.4, .72)
+def net(P, S):
+    P([(3.4, 5), (20.6, 5), (18.6, 15.6), (12, 21), (5.4, 15.6)], 'kelp', 1, True)
+    for a, b in (((4.4, 9), (12, 20)), ((6.4, 5.4), (16.6, 17)), ((12, 5.4), (18.6, 13.4)), ((19.6, 9), (12, 20)), ((17.6, 5.4), (7.4, 17)), ((12, 5.4), (5.4, 13.4))): S([a, b], (1.3, 1.3), 'moss', 4)
+    S([(3, 5), (21, 5)], (2.2, 2.2), 'linen', 3, True); [disc(P, x, 5, 1.9, ramp=r, l=3) for x, r in ((4, 'coat'), (12, 'scarf'), (20, 'coat'))]
+def rungs(P, S):
+    [S([(5.4, y), (18.6, y)], (2.6, 2.6), 'umber', 3, True) for y in (6, 11.6, 17.2)]; [S([(x, 1.8), (x + .6, 12), (x, 22.2)], (2.2, 2.2, 2.2), 'linen', 3, True) for x in (7.2, 16.4)]; [S([(x - .5, 2.4), (x + .1, 12), (x - .5, 21.6)], (.8, .8, .8), 'linen', 4, clip=['linen']) for x in (7.2, 16.4)]
+
 NAMES = ('sabre2 fork stormaxe pinbow chimes carol hearthkettle comb whetstone spyglass broth fingers facelamp teeth anchor shears handbell dust tongue greatsword blackflame eye2 '
-         'note sunrise tide twin mothicon echo ward hearthicon').split()
+         'note sunrise tide twin mothicon echo ward hearthicon heart net rungs').split()
 def draw(n): L = Layer(N, N); globals()[n](L.poly, L.stroke); return vote(L)[0]
 if __name__ == '__main__':
     ims = [Image.fromarray(draw(n)) for n in NAMES]; cols, z = 10, 8; rows = -(-len(ims)//cols); out = Image.new('RGBA', (cols*28*z, rows*28*z*2))

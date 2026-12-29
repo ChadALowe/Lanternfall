@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- An old mine full of cocoons. Moths fly over the drops, go for lit lamps, and can only see heroes who stand in the light. -->
-<chapter id="6" gift="kindled-wick" floor="8" name="What the Moths Want" theme="mine" music="mine" tile="32" night="1" win="boss" goal="Defeat the Patient One. Moths can't see you in the dark." lose="Wren must not fall" reward="3000" coins="1200" stock="kindled-wick comb-salve">
+<!-- An old mine full of cocoons. Moths fly over the drops, go for lit lamps, and can only see heroes who stand in the light. exits = tiles with a ladder out; the keeper climbs last. -->
+<chapter id="6" gift="kindled-wick" floor="8" name="What the Moths Want" theme="mine" music="mine" tile="32" night="1" win="escape" exits="8,1 11,1" goal="Get everyone up a ladder. Moths can't see you in the dark." goalLate="Everyone else is up. Now Wren" lose="Wren must not fall" reward="3000" coins="1200" stock="kindled-wick comb-salve">
   <row>####################</row>
   <row>#######kkkkkk#######</row>
   <row>#######kkkkkk#######</row>
@@ -27,6 +27,7 @@
   <row>#######kkaakkk######</row>
   <row>#######kkaakkk######</row>
   <row>#######kkkkkkk######</row>
+  <prop id="ladder" x="8" y="1" solid="" light="1"/><prop id="ladder" x="11" y="1" solid="" light="1"/>
   <prop id="winch" x="5" y="10" solid="4,9 5,9 6,9 4,10 5,10 6,10"/>
   <prop id="cocoon" at="3,11 16,11 8,4 11,4 6,16 13,16 4,6"/><prop id="stalagmite" at="7,9 12,9 3,19 16,19 7,23 13,21 15,6 2,14"/>
   <decor id="moths" at="8,10 11,15 5,15 14,8 9,2 10,22"/><decor id="cocoons" at="4,8 15,8 2,9 17,14 13,3 6,3"/><decor id="rails" at="6,19 7,19 8,19 12,20"/><decor id="lantern_bits" at="8,24 12,18 4,20 14,15"/><decor id="dust" at="10,5 9,8 5,20 15,16 11,12"/>
@@ -37,33 +38,54 @@
   <ready id="wren" level="9" items="keeper-sabre ember-brand comb-salve" tier="1"/><ready id="bramwell" level="10" items="tide-fork gate-pike marsh-dart comb-salve" tier="1"/><ready id="isk" level="9" items="pin-bow pin-bow long-bow honey-salve" tier="1"/><ready id="oda" level="9" items="hearth-kettle far-kettle honey-salve" tier="1"/><ready id="corvin" level="10" items="storm-axe bell-maul hatchet comb-salve" tier="1"/><ready id="pell" level="9" items="carol chimes honey-salve" tier="1"/><ready id="dollop" level="9" items="warm-post comb-salve"/>
 
   <deploy at="9,24 10,24 9,23 10,23 11,23 8,25 11,25 10,25"/>
-  <unit id="gloamoth" x="5" y="17" ai="snuff"/><unit id="gloamoth" x="14" y="17" ai="snuff"/><unit id="gloamoth" x="6" y="12" ai="snuff"/>
+  <unit id="gloamoth" x="4" y="15" ai="snuff"/><unit id="gloamoth" x="15" y="13" ai="snuff"/>
   <unit id="sexton" x="10" y="17" ai="wait" level="11"/><unit id="grafter" x="9" y="13" ai="wait" level="11" drop="comb-salve"/>
   <unit id="gloamoth" x="13" y="12" ai="snuff"/><unit id="lampwight" x="4" y="12" ai="wait" level="11"/><unit id="lampwight" x="14" y="10" ai="wait" level="11" drop="whetstone"/>
   <unit id="chorister" x="10" y="8" ai="wait" level="12"/><unit id="gloamoth" x="7" y="6" ai="snuff"/><unit id="gloamoth" x="12" y="6" ai="snuff"/>
   <unit id="patient" x="10" y="2" ai="hold" drop="broth"/>
 
   <event turn="4" scene="hatch"><unit id="gloamoth" x="3" y="12" ai="snuff"/><unit id="gloamoth" x="16" y="12" ai="snuff"/></event>
-  <event turn="8"><unit id="gloamoth" x="5" y="13" ai="snuff"/><unit id="gloamoth" x="14" y="13" ai="snuff"/></event>
+  <event turn="8" scene="more"><unit id="gloamoth" x="5" y="17" ai="charge"/><unit id="gloamoth" x="14" y="17" ai="charge"/></event>
+  <event turn="12"><unit id="gloamoth" x="5" y="13" ai="charge" level="11"/><unit id="gloamoth" x="14" y="13" ai="charge" level="11"/></event>
+  <event turn="16"><unit id="gloamoth" x="5" y="13" ai="charge" level="12"/><unit id="gloamoth" x="14" y="13" ai="charge" level="12"/></event>
 
   <scene id="intro">
-    <line who="corvin">The hoods wouldn't come down here. Even Vesk wouldn't, and Vesk eats gravel.</line>
+    <line who="corvin">The hoods wouldn't come down here. But there's a shaft at the far end with ladders in it, and it comes out right behind the House of Keepers.</line>
     <line who="isk">Moths. Big as people. They go for anything bright, and they're blind to anything that isn't.</line>
     <line who="wren">So for once, the dark's on our side. Light a lamp and they'll go to the lamp. Stand out of it, and they can't find you.</line>
     <line who="dollop">Dollop is bright.</line>
-    <line who="oda">Yes, pet. You and Wren both. The rest of us will stand somewhere else.</line>
+    <line who="oda">Yes, pet. You and Wren both. The rest of us will stand somewhere else, and Wren goes up last.</line>
   </scene>
   <scene id="hatch">
     <line who="pell">The cocoons are opening. They've got people's faces on. On their wings, I mean. Why have they got faces?</line>
   </scene>
   <scene id="boss">
     <line who="patient">Do not hurry. Nobody who comes here is in a hurry, after a while.</line>
-    <line who="wren">We've got two more bells to stop and a long way to walk.</line>
+    <line who="wren">We're only here for the ladders.</line>
     <line who="patient">I shall wait for you to finish the sentence. And the next one. And the one after that.</line>
   </scene>
+  <scene id="more">
+    <line who="isk">There's more behind us. There's always going to be more behind us. Go. Go up!</line>
+  </scene>
+  <scene id="meet.patient.dollop">
+    <line who="patient">A candle that walks to me. I have waited a very long time for one of those.</line>
+    <line who="dollop">Dollop not snack.</line>
+  </scene>
+  <scene id="half.patient">
+    <line who="patient">That was interesting. I felt that. I shall think about it for a winter or two.</line>
+    <line who="pell">It's leaking dust. There are little faces in the dust.</line>
+  </scene>
+  <scene id="bossdown">
+    <line who="corvin">It's folded its wings up. It's gone back to waiting.</line>
+    <line who="oda">Then let it wait. Everybody up those ladders!</line>
+  </scene>
+  <scene id="left">
+    <line who="patient">Go up, then. It is a long way, and there is only one way back down. I will be here.</line>
+    <line who="isk">Don't answer it. Climb.</line>
+  </scene>
   <scene id="win">
-    <line who="isk">They're flying up the shaft. All of them. There's moonlight up there.</line>
-    <line who="wren">There's writing on the wall, by the bell. It's Marl's hand. "Every lamp we light, it grows. I have seen it. Forgive me."</line>
+    <line who="isk">They came up behind us. All of them. They're not even looking at us. They just wanted the moon.</line>
+    <line who="wren">I took the clapper out of its bell on the way past. There was writing underneath, in Marl's hand. "Every lamp we light, it grows. I have seen it. Forgive me."</line>
     <line who="bramwell">What grows?</line>
   </scene>
   <scene id="lose">
