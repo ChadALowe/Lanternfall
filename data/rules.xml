@@ -118,7 +118,7 @@
   <unit id="wren" name="Wren" role="Lamp keeper" side="ally" wields="sword" items="wick-knife honey-salve" level="1" hp="21" power="6" skill="8" speed="9" defense="4" move="5" growth="75 50 55 60 35" keeper="1"/>
   <unit id="bramwell" name="Bramwell" role="Doorbearer" side="ally" wields="spear" items="hook-spear marsh-dart" level="3" hp="27" power="8" skill="7" speed="5" defense="9" move="4" growth="85 50 35 20 60"/>
   <unit id="isk" name="Isk" role="Poacher" side="ally" wields="bow" items="marsh-bow" level="2" hp="19" power="6" skill="9" speed="8" defense="3" move="5" growth="60 50 65 55 20"/>
-  <unit id="oda" name="Oda" role="Field healer" side="ally" wields="staff" items="salve honey-salve" level="2" hp="19" power="6" skill="5" speed="6" defense="3" move="5" growth="60 60 40 45 25"/>
+  <unit id="oda" name="Oda" role="Field healer" side="ally" wields="staff" items="salve honey-salve" level="2" hp="21" power="6" skill="5" speed="6" defense="4" move="5" growth="75 60 40 50 40"/>
   <unit id="corvin" name="Corvin" role="Deserter" side="ally" wields="axe" items="felling-axe hatchet" level="3" hp="28" power="9" skill="6" speed="7" defense="6" move="5" growth="85 60 35 40 35"/>
   <unit id="pell" name="Pell" role="Bell apprentice" side="ally" wields="song" items="chimes honey-salve" level="5" hp="23" power="8" skill="10" speed="10" defense="4" move="5" growth="55 60 55 55 25"/>
   <!-- glow = carries its own small light -->
@@ -129,7 +129,7 @@
   <unit id="warden" name="Ossel" role="Bellwarden" side="foe" kin="bell" wields="spear" items="deadbell" level="6" hp="34" power="8" skill="8" speed="6" defense="7" move="0" growth="0 0 0 0 0" boss="1" cry="cry.toll"/>
   <unit id="sexton" name="Sexton" role="Gravedigger" side="foe" kin="bell" wields="axe" items="grave-spade" level="5" hp="27" power="7" skill="6" speed="4" defense="9" move="4" growth="0 0 0 0 0" cry="cry.scrape"/>
   <unit id="wickshot" name="Wickshot" role="Wax archer" side="foe" kin="wax" wields="bow" items="wax-bow" level="4" hp="21" power="7" skill="7" speed="7" defense="4" move="5" growth="0 0 0 0 0" cry="cry.whisper"/>
-  <unit id="chorister" name="Chorister" role="Bell singer" side="foe" kin="bell" wields="song" items="dirge" level="5" hp="21" power="6" skill="7" speed="6" defense="3" move="4" growth="0 0 0 0 0" cry="cry.moan"/>
+  <unit id="chorister" name="Chorister" role="Bell singer" side="foe" kin="bell" wields="song" items="dirge" level="5" hp="20" power="5" skill="6" speed="5" defense="3" move="4" growth="0 0 0 0 0" cry="cry.moan"/>
   <unit id="cantor" name="Threnn" role="Drowned cantor" side="foe" kin="bell" wields="song" items="cantata" level="9" hp="42" power="8" skill="9" speed="8" defense="8" move="0" growth="0 0 0 0 0" boss="1" cry="cry.toll"/>
 
   <!-- swims, flies: how it moves. lured: only sees what stands in the light. twin: gets up again unless the other is down.
@@ -145,7 +145,7 @@
   <unit id="patient" name="The Patient One" role="It can wait" side="foe" kin="moth" wields="spear" items="tongue" level="15" hp="62" power="14" skill="13" speed="12" defense="12" move="0" growth="0 0 0 0 0" boss="1" lured="1" cry="cry.wings"/>
   <unit id="vesk" name="Marshal Vesk" role="Commander of the hoods" side="foe" kin="bell" wields="sword" items="greatsword" level="17" hp="64" power="16" skill="14" speed="12" defense="17" move="5" growth="0 0 0 0 0" boss="1" cry="cry.toll"/>
   <unit id="marl" name="Marl" role="Keeper of nothing" side="foe" kin="shade" wields="sword" items="blackflame" level="18" hp="52" power="13" skill="15" speed="15" defense="12" move="5" growth="0 0 0 0 0" boss="1" becomes="hollow"/>
-  <unit id="hollow" name="The Hollow Lamp" role="The last light" side="foe" kin="shade" wields="song" items="hollow-light" level="20" hp="84" power="14" skill="14" speed="11" defense="11" move="0" growth="0 0 0 0 0" boss="1" ward="3" ai="hold" cry="cry.hollow"/>
+  <unit id="hollow" name="The Hollow Lamp" role="The last light" side="foe" kin="shade" wields="song" items="hollow-light" level="20" hp="80" power="13" skill="14" speed="11" defense="11" move="0" growth="0 0 0 0 0" boss="1" ward="3" ai="hold" cry="cry.hollow"/>
   <!-- the pattern every hero's echo is made from -->
   <echo name="{name}'s echo" role="Reflection" kin="shade" cry="cry.mirror"/>
 </rules>

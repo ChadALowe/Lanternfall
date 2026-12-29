@@ -1,8 +1,8 @@
 /* Plays the campaign many times with a plain, cautious player to check difficulty. node test/simulate.js [games] [mode]
-   ONLY=5 plays chapter 5 alone with its stock party. */
+   ONLY=5 plays chapter 5 alone with its stock party. LAST=3 stops after chapter 3. DATA=folder tries another copy of data/. */
 import { Game, Party, dist, readyParty } from '../web/js/rules.js';
 import { rules, chapters } from './load.js';
-const SEEN = {}, ONLY = Number(process.env.ONLY || 0), seedBase = Number(process.env.SEED || 0), games = Number(process.argv[2] || 60), mode = process.argv[3] || 'gentle', T = chapters.map(() => ({ played: 0, win: 0, lose: 0, stall: 0, turns: 0, fallen: {}, broke: 0, levels: {}, swings: 0, promoted: 0, chests: 0, again: 0, stuck: 0 }));
+const SEEN = {}, ONLY = Number(process.env.ONLY || 0), LAST = Number(process.env.LAST || chapters.length), seedBase = Number(process.env.SEED || 0), games = Number(process.argv[2] || 60), mode = process.argv[3] || 'gentle', T = chapters.map(() => ({ played: 0, win: 0, lose: 0, stall: 0, turns: 0, fallen: {}, broke: 0, levels: {}, swings: 0, promoted: 0, chests: 0, again: 0, stuck: 0 }));
 const foeAct = (g, u, t) => { const p = g.plan(u); g.walk(u, p.path); const v = p.act === 'attack' && g.unit(p.target); if (v && g.armsFor(u, u, v).length) { const r = g.fight(u, v, p.arm); t.broke += r.strikes.filter(s => s.broke && s.by === v.uid).length; } else if (p.act === 'snuff') { const l = g.s.lamps[p.lamp]; if (dist(l, u) === 1) l.lit = false; } u.done = true; };
 const hero = (g, u, t) => { act(g, u, t); if (g.unit(u.uid)) g.unmask(u); };
 const act = (g, u, t) => {
@@ -28,7 +28,7 @@ const shop = (p, next) => {
   for (const u of p.roster) { const w = u.items[0]; if (w && w.uses < 12 && u.items.length < 5 && rules.items[w.id].price && p.coins >= rules.items[w.id].price) { p.coins -= rules.items[w.id].price; u.items.push({ id: w.id, uses: rules.items[w.id].uses }); } if (!u.items.some(i => i.id === 'honey-salve') && u.items.length < 5 && p.coins >= 900) { p.coins -= 240; u.items.push({ id: 'honey-salve', uses: 3 }); } } };
 for (let i = 0; i < games; i++) {
   let party = null;
-  for (const [c, ch] of chapters.entries()) {
+  for (const [c, ch] of chapters.slice(0, LAST).entries()) {
     if (ONLY) { if (c !== ONLY - 1) continue; party = ch.ready.length ? { ...readyParty(rules, ch.ready, mode), coins: 1500 } : null; if (party) shop(party, ch); }
     const t = T[c]; let r = null, g; const pack = JSON.stringify(party);
     for (let go = 0; go < 4 && r !== 'win'; go++) { r = null; g = new Game(rules, ch, null, (seedBase + i) * 7919 + 13 + c + go * 101, JSON.parse(pack)); t.played++; if (go) t.again++;

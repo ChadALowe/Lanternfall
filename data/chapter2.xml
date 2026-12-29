@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- A flooded chapel, played from the south door up to the organ. toll = every so many turns the bell puts out the lit brazier nearest the boss. -->
-<chapter gift="kindled-wick" coins="1500" stock="kindled-wick honey-salve" id="2" name="The Drowned Choir" theme="chapel" music="chapel" tile="32" night="1" win="bell" bell="10,3 11,3" toll="4" goal="Defeat Threnn, then silence the bell" lose="Wren must not fall" reward="1800">
+<chapter gift="kindled-wick" coins="1500" stock="kindled-wick honey-salve" floor="4" id="2" name="The Drowned Choir" theme="chapel" music="chapel" tile="32" night="1" win="bell" bell="10,3 11,3" toll="4" goal="Defeat Threnn, then silence the bell" lose="Wren must not fall" reward="1800">
   <row>######################</row>
   <row>######################</row>
   <row>######fffddddfff######</row>
@@ -44,12 +44,12 @@
   <unit id="dripling" x="9" y="17" ai="charge" level="3"/><unit id="dripling" x="12" y="16" ai="charge" level="3"/>
   <unit id="sexton" x="4" y="14" ai="wait"/><unit id="wickshot" x="16" y="14" ai="wait" drop="honey-salve"/>
   <unit id="snuffer" x="6" y="11" ai="snuff" level="3"/><unit id="chorister" x="15" y="12" ai="wait" drop="far-kettle"/>
-  <unit id="hulk" x="10" y="9" ai="wait" level="5"/><unit id="wickshot" x="8" y="6" ai="wait"/><unit id="snuffer" x="17" y="6" ai="snuff" level="3"/>
-  <unit id="sexton" x="12" y="5" ai="wait" drop="bell-maul"/><unit id="chorister" x="9" y="4" ai="wait"/>
+  <unit id="hulk" x="10" y="9" ai="wait"/><unit id="snuffer" x="17" y="6" ai="snuff" level="3"/>
+  <unit id="snuffer" x="12" y="5" ai="wait" level="3" drop="bell-maul"/><unit id="chorister" x="9" y="4" ai="wait"/>
   <unit id="cantor" x="10" y="2" ai="hold" drop="flare-jar"/>
 
   <event turn="4" scene="toll"/>
-  <event turn="7" scene="flank"><unit id="dripling" x="3" y="19" ai="charge" level="3"/><unit id="dripling" x="18" y="19" ai="charge" level="3"/><unit id="snuffer" x="18" y="16" ai="snuff" level="3"/></event>
+  <event turn="8" scene="flank"><unit id="dripling" x="3" y="19" ai="charge" level="3"/><unit id="dripling" x="18" y="19" ai="charge" level="3"/></event>
 
   <scene id="intro">
     <line who="isk">The chapel's been under water since before I was born. So who's singing in it?</line>

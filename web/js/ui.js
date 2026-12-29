@@ -27,8 +27,8 @@ export const bust = (who, look = who) => {
 const speaker = (G, who) => ({ name: G.rules.units[who] ? G.rules.units[who].name : T(`who.${who}`), side: G.rules.units[who] ? G.rules.units[who].side : 'ally' });
 
 export class UI {
-  constructor(view) { this.view = view; }
-  panel(cls, ...kids) { const box = $('panel'), list = kids.flat().filter(Boolean); box.className = cls || ''; box.replaceChildren(...list); box.hidden = !list.length; box.scrollTop = 0; this.measure(box); }
+  constructor(view) { this.view = view; this.changed = () => {}; }
+  panel(cls, ...kids) { const box = $('panel'), list = kids.flat().filter(Boolean); box.className = cls || ''; box.replaceChildren(...list); box.hidden = !list.length; box.scrollTop = 0; this.measure(box); this.changed(list.length > 0); }
   /* tells the camera how much of the screen a panel is covering */
   measure(box) { const r = box.getBoundingClientRect(), side = document.body.classList.contains('dock') && box.id !== 'say'; this.view.inset = r.height ? { r: side ? innerWidth - r.left : 0, b: side ? 0 : innerHeight - r.top } : { r: 0, b: 0 }; }
   meter(u, after = u.hp) { const now = el('i'), left = el('b'), pc = v => `${Math.max(0, v) / u.max * 100}%`; now.style.width = pc(u.hp); left.style.width = pc(after); return el('div', { class: `meter ${u.side}` }, now, left); } // eslint-disable-line no-magic-numbers -- percent

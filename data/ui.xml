@@ -5,6 +5,10 @@
   <text name="title.new">New game</text>
   <text name="title.continue">Continue</text>
   <text name="title.how">How to play</text>
+  <text name="title.slots">Saved games</text>
+  <text name="title.settings">Settings</text>
+  <text name="title.slot">Save {n}: {where}</text>
+  <text name="title.finished">Story finished</text>
   <text name="loading">Loading {done} of {all}</text>
   <text name="screen.alt">Battle map. Arrow keys move the cursor, Enter selects, Escape goes back, E ends the turn.</text>
   <text name="turn">Turn {turn}</text>
@@ -64,6 +68,37 @@
   <text name="menu.scenes.off">Off</text>
   <text name="menu.music">Music</text>
   <text name="menu.sound">Sounds</text>
+  <text name="menu.tips">Tips while you play</text>
+  <text name="menu.buzz">Buzz on big hits</text>
+  <text name="menu.slot">Saves by itself, in save {n}.</text>
+  <text name="slot.free">Empty</text>
+  <text name="slot.odd">Something is here that this version can't open</text>
+  <text name="slot.when">Saved {when}</text>
+  <text name="slot.safe">This will be save {n}. Your other games stay as they are.</text>
+  <text name="slot.full">Every save is in use</text>
+  <text name="slot.full.text">Pick one to replace, or go back and keep them all.</text>
+  <text name="slot.erase">Erase</text>
+  <text name="slot.replace">Replace</text>
+  <text name="slot.erase.title">Erase save {n}?</text>
+  <text name="slot.replace.title">Replace save {n}?</text>
+  <text name="slot.gone">This game will be gone for good.</text>
+  <text name="slot.keep">Keep it</text>
+  <text name="save.off">This device won't keep saves. Your game ends when you close it.</text>
+  <text name="tip.ok">OK</text>
+  <text name="tip.pick">Your heroes stand on green rings. Tap {name}.</text>
+  <text name="tip.walk">{name} can walk to blue tiles and strike red ones. Tap a blue tile.</text>
+  <text name="tip.wait">Nobody to fight from here. Tap Wait to finish {name}'s turn, or Undo to step back.</text>
+  <text name="tip.end">Everyone gets one go each turn. Move the others too, or tap End turn.</text>
+  <text name="tip.hurt">{name} is hurt. Tap {healer}, then {name}, to heal.</text>
+  <text name="tip.attack">{name} can reach a foe. Tap {name}, then the foe.</text>
+  <text name="tip.edge">The small arrow shows whose weapon is better: sword over axe, axe over spear, spear over sword.</text>
+  <text name="tip.odds">This is the whole fight before it starts: damage, chance to hit, and what comes back. Happy? Tap Fight.</text>
+  <text name="tip.lamp">A lamp is out. Tap {name}, then the lamp, to light it.</text>
+  <text name="tip.night">It's dark now. Heroes in lantern light hit more and get hurt less, so stay close to a lamp or to Wren.</text>
+  <text name="tip.boss">{foe} won't leave that spot. Heal up out of reach, then strike together.</text>
+  <text name="tip.chest">There's a chest in reach. Tap a hero, then the chest.</text>
+  <text name="tip.door">Somebody's home. Stop on the marked doorstep, then tap Visit.</text>
+  <text name="tip.worn">Weapons wear out. {name}'s {item} has {left} blows left, and at zero it breaks. Carry a spare.</text>
   <text name="menu.on">On</text>
   <text name="menu.off">Off</text>
   <text name="menu.restart">Restart chapter</text>
@@ -213,6 +248,11 @@
   <key name="css.line" value="#35686a"/><key name="css.ally" value="#52ae9c"/><key name="css.foe" value="#a983d8"/><key name="css.gold" value="#eec75c"/>
 
   <key name="css.foeDeep" value="#6f4aa8"/><key name="css.outline" value="#120c1a"/><key name="css.veil" value="rgba(12,18,28,.62)"/><key name="css.sheet" value="#e6d5ae"/><key name="css.pen" value="#2a1b2c"/><key name="css.penSoft" value="#6d5250"/><key name="css.penGood" value="#1f6b63"/><key name="css.penBad" value="#a3323a"/><key name="css.rule" value="#c4ad86"/><key name="css.wear" value="#c98a2c"/>
+  <!-- saves: slot n is kept under save.prefix + n. Volumes run from 0 to volume.max; volume.start is the level the sounds were mixed at. -->
+  <key name="save.prefix" value="lanternfall.save."/><key name="save.slots" value="3"/><key name="prefs.key" value="lanternfall.prefs"/>
+  <key name="volume.max" value="10"/><key name="volume.start" value="8"/><key name="volume.curve" value="1.6"/><key name="tip.gap" value="8"/><key name="map.hintY" value="52"/>
+  <!-- buzzes go with the sound of the same id: ms is on, off, on for a browser, style is for the phone app -->
+  <buzz id="crit" ms="35 40 60" style="HEAVY"/><buzz id="fall" ms="70" style="HEAVY"/><buzz id="unmask" ms="25 35 25 35 60" style="HEAVY"/><buzz id="break" ms="30" style="MEDIUM"/><buzz id="bell" ms="45" style="MEDIUM"/><buzz id="lamp" ms="15" style="LIGHT"/>
   <key name="chapters" value="chapter1 chapter2 chapter3 chapter4 chapter5 chapter6 chapter7 chapter8"/><key name="sprites" value="sprites sprites_a sprites_b sprites_places"/><key name="ui.small" value="1.34"/><key name="ui.large" value="1.5"/><key name="wear.low" value="0.34"/><key name="level.tickMs" value="190"/><key name="camp.step" value="54"/><key name="camp.height" value="150"/>
   <key name="chapter.seed" value="0"/><key name="echo.gray" value="#4a4a5e"/><key name="echo.drain" value="0.82"/><key name="echo.dark" value="#8f88c8"/><key name="echo.floor" value="#1a1430"/>
   <key name="unmask.ms" value="900"/><key name="unmask.shakes" value="14"/><key name="unmask.px" value="4"/><key name="tide.ms" value="1500"/><key name="dawn.ms" value="2600"/><key name="light.dawn" value="#ffe9cf"/><key name="map.twitchEveryMs" value="5200"/><key name="map.twitchMs" value="110"/><key name="promote.dark" value="#1a1430"/>

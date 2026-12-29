@@ -63,7 +63,8 @@ export class Game extends Party {
     super(rules); this.ch = chapter; this.h = chapter.rows.length; this.w = chapter.rows[0].length;
     this.walls = new Set([...chapter.props.flatMap(p => p.solid || []), ...chapter.chests.map(c => [c.x, c.y])].map(p => at(...p)));
     if (saved) { this.s = saved; return; }
-    const p = party || {}; this.s = { turn: 1, phase: 'ally', seed, units: [], lamps: chapter.lamps.map((l, id) => ({ id, x: l.x, y: l.y, lit: Boolean(l.lit), ...(l.fake ? { fake: l.fake } : {}) })), risers: [], chests: chapter.chests.map(() => false), visits: chapter.visits.map(() => false), flares: [], next: 1, seenBoss: false, fallen: [], downed: [], coins: p.coins || 0, stock: p.stock || [], gone: p.gone || [], mode: p.mode || 'gentle' };
+    const p = party ? JSON.parse(JSON.stringify(party)) : {};      // its own copy, so starting again really does start again
+    this.s = { turn: 1, phase: 'ally', seed, units: [], lamps: chapter.lamps.map((l, id) => ({ id, x: l.x, y: l.y, lit: Boolean(l.lit), ...(l.fake ? { fake: l.fake } : {}) })), risers: [], chests: chapter.chests.map(() => false), visits: chapter.visits.map(() => false), flares: [], next: 1, seenBoss: false, fallen: [], downed: [], coins: p.coins || 0, stock: p.stock || [], gone: p.gone || [], mode: p.mode || 'gentle' };
     (p.roster || []).forEach((u, i) => { const [x, y] = chapter.deploy[i]; this.s.units.push({ ...u, uid: this.s.next++, x, y, hp: u.max, done: false, ai: null }); });
     chapter.units.filter(u => !(p.roster && this.base(u).side === 'ally')).forEach(u => this.spawn(u)); chapter.echoes.forEach(e => this.reflect(e));
   }
@@ -249,7 +250,7 @@ export const readyParty = (rules, seeds, mode) => {
 };
 /* Saves from the first release hold a bare battle with no bags; give everyone their starting kit and carry on. */
 export const upgradeSave = (raw, rules, chapters) => {
-  if (!raw) return null; if (raw.v === SAVE_VERSION) { if (raw.s) raw.s.risers ||= []; return raw; } if (!raw.units) return null;
+  if (!raw) return null; if (raw.v === SAVE_VERSION) { if (!chapters[raw.chapter]) return null; if (raw.s) raw.s.risers ||= []; return raw; } if (!raw.units) return null;
   const P = new Party(rules), c = chapters[0]; raw.units.forEach(u => { u.tier = 0; u.items = String(P.base(u).items).split(' ').map(i => P.fresh(i)); const spot = c.units.find(o => o.id === u.id && o.drop); if (spot && u.side === 'foe') u.drop = spot.drop; });
   return { v: SAVE_VERSION, chapter: 0, stage: 'map', s: { flares: [], risers: [], downed: [], coins: 0, stock: [], mode: 'gentle', chests: c.chests.map(() => false), visits: c.visits.map(() => false), ...raw } };
 };

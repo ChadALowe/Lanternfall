@@ -5,16 +5,19 @@ import { View, still } from './view.js';
 import { Battle } from './battle.js';
 import { UI, $, el, button, tool, icon, bust, applySkin } from './ui.js';
 import { Camp } from './camp.js';
+import { Coach } from './coach.js';
+import { Saves } from './saves.js';
+import { feel, canBuzz } from './buzz.js';
 import { clock, advance, tween, wait, ease } from './clock.js';
-import { play, sound, unlock, tune, setMusic } from './sound.js';
+import { play, sound, unlock, tune, setVolume } from './sound.js';
 
-const SAVE = 'lanternfall.save.1', PREFS = 'lanternfall.prefs';
-const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage may be off; the game still plays */ } }, drop(k) { try { localStorage.removeItem(k); } catch { /* same */ } } };
-const prefs = { scenes: 'full', sound: true, music: true, ...store.get(PREFS) }; const keepPrefs = () => store.set(PREFS, prefs);
-let G = null, view, ui, battle, camp, mode = 'title', chapter = 0, party = null, sel = null, plan = null, undo = null, aimAt = null, showRange = false, busy = false;
+const prefs = { scenes: 'full', tips: true, buzz: true }, keepPrefs = () => { try { localStorage.setItem(S('prefs.key'), JSON.stringify(prefs)); } catch { /* storage may be off; the game still plays */ } };
+/* the first releases kept music and sound as on or off, not as a volume */
+const readPrefs = () => { try { Object.assign(prefs, JSON.parse(localStorage.getItem(S('prefs.key')))); } catch { /* same */ } for (const k of ['music', 'sound']) if (typeof prefs[k] !== 'number') prefs[k] = prefs[k] === false ? 0 : N('volume.start'); };
+let G = null, view, ui, battle, camp, coach, saves, refused = false, mode = 'title', chapter = 0, party = null, sel = null, plan = null, undo = null, aimAt = null, showRange = false, busy = false;
 
 /* stage: map = mid-battle, start = the opening of a chapter, camp = between chapters */
-const keep = stage => store.set(SAVE, { v: SAVE_VERSION, chapter, stage, party, ...(stage === 'map' ? { s: G.s } : {}) });
+const keep = stage => { if (saves.write({ v: SAVE_VERSION, chapter, stage, party, ...(stage === 'map' ? { s: G.s } : {}) }) || refused) return; refused = true; ui.toast(T('save.off'), 'deadlamp'); };
 const save = () => keep('map');
 const clear = () => { view.marks = {}; sel = null; plan = null; undo = null; aimAt = null; };
 const xyOf = u => [u.x, u.y];
@@ -48,14 +51,14 @@ const idle = () => {
 let cycled = 0;
 const nextHero = () => { const list = G.side('ally').filter(a => !a.done); if (list.length) select(list[cycled++ % list.length]); };
 const select = u => {
-  clear(); sel = u; mode = 'selected'; view.danger = showRange ? G.danger() : null; const reach = G.reach(u), stops = G.stops(u, reach); plan = { reach, stops: new Set(stops.map(s => at(s.x, s.y))) }; const beyond = tools => (tools.length ? new Set([...G.threat(u, tools, stops)].filter(k => !plan.stops.has(k))) : null);
+  clear(); sel = u; mode = 'selected'; coach.did('select'); view.danger = showRange ? G.danger() : null; const reach = G.reach(u), stops = G.stops(u, reach); plan = { reach, stops: new Set(stops.map(s => at(s.x, s.y))) }; const beyond = tools => (tools.length ? new Set([...G.threat(u, tools, stops)].filter(k => !plan.stops.has(k))) : null);
   view.marks = { move: plan.stops, hit: beyond(G.arms(u)), heal: beyond(G.staves(u)), cursor: xyOf(u) };
   ui.panel('paper', ui.unit(G, u), el('p', { class: 'note' }, T(G.litFor(u, u) ? 'light.in' : 'light.out')), el('div', { class: 'row' }, button(T('act.back'), idle, 'low', 'back'), button(T('act.status'), () => ui.status(G, u, () => ui.close()), '', 'status'), button(T('act.here'), () => arrive([]), 'go', 'stay'))); view.ensure(u.x, u.y);
 };
 const guard = f => async (...a) => { if (busy) return; busy = true; try { await f(...a); } finally { busy = false; } };
 /* one tap walks; Undo takes it back */
 const arrive = guard(async (path, target, arm) => {
-  const u = sel; undo = { x: u.x, y: u.y, face: view.vis.get(u.uid).face }; view.marks = {}; ui.panel(); const w = G.walk(u, path); if (w.steps.length) await stroll(u, w.steps, N('map.stepMs')); view.sync();
+  const u = sel; undo = { x: u.x, y: u.y, face: view.vis.get(u.uid).face }; view.marks = {}; ui.panel(); const w = G.walk(u, path); if (w.steps.length) await stroll(u, w.steps, N('map.stepMs')); view.sync(); coach.did('walk');
   if (w.ambush) { undo = null; play('snuff'); await ui.toast(T('ambush'), 'eye'); }
   const woken = G.unmask(u); if (woken) { undo = null; await unfold(woken); view.focus(u.x, u.y); }
   busy = false; if (target && !w.ambush) { const foe = target.side !== u.side, list = foe ? G.targets(u) : G.patients(u); if (list.includes(target)) { aim(list, list.indexOf(target), arm); return; } } menu();
@@ -74,15 +77,15 @@ const aim = (list, pick, arm = null) => {
   if (foe) ui.forecast(G, u, t, G.forecast(u, t, u, arms[k]), arms, k, i => aim(list, pick, arms[i].i), row); else { const n = Math.min(G.healing(u, arms[k]), t.max - t.hp); ui.panel('paper', ui.unit(G, t), el('p', { class: 'note' }, T('heal.done', { name: G.base(t).name, n })), el('div', { class: 'row' }, row)); } view.ensure(t.x, t.y);
 };
 const strike = guard(async () => {
-  const u = sel, { list, pick, arm } = aimAt, t = list[pick]; undo = null;
+  const u = sel, { list, pick, arm } = aimAt, t = list[pick]; undo = null; coach.did(t.side === u.side ? 'heal' : 'fight');
   if (t.side === u.side) { view.marks = {}; ui.panel(); const r = G.heal(u, t, arm); play('heal'); view.float(t.x, t.y, `+${r.amount}`, S('css.ally')); await wait(N('hold.ms')); if (r.broke) { play('break'); await ui.toast(T('broke.item', { name: r.broke }), 'shards'); } await gained(r.gain); } else await fight(u, t, arm); await done(u);
 });
 const act = f => guard(async (...a) => { const u = sel; undo = null; view.marks = {}; ui.panel(); await f(u, ...a); await done(u); });
-const light = act(async (u, l) => { faceTo(u, l); const gain = G.setLamp(u, l, true); play('lamp'); ui.hud(G); ui.toast(T('lamp.relit'), 'lantern'); await wait(N('hold.ms')); await gained(gain); });
-const open = act(async (u, c) => { faceTo(u, c); await got(G.openChest(u, c.i)); });
-const visit = act(async (u, i) => { const v = G.visit(u, i); await ui.talk(G, G.ch.scenes[v.scene], xyOf(u)); await got(v); });
+const light = act(async (u, l) => { coach.did('light'); faceTo(u, l); const gain = G.setLamp(u, l, true); play('lamp'); ui.hud(G); ui.toast(T('lamp.relit'), 'lantern'); await wait(N('hold.ms')); await gained(gain); });
+const open = act(async (u, c) => { coach.did('open'); faceTo(u, c); await got(G.openChest(u, c.i)); });
+const visit = act(async (u, i) => { coach.did('visit'); const v = G.visit(u, i); await ui.talk(G, G.ch.scenes[v.scene], xyOf(u)); await got(v); });
 const ring = act(async () => { G.s.rung = true; play('bell'); await wait(N('hold.ms')); });
-const finish = act(async () => {});
+const finish = act(async () => { coach.did('wait'); });
 const done = async u => { if (G.unit(u.uid)) u.done = true; clear(); if (await over()) return; save(); if (G.side('ally').every(a => a.done)) await foeTurn(); else { busy = false; idle(); } };
 
 /* ---------- the bag ---------- */
@@ -105,7 +108,7 @@ const trade = (who, held = null) => {
 /* ---------- turns ---------- */
 const story = async e => { if (!e || !e.scene) return; view.sync(); const spot = e.units.length ? xyOf(e.units[0]) : null; if (spot) view.focus(...spot); await wait(N('hold.ms')); await ui.talk(G, G.ch.scenes[e.scene], spot); };
 const foeTurn = async () => {
-  busy = true; clear(); view.danger = null; ui.panel(); mode = 'foe'; const { risen } = G.begin('foe'); if (await over()) return; G.wake(); await ui.banner(T('phase.foe'), 'foe');
+  busy = true; clear(); view.danger = null; ui.panel(); mode = 'foe'; coach.did('end'); const { risen } = G.begin('foe'); if (await over()) return; G.wake(); await ui.banner(T('phase.foe'), 'foe');
   for (const u of risen) { view.sync(); view.vis.get(u.uid).show = true; view.focus(u.x, u.y); play('cry.toll'); ui.hud(G); await ui.toast(T('twin.back', { name: G.base(u).name }), 'twin'); view.vis.get(u.uid).show = false; }
   for (const f of G.side('foe')) {
     if (!G.unit(f.uid)) continue; const v = view.vis.get(f.uid), p = G.plan(f), before = G.seen(f), from = xyOf(f), w = G.walk(f, p.path), glimpsed = before || G.seen(f) || w.steps.some(([x, y]) => G.lit(x, y));
@@ -126,13 +129,13 @@ let bossSeenDown = false, drilled = [];
 const over = async () => {
   const r = G.result(); if (!r) { if (G.s.bossDown && !bossSeenDown) { bossSeenDown = true; if (G.ch.scenes.bossdown) await ui.talk(G, G.ch.scenes.bossdown, G.ch.bell[0]); } return false; }
   busy = true; clear(); view.danger = null; ui.panel(); mode = 'over'; if (r === 'win') { if (G.ch.win === 'dawn' || !chapters[chapter + 1]) { play('dawn'); tween(N('dawn.ms'), k => { view.sun = ease(k); }); await ui.banner(T('phase.dawn'), 'ally'); } G.s.lamps.forEach(l => { l.lit = true; }); ui.hud(G); play('lamp'); const c = G.ch.win === 'bell' ? G.ch.bell[0] : xyOf(G.ch.lamps[0]); view.focus(...c); }
-  const lit = G.s.lamps.filter(l => l.lit && !l.fake).length, more = r === 'win' && chapters[chapter + 1], s = G.s; await ui.talk(G, G.ch.scenes[r]); if (r === 'win' && !more) { await finale(); return true; } tune(r, true); if (r === 'win') party = G.carry(); if (more) { chapter += 1; drilled = G.drill(party, more.floor); reached(chapter); keep('camp'); } else if (r === 'win') store.drop(SAVE); else keep('start');
+  const lit = G.s.lamps.filter(l => l.lit && !l.fake).length, more = r === 'win' && chapters[chapter + 1], s = G.s; await ui.talk(G, G.ch.scenes[r]); if (r === 'win' && !more) { await finale(); return true; } tune(r, true); if (r === 'win') party = G.carry(); if (more) { chapter += 1; drilled = G.drill(party, more.floor); reached(chapter); keep('camp'); } else if (r !== 'win') keep('start');
   const lines = [T('over.turns', { n: s.turn }), r === 'win' ? T(G.ch.gift ? 'over.gift' : 'over.reward', { n: G.ch.reward, item: G.ch.gift && G.def(G.ch.gift).name }) : T('over.lamps', { lit, all: s.lamps.filter(l => !l.fake).length }), s.fallen.length ? T(r === 'win' && s.mode === 'gentle' ? 'over.back' : 'over.fallen', { names: s.fallen.map(f => rules.units[f].name).join(', ') }) : T('over.nofallen')];
   ui.modal(`over ${r}`, el('h2', {}, T(r === 'win' ? 'win.title' : 'lose.title', { name: G.ch.name })), ...lines.map(l => el('p', {}, l)), button(T(more ? 'over.camp' : 'over.retry'), () => { ui.close(); if (more) toCamp(true); else start(null); }, 'go', 'again')); return true;
 };
 /* the last lamp is lit: goodbyes, then the credits */
 const finale = async () => {
-  tune('ending'); party = G.carry(); store.drop(SAVE); await ui.talk(G, G.ch.scenes.epilogue); const away = new Set(G.lost()), who = party.roster.filter(u => !away.has(u.id));
+  tune('ending'); party.finished = 1; keep('camp'); party = G.carry(); await ui.talk(G, G.ch.scenes.epilogue); const away = new Set(G.lost()), who = party.roster.filter(u => !away.has(u.id));
   ui.modal('over ending', el('h2', {}, T('ending.title')), el('div', { class: 'parade' }, who.map(u => el('div', {}, bust(u.id, G.look(u)), el('b', {}, G.base(u).name), el('small', {}, G.role(u)), el('small', {}, T('level', { level: u.level }))))), ...['ending.1', 'ending.2', 'ending.3'].map(k => el('p', {}, T(k))), button(T('over.title'), () => { ui.close(); title(); }, 'go', 'again'));
 };
 const reached = n => { prefs.reached = Math.max(prefs.reached || 0, n); keepPrefs(); };
@@ -142,30 +145,45 @@ const reached = n => { prefs.reached = Math.max(prefs.reached || 0, n); keepPref
 const fetchFor = async list => { const slow = setTimeout(() => { $('toast').replaceChildren(el('span', {}, T('loading.chapter'))); $('toast').hidden = false; }, N('hold.ms')); try { for (const i of list) await loadImages(() => {}, i); } catch (e) { $('err').hidden = false; throw e; } finally { clearTimeout(slow); $('toast').hidden = true; } };
 const start = async saved => {
   busy = true; await fetchFor([chapter]); loadImages(() => {}, chapter + 1 < chapters.length ? chapter + 1 : chapter).catch(() => {});
-  G = new Game(rules, chapters[chapter], saved, N('chapter.seed') || Date.now() | 0, party); bossSeenDown = Boolean(G.s.bossDown); score(); view.setGame(G); clear(); $('title').hidden = true; $('hud').hidden = false; ui.panel(); ui.hud(G); busy = true; const lead = G.side('ally').find(a => G.base(a).keeper); view.focus(lead.x, lead.y, true);
+  G = new Game(rules, chapters[chapter], saved, N('chapter.seed') || Date.now() | 0, party); bossSeenDown = Boolean(G.s.bossDown); score(); view.setGame(G); coach.begin(G, party && party.taught); clear(); $('title').hidden = true; $('hud').hidden = false; ui.panel(); ui.hud(G); busy = true; const lead = G.side('ally').find(a => G.base(a).keeper); view.focus(lead.x, lead.y, true);
   if (!saved) { mode = 'story'; keep('start'); await wait(N('hold.ms')); await ui.banner(G.ch.name, 'ally chapter', T('chapter.n', { n: G.ch.id })); await ui.talk(G, G.ch.scenes.intro); save(); await ui.banner(T('phase.ally'), 'ally'); } busy = false; if (G.side('ally').every(a => a.done)) await foeTurn(); else idle();
 };
 const toCamp = async fresh => {
   busy = true; await fetchFor([Math.max(0, chapter - 1)]); loadImages(() => {}, chapter).catch(() => {});
   G = null; mode = 'camp'; busy = true; tune('camp'); $('title').hidden = true; $('hud').hidden = true; ui.panel(); const from = chapters[Math.max(0, chapter - 1)]; view.theme = themes[from.theme]; camp.next = chapters[chapter]; keep('camp'); const leave = camp.open(party, from, from.theme, () => keep('camp')); if (fresh && from.scenes.camp) await ui.talk({ rules, lost: () => party.gone || [] }, from.scenes.camp); camp.draw(); if (drilled.length) ui.toast(T('camp.drill', { names: drilled.join(', '), n: chapters[chapter].floor }), 'boot'); drilled = []; busy = false; await leave; await start(null);
 };
-const resume = s => { ({ chapter, party } = s); if (s.stage === 'camp') toCamp(false); else start(s.stage === 'map' ? s.s : null); };
-const begin = (index, make) => ui.modal('mode', el('h2', {}, T('mode.title')), ...['gentle', 'classic'].map(m => button([el('b', {}, T(`mode.${m}`)), el('small', {}, T(`mode.${m}.text`))], () => { unlock(); ui.close(); chapter = index; party = make(m); if (index) toCamp(true); else start(null); }, 'pick', `mode-${m}`)), button(T('act.back'), () => ui.close(), 'low', 'modeback'));
+const resume = ({ n, save: s }) => { saves.use(n); ({ chapter, party } = s); if (s.stage === 'camp') toCamp(false); else start(s.stage === 'map' ? s.s : null); };
+const begin = (index, make) => ui.modal('mode', el('h2', {}, T('mode.title')), ...['gentle', 'classic'].map(m => button([el('b', {}, T(`mode.${m}`)), el('small', {}, T(`mode.${m}.text`))], () => { unlock(); place(() => { ui.close(); chapter = index; party = make(m); if (index) toCamp(true); else start(null); }); }, 'pick', `mode-${m}`)), chapters[index].lessons.length ? pickOne('menu.tips', [[true, 'menu.on'], [false, 'menu.off']], 'tips', () => begin(index, make)) : null, saves.kept().length && saves.free() ? el('p', { class: 'note' }, T('slot.safe', { n: saves.free().n })) : null, button(T('act.back'), () => ui.close(), 'low', 'modeback'));
+/* a new game goes into a free slot. With none free the player picks one to replace, and confirms it */
+const whereOf = v => { const { id } = chapters[v.chapter]; return v.party && v.party.finished ? T('title.finished') : v.stage === 'map' ? T('title.where', { n: id, turn: v.s.turn }) : T(v.stage === 'camp' ? 'title.camp' : 'title.start', { n: id }); };
+const isClassic = v => (v.s || v.party).mode === 'classic';
+const whenOf = o => (o.at ? T('slot.when', { when: new Date(o.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) }) : '');
+const slotRow = (o, on) => { const c = o.save && chapters[o.save.chapter], b = button([el('span', { class: 'num' }, String(o.n)), el('span', { class: 'what' }, el('b', {}, c ? c.name : T(o.state === 'odd' ? 'slot.odd' : 'slot.free')), c ? el('small', {}, `${whereOf(o.save)}. ${T(isClassic(o.save) ? 'mode.classic' : 'mode.gentle')}`) : null, whenOf(o) ? el('small', {}, whenOf(o)) : null)], on || (() => {}), 'item', `slot-${o.n}`); b.disabled = !on; return b; };
+const sureGone = (o, what, run, back) => ui.modal('sure', el('h2', {}, T(`slot.${what}.title`, { n: o.n })), slotRow(o), el('p', { class: 'note bad' }, T('slot.gone')), el('div', { class: 'row' }, button(T('slot.keep'), back, 'go', 'keepit'), button(T(`slot.${what}`), run, 'low', 'goneyes')));
+const place = run => { const free = saves.free(); if (free) { saves.use(free.n); run(); return; } ui.modal('slots', el('h2', {}, T('slot.full')), el('p', { class: 'note' }, T('slot.full.text')), el('div', { class: 'list' }, saves.all().map(o => slotRow(o, () => sureGone(o, 'replace', () => { saves.use(o.n); run(); }, () => place(run))))), button(T('act.back'), () => ui.close(), 'low', 'slotsback')); };
+const openSlots = () => ui.modal('slots', el('h2', {}, T('title.slots')), el('div', { class: 'list' }, saves.all().map(o => el('div', { class: 'slot' }, slotRow(o, o.state === 'used' ? () => { unlock(); ui.close(); resume(o); } : null), o.state === 'empty' ? null : button(T('slot.erase'), () => sureGone(o, 'erase', () => { saves.erase(o.n); title(); if (saves.kept().length) openSlots(); else ui.close(); }, openSlots), 'low', `erase-${o.n}`)))), button(T('act.back'), () => ui.close(), 'go', 'slotsback'));
 /* any chapter can be opened with a party made ready for it */
-const ready = (i, m) => { const c = chapters[i]; if (!i) return { mode: m, coins: 0, stock: [] }; return { ...readyParty(rules, c.ready, m), coins: c.coins, stock: c.stock.split(' ').map(id => ({ id, uses: rules.items[id].uses })) }; };
+const ready = (i, m) => { const c = chapters[i]; if (!i) return { mode: m, coins: 0, stock: [], taught: [] }; return { ...readyParty(rules, c.ready, m), coins: c.coins, stock: c.stock.split(' ').map(id => ({ id, uses: rules.items[id].uses })) }; };
 const pickChapter = () => ui.modal('chapters', el('h2', {}, T('title.skip')), el('p', { class: 'note' }, T('title.skip.text')), el('div', { class: 'list' }, chapters.map((c, i) => button([el('span', { class: 'num' }, String(c.id)), el('span', { class: 'what' }, el('b', {}, c.name), el('small', {}, c.goal)), i <= (prefs.reached || 0) ? icon('lantern') : icon('deadlamp')], () => begin(i, m => ready(i, m)), 'item', `chapter-${c.id}`))), button(T('act.back'), () => ui.close(), 'low', 'chaptersback'));
 const title = () => {
-  const s = upgradeSave(store.get(SAVE), rules, chapters), box = $('titlebox'); mode = 'title'; G = null; tune('title'); $('hud').hidden = true; ui.panel(); $('title').hidden = false; const where = s && chapters[s.chapter];
-  box.replaceChildren(...[el('h1', {}, T('title')), s ? button([el('span', {}, T('title.continue')), el('small', {}, s.stage === 'map' ? T('title.where', { n: where.id, turn: s.s.turn }) : T(s.stage === 'camp' ? 'title.camp' : 'title.start', { n: where.id }))], () => { unlock(); resume(s); }, 'go', 'continue') : null, button(T('title.new'), () => begin(0, m => ready(0, m)), s ? '' : 'go', 'new'), button(T('title.skip'), pickChapter, '', 'skipto'), button(T('title.how'), () => ui.how(() => ui.close()), '', 'how')].filter(Boolean));
+  const last = saves.latest(), kept = saves.kept(), box = $('titlebox'); mode = 'title'; G = null; view.hint = null; tune('title'); $('hud').hidden = true; ui.panel(); $('title').hidden = false;
+  box.replaceChildren(...[el('h1', {}, T('title')), last ? button([el('span', {}, T('title.continue')), el('small', {}, kept.length > 1 ? T('title.slot', { n: last.n, where: whereOf(last.save) }) : whereOf(last.save))], () => { unlock(); resume(last); }, 'go', 'continue') : null, button(T('title.new'), () => begin(0, m => ready(0, m)), last ? '' : 'go', 'new'),
+    el('div', { class: 'pair' }, kept.length ? button(T('title.slots'), openSlots, '', 'slots') : null, button(T('title.skip'), pickChapter, '', 'skipto')), el('div', { class: 'pair' }, button(T('title.how'), () => ui.how(() => ui.close()), '', 'how'), button(T('title.settings'), settings, '', 'settings'))].filter(Boolean));
 };
+/* one choice out of a few; redraws the sheet it sits in */
+const pickOne = (label, list, key, draw) => el('div', { class: 'opt' }, el('span', {}, T(label)), el('div', { class: 'seg' }, ...list.map(([v, word]) => { const b = button(T(word), () => { prefs[key] = v; feel.on = prefs.buzz; keepPrefs(); draw(); }, prefs[key] === v ? 'on' : 'low', `${key}-${v}`); b.setAttribute('aria-pressed', prefs[key] === v); return b; })));
+const slider = (label, key, kind) => { const max = N('volume.max'), i = el('input', { type: 'range', min: 0, max, step: 1, id: `${key}-volume`, value: prefs[key] }), fill = () => i.style.setProperty('--v', i.value / max); i.addEventListener('input', () => { prefs[key] = Number(i.value); setVolume(kind, prefs[key]); keepPrefs(); fill(); if (kind === 'sfx') play('tap'); }); fill(); return el('label', { class: 'opt slide' }, el('span', {}, T(label)), i); };
+const choices = draw => { const flip = [[true, 'menu.on'], [false, 'menu.off']]; return [pickOne('menu.scenes', ['full', 'fast', 'off'].map(n => [n, `menu.scenes.${n}`]), 'scenes', draw), slider('menu.music', 'music', 'music'), slider('menu.sound', 'sound', 'sfx'), pickOne('menu.tips', flip, 'tips', draw), canBuzz() ? pickOne('menu.buzz', flip, 'buzz', draw) : null]; };
+const settings = () => ui.modal('menu', el('h2', {}, T('title.settings')), ...choices(settings).filter(Boolean), button(T('act.close'), () => ui.close(), 'go', 'close'));
 const options = () => {
-  if (['title', 'over', 'camp'].includes(mode) || !$('talk').hidden) return; let sure = ''; const names = ['full', 'fast', 'off'];
-  const seg = (label, list, now, name, set) => el('div', { class: 'opt' }, el('span', {}, T(label)), el('div', { class: 'seg' }, ...list.map(([v, word]) => { const b = button(T(word), () => { set(v); keepPrefs(); draw(); }, now === v ? 'on' : 'low', `${name}-${v}`); b.setAttribute('aria-pressed', now === v); return b; })));
+  if (['title', 'over'].includes(mode) || !$('talk').hidden || (mode === 'camp' && busy)) return; let sure = ''; const inCamp = mode === 'camp', c = inCamp ? chapters[chapter] : G.ch, slot = saves.now ? T('menu.slot', { n: saves.now }) : '';
   const twice = (id, run) => button(T(sure === id ? `menu.${id}.sure` : `menu.${id}`), () => { if (busy) return; if (sure !== id) { sure = id; draw(); return; } ui.close(); run(); }, sure === id ? 'go' : 'low', id);
-  const draw = () => ui.modal('menu', el('h2', {}, T('menu')), el('p', { class: 'note' }, T('chapter.title', { n: G.ch.id, name: G.ch.name }), el('br'), G.ch.goal, el('br'), T('coins', { n: G.s.coins })), seg('menu.scenes', names.map(n => [n, `menu.scenes.${n}`]), prefs.scenes, 'scenes', v => { prefs.scenes = v; }), seg('menu.music', [[true, 'menu.on'], [false, 'menu.off']], prefs.music, 'music', v => { prefs.music = v; setMusic(v); }), seg('menu.sound', [[true, 'menu.on'], [false, 'menu.off']], prefs.sound, 'sound', v => { prefs.sound = sound.on = v; }),
-    button(T('title.how'), () => ui.how(draw), 'low', 'how'), twice('restart', () => start(null)), twice('leave', () => { save(); title(); }), button(T('act.close'), () => ui.close(), 'go', 'close'));
+  const draw = () => ui.modal('menu', el('h2', {}, T('menu')), el('p', { class: 'note' }, inCamp ? T('title.camp', { n: c.id }) : T('chapter.title', { n: c.id, name: c.name }), ...(inCamp ? [] : [el('br'), c.goal, el('br'), T('coins', { n: G.s.coins })]), el('br'), slot), ...choices(draw).filter(Boolean),
+    button(T('title.how'), () => ui.how(draw), 'low', 'how'), inCamp ? null : twice('restart', () => start(null)), twice('leave', () => { if (inCamp) camp.quit(); else save(); title(); }), button(T('act.close'), () => { ui.close(); if (!inCamp && !busy) tips(); }, 'go', 'close'));
   draw();
 };
+/* what the tips need to know about this moment */
+const tips = (open = true) => { if (!open || busy || !G) { coach.hide(); return; } const t = mode === 'target' && aimAt ? aimAt.list[aimAt.pick] : null, foe = Boolean(t && t.side !== sel.side); coach.look({ mode, sel, foe, edge: foe ? G.forecast(sel, t, sel, G.arms(sel).find(w => w.i === aimAt.arm)).a.edge : 0 }); };
 
 /* ---------- input ---------- */
 const nearest = (goal, ok = () => true) => G.stops(sel, plan.reach).filter(s => !(G.unitAt(s.x, s.y) && G.unitAt(s.x, s.y) !== sel) && ok(s) && goal(s)).sort((a, b) => a.cost - b.cost);
@@ -209,9 +227,9 @@ const boot = async () => {
   try { await loadData(); } catch (e) { $('err').hidden = false; throw e; }
   Object.keys(keys).filter(k => k.startsWith('css.')).forEach(k => document.documentElement.style.setProperty(k.replace('css.', '--'), keys[k])); $('err').textContent = texts.error; const load = el('p', { class: 'load' }); document.documentElement.style.setProperty('--icons', 'url(assets/icons.png)'); $('titlebox').replaceChildren(el('h1', {}, T('title')), load);
   try { await loadImages((n, all) => { load.textContent = T('loading', { done: n, all }); }); } catch (e) { $('err').hidden = false; throw e; }
-  view = new View($('screen')); ui = new UI(view); battle = new Battle(view); camp = new Camp(ui, view, battle); sound.on = prefs.sound; sound.music = prefs.music; addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); applySkin(); view.resize(); addEventListener('resize', () => { applySkin(); view.resize(); ui.measure($('panel')); if (camp.on) camp.draw(); if (G) view.cam = view.clamp(view.cam); }); wire($('screen')); $('screen').setAttribute('aria-label', T('screen.alt')); $('menu').append(tool('book', T('menu'), options));  $('title').className = 'ready';
+  view = new View($('screen')); ui = new UI(view); battle = new Battle(view); camp = new Camp(ui, view, battle, () => options()); coach = new Coach(view, () => prefs.tips); ui.changed = tips; saves = new Saves(() => localStorage, S('save.prefix'), N('save.slots'), raw => upgradeSave(raw, rules, chapters)); readPrefs(); feel.on = prefs.buzz; setVolume('sfx', prefs.sound); setVolume('music', prefs.music); addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); applySkin(); view.resize(); addEventListener('resize', () => { applySkin(); view.resize(); ui.measure($('panel')); if (camp.on) camp.draw(); if (G) view.cam = view.clamp(view.cam); }); wire($('screen')); $('screen').setAttribute('aria-label', T('screen.alt')); $('menu').append(tool('book', T('menu'), options));  $('title').className = 'ready';
   const shell = window.Capacitor?.Plugins?.App; if (shell) shell.addListener('backButton', () => { if (goBack()) return; shell.minimizeApp(); });      // the Back button on Android phones
   title(); let last = performance.now(); const cap = N('map.panMs'); const tick = now => { requestAnimationFrame(tick); const dt = Math.min(now - last, cap); last = now; advance(dt); if (G) view.draw(now, dt); else if (camp.on) camp.tick(now); else battle.title(now); if (battle.on) battle.draw(dt * clock.speed); }; requestAnimationFrame(tick);
-  if (new URLSearchParams(location.search).has('test')) window.lantern = { get G() { return G; }, get mode() { return mode; }, get busy() { return busy; }, get party() { return party; }, get chapter() { return chapter; }, get aim() { return aimAt; }, view, battle, camp, tap, clock, sound, foeTurn, ready, jump(c, st, p) { chapter = c; party = p; if (st === 'camp') toCamp(false); else start(null); } };
+  if (new URLSearchParams(location.search).has('test')) window.lantern = { get G() { return G; }, get mode() { return mode; }, get busy() { return busy; }, get party() { return party; }, get chapter() { return chapter; }, get aim() { return aimAt; }, view, battle, camp, coach, saves, prefs, tap, clock, sound, foeTurn, ready, jump(c, st, p) { saves.use(saves.now || 1); chapter = c; party = p; if (st === 'camp') toCamp(false); else start(null); } };
 };
 boot();

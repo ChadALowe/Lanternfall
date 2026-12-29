@@ -5,12 +5,14 @@ import { $, el, button, tool, icon, bust, applySkin } from './ui.js';
 import { play } from './sound.js';
 
 export class Camp {
-  constructor(ui, view, battle) { Object.assign(this, { ui, view, battle, on: false }); }
+  constructor(ui, view, battle, menu) { Object.assign(this, { ui, view, battle, menu, on: false }); }
   /* resolves when the player marches on */
   open(party, chapter, theme, save) {
     this.party = party; this.ch = chapter; this.theme = theme; this.save = save; this.P = new Party(rules); this.P.s = party; this.tab = 'heroes'; this.hero = null; this.pick = null; this.sell = false; this.on = true; $('camp').hidden = false; applySkin(); this.draw(); return new Promise(done => { this.done = done; });
   }
   close() { this.P.lend(this.party); this.save(); this.on = false; $('camp').hidden = true; this.done(); }
+  /* back to the title without marching on */
+  quit() { this.save(); this.on = false; $('camp').hidden = true; }
   looks() { return this.party.roster.map(u => this.P.look(u)); }
   room(u) { return `${u.items.length}/${this.P.n('bag.size')}`; }
   go(tab) { Object.assign(this, { tab, hero: null, pick: null, sure: false }); this.draw(true); }
@@ -22,7 +24,7 @@ export class Camp {
   draw(top = false) {
     const box = $('camp'), old = box.querySelector('.body'), at = old && !top ? old.scrollTop : 0, body = el('div', { class: 'body paper' }, this[this.tab]());
     const tabs = [['heroes', 'lantern'], ['wagon', 'satchel'], ['shop', 'coins'], ['march', 'arrow']].map(([t, i]) => { const b = tool(i, T(`camp.${t}`), () => this.go(t), this.tab === t ? 'on' : t === 'march' ? 'go' : '', `tab-${t}`); b.setAttribute('aria-pressed', this.tab === t); return b; });
-    box.replaceChildren(el('div', { class: 'head plate' }, el('b', {}, T('camp.title')), el('span', { class: 'price' }, icon('coins'), String(this.party.coins))), body, el('div', { class: 'tabs' }, tabs)); body.scrollTop = at; this.ui.measure(body);
+    box.replaceChildren(el('div', { class: 'head plate' }, el('b', {}, T('camp.title')), el('span', { class: 'price' }, icon('coins'), String(this.party.coins)), button(icon('book'), this.menu, 'mini-menu', 'campmenu')), body, el('div', { class: 'tabs' }, tabs)); body.scrollTop = at; this.ui.measure(body);
   }
   heroes() {
     const P = this.P, u = this.hero;

@@ -1,6 +1,6 @@
 /* Loads every XML and image once, and hands out settings by name. A missing name fails loudly. */
 import { keysOf, textsOf, parseRules, parseChapter, parseAnims, parseMusic } from './parse.js';
-export let keys, texts, rules, chapters, anims, sprites, launches, sheets, atlas, themes, skins, sfx, music; export const img = {};
+export let keys, texts, rules, chapters, anims, sprites, launches, sheets, atlas, themes, skins, sfx, buzzes, music; export const img = {};
 export const S = n => { if (!(n in keys)) throw new Error(`Missing key ${n}`); return keys[n]; };
 export const N = n => Number(S(n));
 export const T = (n, v = {}) => { if (!(n in texts)) throw new Error(`Missing text ${n}`); return texts[n].replace(/\{(\w+)\}/g, (_, k) => v[k]); };
@@ -9,7 +9,7 @@ const attrs = e => Object.fromEntries([...e.attributes].map(a => [a.name, Number
 const table = (doc, tag) => Object.fromEntries([...doc.getElementsByTagName(tag)].map(e => [e.getAttribute('id'), attrs(e)]));
 export const loadData = async () => {
   const [ui, ru] = await Promise.all(['ui', 'rules'].map(xml)); keys = keysOf(ui); texts = textsOf(ui); rules = parseRules(ru); anims = parseAnims(...await Promise.all(S('sprites').split(' ').map(xml)));
-  sprites = table(ui, 'sprite'); launches = table(ui, 'launch'); sheets = table(ui, 'sheet'); themes = table(ui, 'theme'); skins = table(ui, 'skin'); sfx = Object.fromEntries([...ui.getElementsByTagName('sfx')].map(e => [e.getAttribute('id'), [e, ...e.getElementsByTagName('layer')].map(attrs).filter(l => l.ms)])); music = parseMusic(await xml('music')); atlas = attrs(ui.getElementsByTagName('atlas')[0]); const ic = attrs(ui.getElementsByTagName('icons')[0]); sheets.icons = { ...ic, order: ic.order.split(' ') };
+  sprites = table(ui, 'sprite'); launches = table(ui, 'launch'); sheets = table(ui, 'sheet'); themes = table(ui, 'theme'); skins = table(ui, 'skin'); buzzes = table(ui, 'buzz'); sfx = Object.fromEntries([...ui.getElementsByTagName('sfx')].map(e => [e.getAttribute('id'), [e, ...e.getElementsByTagName('layer')].map(attrs).filter(l => l.ms)])); music = parseMusic(await xml('music')); atlas = attrs(ui.getElementsByTagName('atlas')[0]); const ic = attrs(ui.getElementsByTagName('icons')[0]); sheets.icons = { ...ic, order: ic.order.split(' ') };
   chapters = (await Promise.all(S('chapters').split(' ').map(xml))).map(parseChapter);
 };
 /* pictures arrive in batches: what every screen needs, then each chapter as it is reached */

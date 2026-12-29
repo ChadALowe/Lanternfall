@@ -1,6 +1,7 @@
 /* Everything you hear. Effects are described in ui.xml, tunes and instruments in music.xml; all of it is synthesised here. */
-import { sfx, music } from './data.js';
-let ctx = null, noise = null, out = null, room = null; const waves = new Map(); export const sound = { on: true, music: true, track: null, want: null };
+import { N, sfx, music } from './data.js';
+import { buzz } from './buzz.js';
+let ctx = null, noise = null, out = null; const waves = new Map(); export const sound = { sfx: 0, music: 0, track: null, want: null };      // sfx and music are volumes, 0 to volume.max
 const M = k => Number(music.keys[k]);
 const { PI } = Math, A4_HZ = 440, OCTAVE = 12, MS = 1000, QUIET = 0.0001, MINUTE = 60;
 const hz = semis => A4_HZ * 2 ** (semis / OCTAVE);
@@ -10,7 +11,7 @@ export const desk = c => {
   const end = c.createDynamicsCompressor(); end.connect(c.destination); const bus = g => { const n = c.createGain(); n.gain.value = g; n.connect(end); return n; };
   const len = Math.floor(c.sampleRate * M('reverb.seconds')), ir = c.createBuffer(2, len, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** M('reverb.decay'); }
   const wet = c.createConvolver(); wet.buffer = ir; const back = bus(M('reverb.gain')); wet.connect(back);
-  const hiss = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), h = hiss.getChannelData(0); for (let i = 0; i < h.length; i++) h[i] = Math.random() * 2 - 1; return { sfx: bus(M('sfx.gain')), music: bus(M('music.gain')), wet, hiss };
+  const hiss = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), h = hiss.getChannelData(0); for (let i = 0; i < h.length; i++) h[i] = Math.random() * 2 - 1; const send = () => { const n = c.createGain(); n.connect(wet); return n; }; return { sfx: bus(M('sfx.gain')), music: bus(M('music.gain')), wet, hiss, send: { sfx: send(), music: send() } };
 };
 const waveOf = (c, id, duty = 1 / 2) => {      // pulse waves of any width, and a small organ stop
   const k = `${id}${duty}`; if (waves.has(k) && waves.get(k).c === c) return waves.get(k).w; const n = M('wave.partials'), im = new Float32Array(n + 1), re = new Float32Array(n + 1); for (let i = 1; i <= n; i++) { if (id === 'organ') im[i] = Number.isInteger(Math.log2(i)) ? 1 / Math.sqrt(i) : 0; else re[i] = 2 / (i * PI) * Math.sin(PI * i * duty); }
@@ -33,7 +34,7 @@ export const note = (c, d, inst, pitch, at, len, gain, dest) => {
 /* A tune keeps its place when another one interrupts it, so the map music carries on after a fight. */
 const decks = new Map();
 class Deck {
-  constructor(id) { this.t = music.tracks[id]; this.id = id; this.beat = 0; this.dry = ctx.createGain(); this.wet = ctx.createGain(); this.dry.connect(out.music); this.wet.connect(room); this.level(QUIET, 0); this.live = false; }
+  constructor(id) { this.t = music.tracks[id]; this.id = id; this.beat = 0; this.dry = ctx.createGain(); this.wet = ctx.createGain(); this.dry.connect(out.music); this.wet.connect(out.send.music); this.level(QUIET, 0); this.live = false; }
   level(v, secs) { for (const g of [this.dry.gain, this.wet.gain]) { const now = ctx.currentTime, was = Math.max(QUIET, g.value); g.cancelScheduledValues(now); g.setValueAtTime(was, now); g.linearRampToValueAtTime(v, now + secs); } }
   start(secs) { this.live = true; this.zero = ctx.currentTime + M('music.look') - this.beat * this.beatSec(); if (this.t.once) { this.beat = 0; this.zero = ctx.currentTime + M('music.look'); } this.next = this.t.parts.map(() => null); this.from = this.beat; this.level(1, secs); this.pump(); }
   stop(secs) { this.beat = this.t.once ? 0 : (ctx.currentTime - this.zero) / this.beatSec() % this.t.beats; this.live = false; this.level(QUIET, secs); }
@@ -49,16 +50,18 @@ const settle = () => {      // make what is playing match what should be playing
   if (!music.tracks[id]) throw new Error(`Missing track ${id}`); if (!decks.has(id)) decks.set(id, new Deck(id)); const d = decks.get(id); d.over = false; sound.track = d; d.start(cur ? M('music.fade') : M('music.cut'));
 };
 export const tune = (id, fresh = false) => { sound.want = id; if (fresh && decks.has(id) && sound.track !== decks.get(id)) decks.get(id).beat = 0; settle(); };
-export const setMusic = on => { sound.music = on; settle(); };
+/* volume.start is the level everything was mixed at */
+const mix = () => { if (out) for (const k of ['sfx', 'music']) { const v = (sound[k] / N('volume.start')) ** N('volume.curve'); out[k].gain.value = M(`${k}.gain`) * v; out.send[k].gain.value = v; } };
+export const setVolume = (kind, v) => { sound[kind] = v; mix(); settle(); };
 export const unlock = () => {
-  if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); out = desk(ctx); room = out.wet; noise = out.hiss; setInterval(() => { if (ctx.state === 'running' && sound.track && sound.track.live) sound.track.pump(); }, M('music.lookMs')); document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().then(settle).catch(() => {}); }); }
+  if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); out = desk(ctx); noise = out.hiss; mix(); setInterval(() => { if (ctx.state === 'running' && sound.track && sound.track.live) sound.track.pump(); }, M('music.lookMs')); document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().then(settle).catch(() => {}); }); }
   if (ctx.state === 'suspended') ctx.resume().then(settle).catch(() => {}); else settle();
 };
 /* an effect is one or more layers: a swept tone or swept noise, optionally wobbling, late, or sent to the echo */
 const layerOf = s => {
-  const now = ctx.currentTime + (s.wait || 0) / MS, end = now + s.ms / MS, g = ctx.createGain(); if (s.soft) { g.gain.setValueAtTime(QUIET, now); g.gain.linearRampToValueAtTime(s.gain, now + s.soft / MS); } else g.gain.setValueAtTime(s.gain, now); g.gain.exponentialRampToValueAtTime(s.gain / MS, end); g.connect(out.sfx); if (s.echo) { const w = ctx.createGain(); w.gain.value = s.echo; g.connect(w); w.connect(room); }
+  const now = ctx.currentTime + (s.wait || 0) / MS, end = now + s.ms / MS, g = ctx.createGain(); if (s.soft) { g.gain.setValueAtTime(QUIET, now); g.gain.linearRampToValueAtTime(s.gain, now + s.soft / MS); } else g.gain.setValueAtTime(s.gain, now); g.gain.exponentialRampToValueAtTime(s.gain / MS, end); g.connect(out.sfx); if (s.echo) { const w = ctx.createGain(); w.gain.value = s.echo; g.connect(w); w.connect(out.send.sfx); }
   const f = ctx.createBiquadFilter(); let src, bend; if (s.noise) { src = ctx.createBufferSource(); src.buffer = noise; src.loop = true; f.type = s.band ? 'bandpass' : 'lowpass'; if (s.band) f.Q.value = s.band; bend = f.frequency; src.connect(f); f.connect(g); } else { src = ctx.createOscillator(); if (s.duty) src.setPeriodicWave(waveOf(ctx, 'pulse', s.duty)); else src.type = s.wave; bend = src.frequency; if (s.dull) { f.type = 'lowpass'; f.frequency.value = s.dull; src.connect(f); f.connect(g); } else src.connect(g); }
   bend.setValueAtTime(s.from, now); bend.exponentialRampToValueAtTime(s.to, end); if (s.wob) { const [rate, depth] = s.wob.split(':').map(Number), m = ctx.createOscillator(), a = ctx.createGain(); m.frequency.value = rate; a.gain.value = depth; m.connect(a); a.connect(s.noise ? f.detune : src.detune); m.start(now); m.stop(end); } src.start(now); src.stop(end);
 };
-export const play = id => { if (!sound.on || !ctx || ctx.state !== 'running') return; const s = sfx[id]; if (!s) throw new Error(`Missing sound ${id}`); s.forEach(layerOf); };
+export const play = id => { buzz(id); if (!sound.sfx || !ctx || ctx.state !== 'running') return; const s = sfx[id]; if (!s) throw new Error(`Missing sound ${id}`); s.forEach(layerOf); };
 export const seconds = id => { const t = music.tracks[id]; return t.beats * MINUTE / t.bpm; };

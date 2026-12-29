@@ -13,7 +13,7 @@ const CORNERS = [[0, 0], [1, 0], [0, 1], [1, 1]];
 const rgb = hex => hex.slice(1).match(/../g).map(h => parseInt(h, 16));
 
 export class View {
-  constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d'); this.cam = { x: 0, y: 0 }; this.aim = null; this.vis = new Map(); this.floats = []; this.zoom = null; this.dark = 0; this.halos = new Map(); this.gray = new Map(); this.marks = {}; this.inset = { r: 0, b: 0 }; }
+  constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d'); this.cam = { x: 0, y: 0 }; this.aim = null; this.vis = new Map(); this.floats = []; this.zoom = null; this.dark = 0; this.halos = new Map(); this.gray = new Map(); this.marks = {}; this.inset = { r: 0, b: 0 }; this.top = 0; this.hint = null; }
   setGame(game) { this.game = game; this.theme = themes[game.ch.theme]; this.danger = null; this.tile = game.ch.tile; this.low = this.buildGround(false); this.flood = game.ch.tide ? this.buildGround(true) : null; this.swell = game.high ? 1 : 0; this.sun = 0; this.gray.clear(); this.vis.clear(); this.sync(); this.dark = game.night ? 1 : 0; }
   resize() {
     document.body.classList.toggle('dock', innerHeight <= N('dock.height') || innerWidth >= N('dock.width')); document.body.classList.toggle('short', innerHeight <= N('dock.height'));
@@ -25,11 +25,12 @@ export class View {
   tileAt(cssX, cssY) { return [Math.floor((cssX / this.px + this.cam.x) / this.tile), Math.floor((cssY / this.px + this.cam.y) / this.tile)]; }
   clamp(c) {
     const m = N('view.margin') / this.px, W = this.game.w * this.tile, H = this.game.h * this.tile, w = this.cv.width, h = this.cv.height, lim = (v, view, size, lo, hi) => size + lo + hi <= view ? (size - view) / 2 : Math.min(Math.max(v, -lo), size - view + hi);
-    return { x: lim(c.x, w, W, 0, this.inset.r / this.px), y: lim(c.y, h, H, m / 2, Math.max(m, this.inset.b / this.px)) };
+    return { x: lim(c.x, w, W, 0, this.inset.r / this.px), y: lim(c.y, h, H, Math.max(m / 2, this.top / this.px), Math.max(m, this.inset.b / this.px)) };
   }
   pan(dx, dy) { this.aim = null; this.cam = this.clamp({ x: this.cam.x - dx / this.px, y: this.cam.y - dy / this.px }); }
-  focus(x, y, now = false) { const t = this.clamp({ x: (x + 1 / 2) * this.tile - (this.cv.width - this.inset.r / this.px) / 2, y: (y + 1 / 2) * this.tile - (this.cv.height - this.inset.b / this.px) / 2 }); if (now || still) { this.cam = t; this.aim = null; } else this.aim = t; }
-  onScreen(x, y) { const m = N('view.edge') / 2 * this.tile, X = (x + 1 / 2) * this.tile - this.cam.x, Y = (y + 1 / 2) * this.tile - this.cam.y; return X > m && Y > m && X < this.cv.width - m - this.inset.r / this.px && Y < this.cv.height - m - this.inset.b / this.px; }
+  focus(x, y, now = false) { const t = this.clamp({ x: (x + 1 / 2) * this.tile - (this.cv.width - this.inset.r / this.px) / 2, y: (y + 1 / 2) * this.tile - (this.cv.height + (this.top - this.inset.b) / this.px) / 2 }); if (now || still) { this.cam = t; this.aim = null; } else this.aim = t; }
+  /* judged by where the camera is going, not where it is passing */
+  onScreen(x, y) { const m = N('view.edge') / 2 * this.tile, c = this.aim || this.cam, X = (x + 1 / 2) * this.tile - c.x, Y = (y + 1 / 2) * this.tile - c.y; return X > m && Y > m + this.top / this.px && X < this.cv.width - m - this.inset.r / this.px && Y < this.cv.height - m - this.inset.b / this.px; }
   ensure(x, y) { if (!this.onScreen(x, y)) this.focus(x, y); }
 
   buildGround(high) {
@@ -106,6 +107,7 @@ export class View {
     this.motes(now, cx, cy);
     for (const [u, X, Y] of bars) { const w = N('map.barW'), x = Math.round(X) - cx - w / 2, y = Math.round(Y) - cy + N('map.barY'); if (u.hp < u.max) { g.fillStyle = S('map.barBack'); g.fillRect(x - 1, y - 1, w + 2, N('map.barH') + 2); g.fillStyle = S(u.side === 'ally' ? 'css.ally' : 'css.foe'); g.fillRect(x, y, Math.max(1, Math.round(w * u.hp / u.max)), N('map.barH')); } if (u.drop) this.sprite('loot', x + w + N('map.barH') + 2, y + N('map.barH') + 1); if (G.base(u).boss) { g.fillStyle = S('map.bossMark'); g.beginPath(); const s = N('map.barH') + 1, k = y + s * 2 + 1; g.moveTo(x + w / 2, k - s); g.lineTo(x + w / 2 + s, k); g.lineTo(x + w / 2, k + s); g.lineTo(x + w / 2 - s, k); g.fill(); } }
     const bob = still ? 0 : Math.round(Math.sin(now / N('map.markMs')) * N('map.bobPx')), point = (x, y) => this.sprite('down', x * t + HALF - cx, y * t + foot - N('map.pointY') + bob - cy); G.ch.visits.forEach((v, i) => { if (!G.s.visits[i]) point(v.x, v.y); }); if (G.s.bossDown && G.ch.win === 'bell' && !G.s.rung) G.ch.bell.forEach(([x, y]) => { if (!G.unitAt(x, y)) point(x, y); }); G.s.flares.forEach(f => this.icon('flare', f.x * t + HALF - sheets.icons.size / 2 - cx, f.y * t + foot - sheets.icons.size - cy));
+    if (this.hint) { const [x, y] = this.hint; this.bracket(x, y, now, cx, cy); this.sprite('down', x * t + HALF - cx, y * t + foot - N(G.unitAt(x, y) || G.lampAt(x, y) ? 'map.hintY' : 'map.pointY') + bob - cy); }
     if (m.targets) for (const k of m.targets) this.bracket(...k, now, cx, cy); if (m.cursor) { this.bracket(...m.cursor, now, cx, cy); const mt = N('map.mothMs'); this.sprite('moth', m.cursor[0] * t + HALF - cx + (still ? 0 : Math.round(Math.sin(now / mt / 2) * HALF / 2)), m.cursor[1] * t + foot - N('map.mothRise') - bob - cy, still ? 0 : Math.floor(now / mt) % 2, 2); }
     this.floats = this.floats.filter(f => { f.t += dt; const k = f.t / N('map.floatMs'); if (k >= 1) return false; this.text(f.text, Math.round(f.x * t + HALF - cx), Math.round(f.y * t + foot - N('map.floatY') - k * (2 - k) * N('map.floatRise') - cy), f.color); return true; });
   }

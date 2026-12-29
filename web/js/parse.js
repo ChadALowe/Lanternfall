@@ -23,7 +23,7 @@ export const parseChapter = doc => {
     ...attrs(root), rows: list(doc, 'row').map(r => r.textContent), props, chests: list(doc, 'chest').map(attrs), visits: list(doc, 'visit').map(attrs), bell: points(root.getAttribute('bell')), deploy: list(doc, 'deploy').flatMap(d => points(d.getAttribute('at'))), shop: list(doc, 'shop').flatMap(d => d.getAttribute('items').split(' ')), ready: list(doc, 'ready').map(attrs), lamps: list(doc, 'lamp').map(attrs),
     decor: list(doc, 'decor').map(d => ({ id: d.getAttribute('id'), at: points(d.getAttribute('at')) })), units: kids('unit').map(attrs), echoes: kids('echo').map(attrs),
     events: list(doc, 'event').map(e => ({ ...attrs(e), ...Object.fromEntries([['units', 'unit'], ['echoes', 'echo']].map(([k, tag]) => [k, Array.from(e.childNodes).filter(n => n.nodeName === tag).map(attrs)])) })),
-    scenes: Object.fromEntries(list(doc, 'scene').map(s => [s.getAttribute('id'), Array.from(s.childNodes).filter(n => n.nodeName === 'line').map(l => ({ who: l.getAttribute('who'), text: l.textContent }))])),
+    lessons: list(doc, 'lesson').map(attrs), scenes: Object.fromEntries(list(doc, 'scene').map(s => [s.getAttribute('id'), Array.from(s.childNodes).filter(n => n.nodeName === 'line').map(l => ({ who: l.getAttribute('who'), text: l.textContent }))])),
   };
 };
 export const parseAnims = (...docs) => {

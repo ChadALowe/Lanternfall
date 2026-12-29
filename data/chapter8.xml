@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The top of the lighthouse. ward: the last boss is armoured by every beacon that is out. toll: a bell puts one out every so many turns. -->
-<chapter id="8" floor="12" name="The Hollow Lamp" theme="crown" music="crown" tile="32" night="1" win="boss" toll="4" goal="Reach Marl. Light the beacons." goalLate="Light the beacons to soften the Hollow Lamp, then break it" lose="Wren must not fall" reward="0" coins="1800" stock="kindled-wick comb-salve">
+<chapter id="8" floor="12" name="The Hollow Lamp" theme="crown" music="crown" tile="32" night="1" win="boss" toll="5" goal="Reach Marl. Light the beacons." goalLate="Light the beacons to soften the Hollow Lamp, then break it" lose="Wren must not fall" reward="0" coins="1800" stock="kindled-wick comb-salve">
   <row>oooooooooooooooooooo</row>
   <row>ooooooooffffoooooooo</row>
   <row>oooooffffffffffooooo</row>
@@ -42,7 +42,7 @@
   <unit id="marl" x="9" y="7" ai="wait" drop="kindled-wick"/>
 
   <event turn="4" scene="tolling"><unit id="snuffer" x="1" y="10" ai="snuff" level="14"/><unit id="snuffer" x="18" y="10" ai="snuff" level="14"/></event>
-  <event turn="8"><unit id="gloamoth" x="0" y="8" ai="snuff" level="15"/><unit id="gloamoth" x="19" y="8" ai="snuff" level="15"/><unit id="lampwight" x="9" y="18" ai="charge" level="15"/></event>
+  <event turn="8"><unit id="gloamoth" x="0" y="8" ai="snuff" level="15"/><unit id="gloamoth" x="19" y="8" ai="snuff" level="15"/></event>
 
   <scene id="intro">
     <line who="isk">Four hundred and twelve steps. I'm never stealing anything from up here.</line>

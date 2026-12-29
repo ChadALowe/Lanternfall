@@ -44,6 +44,11 @@
   <event turn="3" scene="night"><unit id="corvin" x="18" y="2"/></event>
   <event turn="5" scene="flank"><unit id="dripling" x="8" y="15" ai="charge"/><unit id="dripling" x="11" y="15" ai="charge"/></event>
 
+  <!-- tips for a first game, in the order they matter. when = the moment that brings one up (see coach.js), until = the action that finishes it; without one it lasts the turn. Words: tip.<id> in ui.xml -->
+  <lesson id="pick" when="start" until="select" icon="lantern"/><lesson id="walk" when="selected" until="walk" icon="boot"/><lesson id="wait" when="menu" until="wait" icon="glass"/><lesson id="end" when="moved" until="end" icon="moon"/>
+  <lesson id="hurt" when="hurt" until="heal" icon="kettle" below="0.6"/><lesson id="attack" when="reach" until="fight" icon="sabre"/><lesson id="edge" when="edge" icon="spear"/><lesson id="odds" when="odds" until="fight" icon="eye"/>
+  <lesson id="lamp" when="lamp" until="light" icon="deadlamp"/><lesson id="night" when="night" icon="moon"/><lesson id="boss" when="boss" icon="bell" near="6"/><lesson id="chest" when="chest" until="open" icon="chest"/><lesson id="door" when="door" until="visit" icon="door"/><lesson id="worn" when="worn" icon="shards"/>
+
   <scene id="intro">
     <line who="wren">Third lamp out since sundown. Oil's full, wick's dry. Nothing wrong with it, except it won't stay lit.</line>
     <line who="bramwell">It isn't the lamp, it's the bell. I heard it across the water. One toll for every light that dies.</line>

@@ -27,7 +27,7 @@ test('an echo has its hero\'s weapon and nearly their strength, and dreads that 
 });
 test('Marl gives way to the Hollow Lamp, whose armour melts beacon by beacon', () => {
   const g = open(8), m = who(g, 'marl'), w = who(g, 'wren'); beside(g, w, m); m.hp = 1; m.speed = -90; w.skill = 90; const r = g.fight(w, m); assert.equal(r.born.id, 'hollow'); assert.equal(r.born.ai, 'hold'); assert.equal(g.result(), null); const h = r.born, dark = () => g.s.lamps.filter(l => !l.lit).length, d0 = g.forecast(w, h).a.damage, w0 = g.ward(h); assert.ok(dark() > 0); assert.equal(w0, dark() * g.base(h).ward); g.s.lamps.filter(l => !l.lit).forEach(l => { l.lit = true; }); assert.equal(g.ward(h), 0); assert.ok(g.forecast(w, h).a.damage > d0); g.remove(h); assert.equal(g.result(), 'win');
-  const t = open(8); t.begin('foe'); for (let i = 0; i < 3; i++) t.begin('ally'); assert.equal(t.s.turn, 4); assert.equal(t.s.lamps.filter(l => l.lit).length, 1);
+  const t = open(8); t.begin('foe'); while (t.s.turn < t.ch.toll) t.begin('ally'); assert.equal(t.s.lamps.filter(l => l.lit).length, 1);
 });
 test('Pell\'s chorus and Dollop\'s candles', () => {
   const g = open(7), p = who(g, 'pell'), c = who(g, 'corvin'), e = who(g, 'sexton'), d = who(g, 'dollop'); [c.x, c.y] = [10, 15]; [e.x, e.y] = [11, 15]; [p.x, p.y] = [3, 15]; const a = g.forecast(c, e).a.damage; [p.x, p.y] = [9, 15]; assert.equal(g.forecast(c, e).a.damage, a + N('perk.chorus')); const r = () => g.lights().find(l => l.uid === d.uid).r; d.tier = 0; const small = r(); d.tier = 1; assert.equal(r(), small + N('perk.flame')); assert.ok(g.litFor(d, d));
